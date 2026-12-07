@@ -1,0 +1,7 @@
+# Yerel kadın sesi (yazgı-tts) AYRI bir sanal ortamda çalışır: yz\ses\yazgi_venv
+# Kurulumu asistan/kurulum3.py → yerel_ses() adımı yapar. Elle kurmak için:
+#   python -m venv yz\ses\yazgi_venv
+#   yz\ses\yazgi_venv\Scripts\python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-yerel-ses.txt
+# LICENSE: the yazgı-tts code is noted as Apache-2.0; check the model weights license yourself before use. Optional, not installed by KURULUM.bat.
+torch
+yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl

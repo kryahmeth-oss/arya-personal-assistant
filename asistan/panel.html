@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARYA</title>
+<style>
+:root{
+  --bg:#0a0a14; --bg2:#0f1020; --kart:#14152a; --kart2:#191a33; --cizgi:#25274a; --cizgi2:#2f3260;
+  --yazi:#e7e8f7; --soluk:#9a9cc4; --cok-soluk:#6a6d99;
+  --mor:#7c6cff; --camgobegi:#22d3ee; --pembe:#e879f9; --sari:#fbbf24; --kirmizi:#f43f5e; --yesil:#34d399;
+  --golge:0 10px 30px rgba(0,0,0,.35);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--yazi);font:14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+body{display:flex;overflow:hidden}
+::selection{background:rgba(124,108,255,.45)}
+a{color:var(--camgobegi)}
+button,input,select,textarea{font:inherit;color:inherit}
+/* Yan menü */
+#yan{width:236px;flex:none;background:linear-gradient(180deg,#0d0d1c,#0a0a15);border-right:1px solid var(--cizgi);display:flex;flex-direction:column;padding:18px 12px}
+#logo{display:flex;align-items:center;gap:12px;padding:6px 10px 20px}
+#kure{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#c9c2ff 10%,var(--mor) 38%,#3b2f9e 70%,#16123d 100%);box-shadow:0 0 18px rgba(124,108,255,.65),0 0 40px rgba(34,211,238,.15);animation:nefes 4s ease-in-out infinite}
+@keyframes nefes{50%{box-shadow:0 0 26px rgba(124,108,255,.85),0 0 60px rgba(232,121,249,.25)}}
+#logo b{font-size:19px;letter-spacing:.32em;font-weight:600}
+#logo small{display:block;color:var(--cok-soluk);font-size:11px;letter-spacing:.08em}
+nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;margin:2px 0;border-radius:10px;color:var(--soluk);text-decoration:none;cursor:pointer;transition:.15s}
+nav a:hover{background:var(--kart);color:var(--yazi)}
+nav a.secili{background:linear-gradient(90deg,rgba(124,108,255,.22),rgba(124,108,255,.05));color:#fff;box-shadow:inset 2px 0 0 var(--mor)}
+nav a i{width:20px;text-align:center;font-style:normal;opacity:.9}
+nav a .rozet{margin-left:auto;background:var(--cizgi2);color:var(--yazi);font-size:11px;padding:0 7px;border-radius:9px}
+#yan-alt{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--cizgi);color:var(--cok-soluk);font-size:12px}
+/* Ana alan */
+#ana{flex:1;display:flex;flex-direction:column;min-width:0}
+#ust{display:flex;align-items:center;gap:10px;padding:14px 26px;border-bottom:1px solid var(--cizgi);background:rgba(10,10,20,.85);backdrop-filter:blur(8px)}
+#komut{flex:1;max-width:560px;display:flex;align-items:center;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:0 12px}
+#komut input{flex:1;background:none;border:0;outline:0;padding:9px 6px}
+#komut:focus-within{border-color:var(--mor);box-shadow:0 0 0 3px rgba(124,108,255,.18)}
+.cip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart);font-size:12px;color:var(--soluk);cursor:pointer;user-select:none;white-space:nowrap}
+.cip:hover{border-color:var(--cizgi2);color:var(--yazi)}
+.nokta{width:8px;height:8px;border-radius:50%;background:var(--cok-soluk)}
+.nokta.yesil{background:var(--yesil);box-shadow:0 0 8px var(--yesil)}
+.nokta.sari{background:var(--sari);box-shadow:0 0 8px var(--sari)}
+.nokta.kirmizi{background:var(--kirmizi)}
+#icerik{flex:1;overflow:auto;padding:26px 30px 60px}
+h1{font-size:24px;font-weight:600;margin:0 0 4px}
+h2{font-size:15px;font-weight:600;margin:0 0 12px;color:#fff}
+h3{font-size:13px;font-weight:600;margin:0 0 8px;color:var(--soluk);text-transform:uppercase;letter-spacing:.08em}
+.alt{color:var(--soluk);margin:0 0 22px}
+.izgara{display:grid;gap:16px}
+.i2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.i3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.i4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1180px){.i3,.i4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.i2,.i3,.i4{grid-template-columns:1fr} #yan{width:70px} nav a span,#logo div,#yan-alt{display:none}}
+.kart{background:linear-gradient(180deg,var(--kart),#121327);border:1px solid var(--cizgi);border-radius:var(--r);padding:18px 18px;box-shadow:var(--golge);min-width:0}
+.kart.vurgu{background:radial-gradient(120% 140% at 0% 0%,rgba(124,108,255,.20),transparent 55%),linear-gradient(180deg,var(--kart),#121327)}
+.sayi{font-size:28px;font-weight:600;line-height:1.1}
+.sayi small{font-size:12px;color:var(--soluk);font-weight:400;display:block;margin-top:4px}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--cizgi)}
+.liste li:first-child{border-top:0}
+.liste .govde{flex:1;min-width:0}
+.liste .ust-satir{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.meta{color:var(--cok-soluk);font-size:12px}
+.etiket{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--cizgi);color:var(--soluk);white-space:nowrap}
+.etiket.mor{background:rgba(124,108,255,.18);color:#c4bcff}
+.etiket.cam{background:rgba(34,211,238,.14);color:#8eeaf8}
+.etiket.pembe{background:rgba(232,121,249,.15);color:#f3b3fb}
+.etiket.sari{background:rgba(251,191,36,.15);color:#fcd77a}
+.etiket.kirmizi{background:rgba(244,63,94,.16);color:#fda4b4}
+.etiket.yesil{background:rgba(52,211,153,.14);color:#86efc5}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cizgi2);background:var(--kart2);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--yazi);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--mor);background:#1e1f3d}
+.btn.ana{background:linear-gradient(135deg,var(--mor),#5b4be0);border-color:transparent;color:#fff}
+.btn.ana:hover{filter:brightness(1.1)}
+.btn.tehlike{border-color:rgba(244,63,94,.5);color:#fda4b4}
+.btn.kucuk{padding:3px 9px;font-size:12px}
+.btn.hayalet{background:none;border-color:transparent;color:var(--soluk)}
+.btn.hayalet:hover{color:var(--yazi);background:var(--kart2)}
+.satir{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.satir.ara{justify-content:space-between}
+.alan{background:var(--bg2);border:1px solid var(--cizgi);border-radius:9px;padding:7px 10px;outline:0;min-width:0}
+.alan:focus{border-color:var(--mor)}
+textarea.alan{width:100%;min-height:70px;resize:vertical}
+.bos{color:var(--cok-soluk);padding:16px 0;text-align:center}
+.uyari{border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07);border-radius:12px;padding:12px 14px;color:#fde7a6}
+.bilgi{border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.06);border-radius:12px;padding:12px 14px;color:#b9f3fb}
+.sekmeler{display:flex;gap:4px;border-bottom:1px solid var(--cizgi);margin-bottom:16px}
+.sekmeler a{padding:8px 14px;cursor:pointer;color:var(--soluk);border-bottom:2px solid transparent;margin-bottom:-1px}
+.sekmeler a.secili{color:#fff;border-color:var(--mor)}
+.onay-kutu{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--cizgi2);flex:none;cursor:pointer;margin-top:2px;display:grid;place-items:center;transition:.15s}
+.onay-kutu:hover{border-color:var(--yesil);background:rgba(52,211,153,.12)}
+.onay-kutu.dolu{background:var(--yesil);border-color:var(--yesil)}
+.proje-kart{cursor:pointer;transition:.15s}
+.proje-kart:hover{border-color:var(--cizgi2);transform:translateY(-1px)}
+.alinti{border-left:3px solid var(--mor);padding:6px 12px;margin:8px 0;color:#d7d8ef;background:rgba(124,108,255,.06);border-radius:0 8px 8px 0;white-space:pre-wrap}
+.fark-ek{color:#86efc5}.fark-cik{color:#fda4b4}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--cizgi);vertical-align:top}
+th{color:var(--cok-soluk);font-weight:500;font-size:12px;border-top:0}
+#bildirim{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:8px;z-index:20}
+.tost{background:var(--kart2);border:1px solid var(--cizgi2);border-radius:12px;padding:10px 14px;box-shadow:var(--golge);max-width:380px;animation:gel .2s}
+.tost.hata{border-color:rgba(244,63,94,.6)}
+@keyframes gel{from{opacity:0;transform:translateY(8px)}}
+.yol{font-family:Consolas,"Cascadia Mono",monospace;font-size:12px;color:var(--soluk);word-break:break-all}
+.kucuk-yazi{font-size:12px}
+.sag{margin-left:auto}
+.gizli{display:none!important}
+details summary{cursor:pointer;color:var(--soluk)}
+.adimlar{display:flex;gap:4px}
+.adimlar span{flex:1;height:5px;border-radius:3px;background:var(--cizgi)}
+.adimlar span.tamam{background:var(--yesil)}
+.adimlar span.simdi{background:var(--sari)}
+#cevap{margin-top:8px}
+.ilerleme{height:6px;background:var(--cizgi);border-radius:4px;overflow:hidden}
+.ilerleme div{height:100%;background:linear-gradient(90deg,var(--mor),var(--camgobegi))}
+.sohbet-akis{display:flex;flex-direction:column;gap:10px;max-height:60vh;min-height:180px;overflow:auto;padding:4px 2px}
+.sohbet-akis.kisa{max-height:300px;min-height:120px}
+.balon{max-width:80%;padding:10px 14px;border-radius:14px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.balon.ben{align-self:flex-end;background:rgba(124,108,255,.16);border:1px solid rgba(124,108,255,.35)}
+.balon.arya{align-self:flex-start;background:var(--kart2);border:1px solid var(--cizgi)}
+.balon.bekliyor{color:var(--soluk);animation:nabiz 1.2s infinite}
+@keyframes nabiz{50%{opacity:.45}}
+.balon .alt{font-size:11px;color:var(--cok-soluk);margin-top:6px;display:flex;align-items:center;flex-wrap:wrap}
+.balon-ek{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.birak{border:2px dashed var(--cizgi2);border-radius:14px;padding:24px;text-align:center;color:var(--soluk)}
+.birak.uzerinde{border-color:var(--mor);background:rgba(124,108,255,.08)}
+.tablo{width:100%;border-collapse:collapse}.tablo td{padding:6px 4px;border-top:1px solid var(--cizgi);vertical-align:top}
+#menu{overflow-y:auto;min-height:0;flex:1 1 auto;scrollbar-width:thin}
+.rehber h1{font-size:22px}.rehber h3{margin-top:18px}
+.menu-baslik { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--soluk); margin: 14px 12px 4px; }
+</style>
+</head>
+<body>
+<aside id="yan">
+  <div id="logo"><span id="kure"></span><div><b>ARYA</b><small>kişisel asistan · Community</small></div></div>
+  <nav id="menu"></nav>
+  <div id="yan-alt"><div id="saat"></div><div id="yedek-bilgi" class="kucuk-yazi"></div></div>
+</aside>
+<main id="ana">
+  <header id="ust">
+    <form id="komut"><span style="color:var(--mor)">✦</span><input id="komut-girdi" placeholder="ARYA'ya yaz… (ör. yarına kadar raporu görevlere ekle)" autocomplete="off"></form>
+    <span class="cip" id="cip-ag" title="Ağ modu"><span class="nokta"></span><span>…</span></span>
+    <span class="cip" id="cip-alan" title="Çalışma alanı">…</span>
+    <span class="cip" id="cip-esik" title="Bildirim seviyesi">…</span>
+    <span class="cip" id="cip-dil" title="Language / Dil" translate="no">…</span>
+  </header>
+  <section id="icerik"></section>
+</main>
+<div id="bildirim"></div>
+<script>
+"use strict";
+// ---------------------------------------------------------------- Dil (Community Edition): Türkçe kaynak → İngilizce
+const DIL_BILGI = window.ARYA_DIL || { dil: "en", kurulum_tamam: true, sozluk: {} };
+const DIL = DIL_BILGI.dil === "tr" ? "tr" : "en";
+const SOZ = DIL_BILGI.sozluk || {};
+const SOZ_PARCA = Object.keys(SOZ).filter(k => k.length >= 12).sort((a, b) => b.length - a.length);
+const AY_TR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const AY_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const GUN_TR = ["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+const GUN_EN = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const tarihEn = (g, a, gun) => (gun ? GUN_EN[GUN_TR.indexOf(gun)] + ", " : "") + AY_EN[AY_TR.indexOf(a)] + " " + g;
+const DESENLER = [
+  [/^Bugün: (\d+)\/(\d+) istek · (\d+) token$/, "Today: $1/$2 requests · $3 tokens"],
+  [/^(\d+) gün$/, "$1 days"], [/^(\d+) gün sonra$/, "in $1 days"], [/^(\d+) gün önce$/, "$1 days ago"],
+  [/^(\d+) kayıt → (\d+) proje$/, "$1 records → $2 projects"],
+  [/^(.*)\((\d+) çekirdek\)$/, "$1($2 cores)"],
+  [/^(\d{1,2}) (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) (Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi|Pazar) için kayıtlı toplantı bulamadım\.$/,
+   (m, g, a, gun) => `I couldn't find any meetings for ${tarihEn(g, a, gun)}.`],
+  [/^(\d{1,2}) (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)( \d{4})?( (Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi|Pazar))?\.?$/,
+   (m, g, a, y, _, gun) => tarihEn(g, a, gun) + (y || "")],
+];
+function T(s) {
+  if (DIL !== "en" || !s || typeof s !== "string") return s;
+  if (Object.prototype.hasOwnProperty.call(SOZ, s)) return SOZ[s];
+  const k = s.trim();
+  if (k && Object.prototype.hasOwnProperty.call(SOZ, k)) return s.replace(k, SOZ[k]);
+  if (!/[çğıöşüÇĞİÖŞÜ]/.test(s)) return s;
+  for (const [d, y] of DESENLER) if (d.test(k)) return s.replace(k, k.replace(d, y));
+  const i = k.indexOf(": ");
+  if (i > 0 && i < 60) {
+    const a = k.slice(0, i + 2), b = k.slice(i + 2), ta = T(a), tb = T(b);
+    if (ta !== a || tb !== b) return s.replace(k, ta + tb);
+  }
+  let r = s;
+  for (const p of SOZ_PARCA) if (r.includes(p)) r = r.split(p).join(SOZ[p]);
+  return r;
+}
+function cevirDugum(n) {
+  if (DIL !== "en" || !n) return;
+  if (n.nodeType === 3) {
+    const p = n.parentElement;
+    if (!p || p.closest('[translate="no"]') || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) return;
+    const y = T(n.nodeValue); if (y !== n.nodeValue) n.nodeValue = y;
+    return;
+  }
+  if (n.nodeType !== 1 || (n.closest && n.closest('[translate="no"]'))) return;
+  for (const a of ["placeholder", "title", "aria-label"]) {
+    if (n.hasAttribute(a)) { const v = n.getAttribute(a), y = T(v); if (y !== v) n.setAttribute(a, y); }
+  }
+  for (const c of n.childNodes) cevirDugum(c);
+}
+if (DIL === "en") {
+  document.documentElement.lang = "en";
+  cevirDugum(document.body);
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === "characterData") cevirDugum(m.target); else m.addedNodes.forEach(cevirDugum); } })
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+  for (const f of ["alert", "confirm", "prompt"]) { const o = window[f].bind(window); window[f] = (m, ...r) => o(T(m), ...r); }
+} else {
+  document.documentElement.lang = "tr";
+}
+// ---------------------------------------------------------------- Altyapı
+const hashParam = new URLSearchParams(location.hash.slice(1));
+let ANAHTAR = hashParam.get("anahtar") || "";
+try { if (ANAHTAR) sessionStorage.setItem("arya_anahtar", ANAHTAR); else ANAHTAR = sessionStorage.getItem("arya_anahtar") || ""; } catch (e) {}
+
+function h(etiket, nitelik, ...cocuklar) {
+  const el = document.createElement(etiket);
+  for (const [k, v] of Object.entries(nitelik || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "style") el.style.cssText = v;
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of cocuklar.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+async function api(yol, govde, yontem) {
+  const sec = { method: yontem || (govde ? "POST" : "GET"), headers: { "X-Arya-Anahtar": ANAHTAR } };
+  if (govde) { sec.headers["Content-Type"] = "application/json"; sec.body = JSON.stringify(govde); }
+  let y;
+  try { y = await fetch("/api/" + yol, sec); }
+  catch (e) { throw new Error("ARYA'ya ulaşılamadı. ARYA yeniden başlatıldıysa bu panel penceresi eskidir: pencereyi kapatıp paneli yeniden aç (küreye sağ tık > Paneli aç ya da 'Arya, paneli aç')."); }
+  const tur = y.headers.get("Content-Type") || "";
+  if (!y.ok) {
+    let m = "İstek başarısız";
+    try { m = (await y.json()).hata || m; } catch (e) {}
+    if (y.status === 401) m = "Panel anahtarı geçersiz. Paneli ARYA'nın menüsünden yeniden aç.";
+    throw new Error(m);
+  }
+  return tur.includes("json") ? y.json() : y.blob();
+}
+function tost(m, hata) {
+  const t = h("div", { class: "tost" + (hata ? " hata" : ""), text: m });
+  document.getElementById("bildirim").append(t);
+  setTimeout(() => t.remove(), hata ? 6000 : 3500);
+}
+async function dene(fn, basari) {
+  try { const r = await fn(); if (basari) tost(basari); return r; } catch (e) { tost(e.message, true); throw e; }
+}
+const AYLAR = DIL === "en" ? ["January","February","March","April","May","June","July","August","September","October","November","December"]
+  : ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const GUNLER = DIL === "en" ? ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+  : ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const GORELI = DIL === "en" ? { bugun: "today", yarin: "tomorrow", dun: "yesterday", gecikti: "overdue" }
+  : { bugun: "bugün", yarin: "yarın", dun: "dün", gecikti: "gecikti" };
+function tarihYaz(t, saatli) {
+  if (!t) return "";
+  const d = new Date(String(t).replace(" ", "T"));
+  if (isNaN(d)) return t;
+  const bugun = new Date(); bugun.setHours(0,0,0,0);
+  const g = new Date(d); g.setHours(0,0,0,0);
+  const fark = Math.round((g - bugun) / 864e5);
+  let s = fark === 0 ? GORELI.bugun : fark === 1 ? GORELI.yarin : fark === -1 ? GORELI.dun
+    : DIL === "en" ? `${AYLAR[d.getMonth()].slice(0, 3)} ${d.getDate()}` : `${d.getDate()} ${AYLAR[d.getMonth()]}`;
+  if (Math.abs(fark) > 300) s += " " + d.getFullYear();
+  if (saatli) s += ` ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  return s;
+}
+function kalanGun(t) {
+  const d = new Date(String(t).slice(0,10) + "T00:00"); const b = new Date(); b.setHours(0,0,0,0);
+  return Math.round((d - b) / 864e5);
+}
+function bos(m) { return h("div", { class: "bos", text: m }); }
+function kart(baslik, ...ic) { return h("div", { class: "kart" }, baslik ? h("h3", { text: baslik }) : null, ...ic); }
+function oncelikEtiket(o) { return o == 1 ? h("span", { class: "etiket kirmizi", text: "önemli" }) : o == 3 ? h("span", { class: "etiket", text: "düşük" }) : null; }
+function teslimEtiket(t) {
+  if (!t) return null;
+  const k = kalanGun(t);
+  const s = k < 0 ? GORELI.gecikti : k === 0 ? GORELI.bugun : k === 1 ? GORELI.yarin : tarihYaz(t);
+  return h("span", { class: "etiket " + (k < 0 ? "kirmizi" : k <= 1 ? "sari" : "cam"), text: "⏱ " + s });
+}
+const DURUMLAR = { belirsiz: "durumu belirsiz", aktif: "devam ediyor", beklemede: "beklemede", tamamlandi: "tamamlandı", arsiv: "arşivde" };
+const DURUM_RENK = { belirsiz: "", aktif: "yesil", beklemede: "sari", tamamlandi: "cam", arsiv: "" };
+const FIKIR_DURUM = { yeni: "Yeni", degerlendiriliyor: "Değerlendiriliyor", uygulanacak: "Uygulanacak", uygulandi: "Uygulandı", rafa: "Rafa kaldırıldı", goreve_donustu: "Göreve dönüştü" };
+const DOGRULAMA = { kullanici: "Senin kesinleştirdiğin", dogrulanmis: "Güvenilir kaynaktan doğrulandı", belge: "Belgede bulundu (güncelliği belirsiz)", tahmin: "ARYA'nın çıkarımı", oneri: "Taslak / öneri" };
+const ICERIK_ADIM = { tasarim: "Tasarım hazırlanıyor", onay: "Onay bekliyor", yayin: "Yayına hazır", yayinlandi: "Yayınlandı" };
+
+// ---------------------------------------------------------------- Menü ve yönlendirme
+const SAYFALAR = [
+  ["—", "", "Günlük"], ["ana", "◎", "Ana Sayfa"], ["sohbet", "✉", "ARYA ile yazış"], ["gorevler", "✓", "Görevler"],
+  ["ajanda", "▤", "Ajanda"], ["toplanti", "☷", "Toplantı Hazırlığı"],
+  ["—", "", "İş akışları (ARYA 6)"], ["gorevyon", "▣", "Görev Yönetmeni"], ["beyin", "◬", "Proje Beyni"],
+  ["kule", "⛯", "Yayın Kontrol Kulesi"], ["ekran", "▭", "Ekran Arkadaşım"],
+  ["—", "", "Projeler ve belgeler"], ["radar", "◉", "Proje Radarı"], ["projeler", "◈", "Projelerim"],
+  ["masa", "▦", "Çalışma Masası"], ["dosyalar", "⌕", "Dosya Arama ve Koruma"], ["evrak", "⇩", "Evrak Masası"],
+  ["kutuphane", "❒", "Bilgi Kütüphanesi"],
+  ["—", "", "Hafıza"], ["kararlar", "⚑", "Karar Defteri"], ["notlar", "✎", "Notlarım"], ["hafiza", "◇", "ARYA Hafızası"],
+  ["zaman", "↺", "Zaman Makinesi"], ["raporlar", "☰", "Günlük Raporlar"],
+  ["—", "", "Yaratıcı ve geliştirme"], ["kreatif", "▶", "Kreatif Stüdyo"], ["fikirler", "✧", "Fikir Kasası"],
+  ["gelistirme", "⌘", "Geliştirme Defteri"],
+  ["—", "", "Sistem"], ["yasam", "❀", "Kişisel"], ["sistem", "⚡", "Sistem"], ["yz", "✺", "Yapay Zekâ"], ["tanilama", "⚲", "Komut Tanılama"],
+  ["ayarlar", "⚙", "Ayarlar"],
+  ["rehber", "?", "Kullanım Rehberi"],
+];
+const menu = document.getElementById("menu");
+for (const [k, i, ad] of SAYFALAR) menu.append(k === "—" ? h("div", { class: "menu-baslik", text: ad }) : h("a", { "data-s": k, onclick: () => git(k) }, h("i", { text: i }), h("span", { text: ad })));
+let MEVCUT = { sayfa: "ana", p: null };
+function git(sayfa, p) {
+  MEVCUT = { sayfa, p: p ?? null };
+  const yeni = new URLSearchParams(); yeni.set("sayfa", sayfa); if (p != null) yeni.set("p", p);
+  history.replaceState(null, "", "#" + yeni.toString());
+  ciz();
+}
+async function ciz() {
+  const { sayfa, p } = MEVCUT;
+  const menuSayfa = sayfa === "proje" ? "projeler" : sayfa === "karsilastir" ? "dosyalar" : sayfa;
+  menu.querySelectorAll("a").forEach(a => a.classList.toggle("secili", a.dataset.s === menuSayfa));
+  const kok = document.getElementById("icerik");
+  kok.replaceChildren(h("div", { class: "bos", text: "Yükleniyor…" }));
+  const f = { ana: sAna, ajanda: sAjanda, gorevler: sGorevler, projeler: sProjeler, proje: sProje, notlar: sNotlar,
+    fikirler: sFikirler, dosyalar: sDosyalar, karsilastir: () => sDosyalar("kilit"), kutuphane: sKutuphane,
+    raporlar: sRaporlar, hafiza: sHafiza, ayarlar: sAyarlar, sohbet: sSohbet, radar: sRadar, evrak: sEvrak,
+    zaman: sZaman, gelistirme: sGelistirme, kreatif: sKreatif, toplanti: sToplanti, yasam: sYasam, sistem: sSistem,
+    rehber: sRehber, masa: sMasa, kararlar: sKararlar, tanilama: sTanilama, yz: sYz,
+    gorevyon: sGorevYon, beyin: sBeyin, kule: sKule, ekran: sEkran }[sayfa] || sAna;
+  try { const el = await f(p); kok.replaceChildren(el); kok.scrollTop = 0; }
+  catch (e) { kok.replaceChildren(h("div", { class: "uyari", text: e.message })); }
+}
+
+// ---------------------------------------------------------------- Üst çubuk
+let MODLAR = {};
+function modCiz(m) {
+  MODLAR = m || MODLAR;
+  const ag = document.getElementById("cip-ag");
+  const yerel = MODLAR.ag === "yerel";
+  ag.replaceChildren(h("span", { class: "nokta " + (yerel ? "sari" : MODLAR.cevrimici ? "yesil" : "kirmizi") }),
+    h("span", { text: yerel ? "Yerel mod" : MODLAR.cevrimici ? "Hibrit · çevrimiçi" : "Hibrit · çevrimdışı" }));
+  document.getElementById("cip-alan").textContent = MODLAR.alan === "is" ? "💼 İş modu" : MODLAR.alan === "kisisel" ? "🌿 Kişisel mod" : "◐ Tüm alanlar";
+  const esik = MODLAR.toplanti ? "Toplantı: yalnız kritik" : MODLAR.odak ? "Odak: yalnız önemli" : MODLAR.sessiz_saat ? "Sessiz saat" :
+    ({ 0: "🔔 Tüm bildirimler", 1: "🔔 Normal", 2: "🔕 Yalnız önemli", 3: "🔕 Yalnız kritik" })[MODLAR.esik] || "🔔";
+  document.getElementById("cip-esik").textContent = esik;
+}
+document.getElementById("cip-ag").onclick = async () => modCiz(await dene(() => api("mod", { ag: MODLAR.ag === "yerel" ? "hibrit" : "yerel" })));
+document.getElementById("cip-alan").onclick = async () => { const s = MODLAR.alan === "is" ? "kisisel" : MODLAR.alan === "kisisel" ? "" : "is"; modCiz(await dene(() => api("mod", { alan: s }))); ciz(); };
+document.getElementById("cip-esik").onclick = async () => modCiz(await dene(() => api("mod", MODLAR.esik >= 2 ? { esik: "bilgi", sure: "kalici" } : { esik: "onemli", sure: "gun" })));
+document.getElementById("komut").onsubmit = async (e) => {
+  e.preventDefault();
+  const g = document.getElementById("komut-girdi"); const m = g.value.trim(); if (!m) return;
+  g.value = "";
+  const r = await dene(() => api("komut", { metin: m }));
+  tost("ARYA: " + (r.cevap || "Tamam."));
+  ciz();
+};
+setInterval(() => { const d = new Date(); document.getElementById("saat").textContent = `${GUNLER[d.getDay()]}, ${DIL === "en" ? AYLAR[d.getMonth()] + " " + d.getDate() : d.getDate() + " " + AYLAR[d.getMonth()]} · ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; }, 1000);
+
+
+// ---------------------------------------------------------------- Dil seçimi ve ilk kurulum sihirbazı (Community Edition)
+const L = (en, tr) => DIL === "en" ? en : tr;
+const cipDil = document.getElementById("cip-dil");
+cipDil.textContent = DIL === "en" ? "🌐 EN" : "🌐 TR";
+async function dilDegistir(kod) {
+  if (kod === DIL) return;
+  await dene(() => api("dil", { dil: kod }));
+  location.reload();
+}
+cipDil.onclick = () => {
+  const yeni = DIL === "en" ? "tr" : "en";
+  if (confirm(DIL === "en" ? "Switch ARYA to Turkish? (Türkçeye geçilsin mi?) The voice language changes after ARYA restarts."
+                           : "ARYA İngilizceye geçsin mi? (Switch to English?) Ses dili ARYA yeniden başlayınca değişir.")) dilDegistir(yeni);
+};
+function sihirbaz() {
+  if (document.getElementById("sihirbaz")) return;
+  const kapsul = h("div", { id: "sihirbaz", translate: "no", style: "position:fixed;inset:0;z-index:50;background:rgba(5,5,12,.82);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px" });
+  const ad = h("input", { class: "alan", style: "flex:1", placeholder: L("e.g. Alex (leave empty for no name)", "ör. Deniz (boş bırakabilirsin)") });
+  const sehir = h("input", { class: "alan", style: "flex:1", placeholder: L("City, e.g. London", "Şehir, ör. İzmir") });
+  const sehirSonuc = h("div", { class: "meta", style: "margin-top:6px" });
+  const mod = h("select", { class: "alan" },
+    h("option", { value: "sesli_yazili", text: L("Voice and text", "Sesli ve yazılı") }),
+    h("option", { value: "yazili", text: L("Text only (no speech)", "Yalnız yazılı (seslendirme yok)") }),
+    h("option", { value: "sesli", text: L("Voice only", "Yalnız sesli") }));
+  const spv = h("input", { class: "alan", style: "flex:1", placeholder: L("Optional: folder of Smart Project Vault Community Edition", "İsteğe bağlı: Smart Project Vault Community Edition klasörü") });
+  const spvSonuc = h("div", { class: "meta", style: "margin-top:6px" });
+  const bolum = (no, baslik, ...ic) => h("div", { class: "kart", style: "margin-bottom:12px" }, h("h3", { text: `${no}. ${baslik}` }), ...ic);
+  kapsul.append(h("div", { style: "max-width:640px;width:100%" },
+    h("h1", { text: L("Welcome to ARYA", "ARYA'ya hoş geldin") }),
+    h("p", { class: "alt", text: L("A few quick choices. Everything stays on this computer; you can change all of it later in Settings.",
+                                   "Birkaç kısa seçim. Her şey bu bilgisayarda kalır; hepsini sonra Ayarlar'dan değiştirebilirsin.") }),
+    bolum(1, L("Language", "Dil"),
+      h("div", { class: "satir" },
+        h("button", { class: "btn" + (DIL === "en" ? " ana" : ""), text: "English", onclick: () => dilDegistir("en") }),
+        h("button", { class: "btn" + (DIL === "tr" ? " ana" : ""), text: "Türkçe", onclick: () => dilDegistir("tr") })),
+      h("p", { class: "meta", text: L("Voice: female voice (English: Jenny, Turkish: Emel — Microsoft Edge online voices, internet needed). Offline: English uses a Windows English female voice if one is installed; Turkish uses the optional local female voice (araclar\\YEREL_TURKCE_SES_KURULUM.bat). Otherwise replies are shown as text. A male voice is never chosen automatically.",
+                                      "Ses: kadın sesi (Türkçe: Emel, İngilizce: Jenny — Microsoft Edge çevrimiçi sesleri, internet gerekir). Çevrimdışı: Türkçe için isteğe bağlı yerel kadın sesi (araclar\\YEREL_TURKCE_SES_KURULUM.bat); İngilizce için Windows'ta İngilizce kadın sesi varsa o kullanılır. Yoksa cevap yazılı gösterilir. Erkek sesi otomatik seçilmez.") })),
+    bolum(2, L("How should I address you?", "Sana nasıl hitap edeyim?"), h("div", { class: "satir" }, ad)),
+    bolum(3, L("Your city (for weather)", "Şehrin (hava durumu için)"),
+      h("div", { class: "satir" }, sehir, h("button", { class: "btn kucuk", text: L("Search", "Ara"), onclick: async () => {
+        sehirSonuc.textContent = L("Searching…", "Aranıyor…");
+        try {
+          const r = await api("konum/ara", { ad: sehir.value });
+          sehirSonuc.replaceChildren(...(r.adaylar || []).slice(0, 5).map(x => h("div", {}, h("button", { class: "btn kucuk", style: "margin:3px 0", text: [x.ilce, x.il, x.ulke].filter(Boolean).join(", "), onclick: async () => {
+            await api("konum/sec", { konum: Object.assign({}, x, { ad: x.ilce || x.ad }) });
+            sehirSonuc.textContent = "✓ " + [x.ilce, x.il, x.ulke].filter(Boolean).join(", ");
+          } }))));
+          if (!(r.adaylar || []).length) sehirSonuc.textContent = L("Not found.", "Bulunamadı.");
+        } catch (e) { sehirSonuc.textContent = L("Search needs an internet connection. You can set the city later.", "Arama için internet gerekir. Şehri sonra da seçebilirsin."); }
+      } })), sehirSonuc),
+    bolum(4, L("Replies", "Cevaplar"), h("div", { class: "satir" }, mod)),
+    bolum(5, L("AI provider (optional)", "Yapay zekâ sağlayıcısı (isteğe bağlı)"),
+      h("p", { class: "meta", text: L("ARYA works without any AI service. If you want more freely worded requests understood, add your own key for a free provider on the “AI” page. Keys are stored encrypted on this computer. ARYA never switches to a paid model by itself.",
+                                      "ARYA hiçbir yapay zekâ hizmeti olmadan da çalışır. Serbest cümlelerin daha iyi anlaşılmasını istersen “Yapay Zekâ” sayfasından ücretsiz bir sağlayıcı için kendi anahtarını ekleyebilirsin. Anahtarlar bu bilgisayarda şifreli saklanır. ARYA kendiliğinden ücretli modele geçmez.") })),
+    bolum(6, "Smart Project Vault " + L("(optional)", "(isteğe bağlı)"),
+      h("div", { class: "satir" }, spv, h("button", { class: "btn kucuk", text: L("Connect", "Bağla"), onclick: async () => {
+        try { const r = await api("spv", { spv_klasoru: spv.value }); spvSonuc.textContent = r.bagli ? "✓ " + L("Connected: ", "Bağlandı: ") + r.klasor : L("Not connected.", "Bağlı değil."); }
+        catch (e) { spvSonuc.textContent = e.message; }
+      } })), spvSonuc,
+      h("p", { class: "meta", text: L("Only the Community Edition (github.com/kryahmeth-oss/smart-project-vault) is supported. Leave empty to skip; ARYA works fully without it.",
+                                      "Yalnız Community Edition desteklenir (github.com/kryahmeth-oss/smart-project-vault). Boş bırakırsan atlanır; ARYA onsuz da tam çalışır.") })),
+    h("div", { class: "satir", style: "justify-content:flex-end;margin-top:6px" },
+      h("button", { class: "btn ana", text: L("Finish", "Bitir"), onclick: async () => {
+        const g = { cevap_modu: mod.value, kurulum_tamam: true };
+        if (ad.value.trim()) g.hitap = ad.value.trim();
+        await dene(() => api("ayarlar", g), L("Setup complete", "Kurulum tamamlandı"));
+        kapsul.remove(); ciz();
+      } }))));
+  document.body.append(kapsul);
+}
+if (!DIL_BILGI.kurulum_tamam) setTimeout(sihirbaz, 300);
+
+// ---------------------------------------------------------------- Ana Sayfa
+async function sAna() {
+  const d = await api("ozet");
+  modCiz(Object.assign({}, d.modlar, { cevrimici: d.cevrimici }));
+  document.getElementById("yedek-bilgi").textContent = d.son_yedek ? "Son yedek: " + tarihYaz(d.son_yedek, true) : "Henüz yedek alınmadı";
+  const saat = new Date().getHours();
+  const selam = saat < 11 ? "Günaydın" : saat < 17 ? "İyi günler" : saat < 22 ? "İyi akşamlar" : "İyi geceler";
+  const st = d.istatistik;
+  const hava = d.hava ? h("div", { class: "meta" }, "Hava: " + d.hava.metin.split(". Gün içinde")[0] + ". ", h("span", { text: `(${tarihYaz(d.hava.zaman, true)} bilgisi)` })) :
+    h("div", { class: "meta", text: "Kayıtlı hava bilgisi yok." });
+  const oncelik = h("ul", { class: "liste" }, d.oncelikler.length ? d.oncelikler.map((g, i) => gorevSatiri(g, sAnaYenile, i + 1)) : h("li", {}, bos("Açık görev yok. Üstteki kutuya 'görev ekle …' yazabilirsin.")));
+  const sp = d.son_proje;
+  const kaldigin = sp ? h("div", {},
+      h("div", { class: "satir" }, h("b", { text: sp.ad }), h("span", { class: "etiket " + (DURUM_RENK[sp.durum] || ""), text: DURUMLAR[sp.durum] || sp.durum })),
+      h("div", { class: "meta", text: "Son çalışma: " + (tarihYaz(sp.son_calisma, true) || "—") }),
+      d.son_proje_gorev.length ? h("div", { style: "margin-top:8px" }, "Sıradaki iş: ", h("b", { text: d.son_proje_gorev[0].baslik })) : null,
+      h("div", { style: "margin-top:12px" }, h("button", { class: "btn ana", onclick: () => git("proje", sp.id), text: "Proje masasını aç →" })))
+    : bos("Henüz proje etkinliği yok.");
+  const ozel = h("ul", { class: "liste" }, d.ozel_gunler.length ? d.ozel_gunler.map(o => h("li", {}, h("div", { class: "govde" }, h("b", { text: o.ad })), h("span", { class: "etiket " + (o.kalan <= 3 ? "pembe" : ""), text: o.kalan === 0 ? "bugün" : o.kalan + " gün" }))) : h("li", {}, bos("30 gün içinde özel gün yok.")));
+  const hat = d.hatirlatmalar.length ? h("ul", { class: "liste" }, d.hatirlatmalar.map(x => h("li", {}, h("span", { class: "etiket cam", text: x.saat }), h("div", { class: "govde", text: x.mesaj })))) : bos("Bugün kayıtlı hatırlatma yok.");
+  const bild = d.bildirimler.length ? h("ul", { class: "liste" }, d.bildirimler.slice(0, 6).map(b => h("li", {}, h("span", { class: "etiket " + ({ kritik: "kirmizi", onemli: "sari", normal: "mor" }[b.seviye] || ""), text: b.seviye }), h("div", { class: "govde" }, h("div", { text: b.metin }), h("div", { class: "meta", text: `${b.zaman} · ${b.durum}` }))))) : bos("Yeni bildirim yok.");
+  const hizliAra = h("form", { class: "satir", onsubmit: (e) => { e.preventDefault(); const q = e.target.querySelector("input").value.trim(); if (q) { DOSYA.q = q; DOSYA.sekme = "ara"; DOSYA.otomatik = true; git("dosyalar"); } } },
+    h("input", { class: "alan", style: "flex:1", placeholder: "Hızlı dosya arama… (ör. ürün föyü)" }), h("button", { class: "btn", text: "Ara" }));
+  return h("div", {},
+    h("h1", { text: `${selam}${d.hitap ? ", " + d.hitap : ""}` }),
+    h("p", { class: "alt" }, d.tarih + ". ", d.diger_gorev_sayisi ? `${d.oncelikler.length + d.diger_gorev_sayisi} açık işin var.` : ""),
+    h("div", { class: "izgara i3", style: "margin-bottom:16px" },
+      h("div", { class: "kart vurgu", style: "grid-column:span 2" }, h("div", { class: "satir ara" }, h("h3", { text: "ARYA ile yazış" }), h("button", { class: "btn kucuk hayalet", onclick: () => git("sohbet"), text: "Tüm yazışma →" })), sohbetKutusu(true)),
+      h("div", { class: "kart" }, h("h3", { text: "Hızlı dosya arama" }), hizliAra, h("div", { style: "margin-top:14px" }, h("button", { class: "btn kucuk", text: "⇩ Evrak Masası", onclick: () => git("evrak") }), " ", h("button", { class: "btn kucuk", text: "◉ Proje Radarı", onclick: () => git("radar") })),
+        sesDurumu())),
+    h("div", { class: "izgara i4", style: "margin-bottom:16px" },
+      h("div", { class: "kart" }, h("div", { class: "sayi" }, st.gorev, h("small", { text: "açık görev" }))),
+      h("div", { class: "kart" }, h("div", { class: "sayi" }, st.proje, h("small", { text: "proje" }))),
+      h("div", { class: "kart" }, h("div", { class: "sayi" }, st.fikir, h("small", { text: "fikir" }))),
+      h("div", { class: "kart" }, h("div", { class: "sayi" }, st.dizin.toplam || 0, h("small", {}, "dosya dizinde", " · ", st.dizin.asama)))),
+    h("div", { class: "izgara i3" },
+      h("div", { class: "kart vurgu", style: "grid-column:span 2" }, h("div", { class: "satir ara" }, h("h3", { text: "Bugünün öncelikleri" }), h("button", { class: "btn kucuk hayalet", onclick: () => git("gorevler"), text: "Tümü →" })), oncelik),
+      h("div", { class: "kart" }, h("h3", { text: "Kaldığın yer" }), kaldigin),
+      h("div", { class: "kart" }, h("h3", { text: "Bugünkü hatırlatmalar" }), hat, h("div", { style: "margin-top:10px" }, hava)),
+      h("div", { class: "kart" }, h("h3", { text: "Yaklaşan özel günler" }), ozel),
+      h("div", { class: "kart" }, h("h3", { text: "Son bildirimler" }), bild),
+      d.gecici.length ? h("div", { class: "kart" }, h("h3", { text: "Bugün için aklımda" }), h("ul", { class: "liste" }, d.gecici.map(k => h("li", { text: k.icerik })))) : null));
+}
+function sAnaYenile() { if (MEVCUT.sayfa === "ana") ciz(); }
+
+// ================================================================ ARYA 3
+const MOTOR_RENK = (m) => !m ? "" : m.startsWith("Yerel YZ") ? "mor" : m.startsWith("Komut") ? "cam" : "sari";
+function balon(m) {
+  const ben = m.rol === "kullanici";
+  const ek = m.ek || {};
+  return h("div", { class: "balon " + (ben ? "ben" : "arya") },
+    h("div", { text: m.metin || "" }),
+    ek.dosyalar ? h("div", { class: "balon-ek" }, ek.dosyalar.map(d => h("button", { class: "btn kucuk", title: d.yol, text: "📄 " + d.ad, onclick: () => dene(() => api("ac", { yol: d.yol }), "Açılıyor") }))) : null,
+    ek.onay ? h("div", { class: "uyari", style: "margin-top:8px" }, "Onay bekliyor — ", h("b", { text: ek.onay.eylem }), ek.onay.hedef ? " → " + ek.onay.hedef : "", h("div", { class: "meta", text: `Onaylamak için “${ek.onay.ornek}” yaz; vazgeçmek için “hayır”.` })) : null,
+    ek.proje_id ? h("button", { class: "btn kucuk", style: "margin-top:6px", text: "◈ Proje masasını aç", onclick: () => git("proje", ek.proje_id) }) : null,
+    ek.radar ? h("button", { class: "btn kucuk", style: "margin-top:6px", text: "Proje Radarı →", onclick: () => git("radar") }) : null,
+    ek.zaman ? h("button", { class: "btn kucuk", style: "margin-top:6px", text: "Zaman Makinesi →", onclick: () => git("zaman", ek.zaman) }) : null,
+    ek.toplanti_hazirlik ? h("button", { class: "btn kucuk", style: "margin-top:6px", text: "Hazırlık ekranı →", onclick: () => git("toplanti") }) : null,
+    ek.denetim ? denetimListesi(ek.denetim, true) : null,
+    h("div", { class: "alt" }, (m.kanal === "ses" ? "🎙 " : m.kanal === "hatirlatma" ? "⏰ " : "") + tarihYaz(m.zaman, true),
+      !ben && m.motor ? h("span", { class: "etiket " + MOTOR_RENK(m.motor), style: "margin-left:8px", text: m.motor }) : null,
+      m.durum ? h("span", { class: "etiket sari", style: "margin-left:6px", text: m.durum }) : null));
+}
+function sohbetKutusu(kisa) {
+  const akis = h("div", { class: "sohbet-akis" + (kisa ? " kisa" : "") });
+  const girdi = h("textarea", { class: "alan", rows: 1, placeholder: "ARYA'ya yaz… (Enter gönderir, Shift+Enter yeni satır)", style: "flex:1;resize:none;min-height:42px;max-height:160px" });
+  const sesli = h("input", { type: "checkbox" });
+  let yukleniyor = false;
+  async function yukle() {
+    const r = await api("sohbet?sinir=" + (kisa ? 6 : 120));
+    akis.replaceChildren(...(r.mesajlar.length ? r.mesajlar.map(balon) : [bos("Henüz yazışma yok. Bir şey sor ya da komut ver: “Bugün neler var?”, “ürün föyünü bul”, “Yarın 10'da toplantıyı hatırlat”.")]));
+    akis.scrollTop = akis.scrollHeight;
+    return r;
+  }
+  async function gonder() {
+    const m = girdi.value.trim(); if (!m || yukleniyor) return;
+    yukleniyor = true; girdi.value = ""; girdi.disabled = true;
+    akis.append(balon({ rol: "kullanici", metin: m, zaman: new Date().toISOString() }), h("div", { class: "balon arya bekliyor", text: "…" }));
+    akis.scrollTop = akis.scrollHeight;
+    try { await api("sohbet", { metin: m, sesli: sesli.checked }); } catch (e) { tost(e.message, true); }
+    yukleniyor = false; girdi.disabled = false; girdi.focus();
+    await yukle();
+  }
+  girdi.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); gonder(); } });
+  const kutu = h("div", {}, akis,
+    h("div", { class: "satir", style: "margin-top:10px;align-items:flex-end" }, girdi,
+      h("button", { class: "btn", title: "Sesle konuş (mikrofon)", text: "🎙", onclick: () => dene(() => api("dinle", {}), "Dinliyorum…") }),
+      h("button", { class: "btn ana", text: "Gönder", onclick: gonder })),
+    h("div", { class: "satir meta", style: "margin-top:6px" }, h("label", { class: "satir", style: "gap:6px;cursor:pointer" }, sesli, "Cevabı sesli de oku"),
+      h("span", { style: "margin-left:auto" }, "Sesli ve yazılı komutlar aynı motordan geçer.")));
+  yukle().then(r => { if (r && r.yz) kutu.dataset.yz = r.yz.kurulu ? "1" : "0"; });
+  setTimeout(() => girdi.focus(), 50);
+  // ARYA 6.2: yazışma kendiliğinden yenilenir — hatırlatma, yemek/mola ve bildirimler sayfa yenilenmeden görünür
+  let sonImza = "";
+  const izle = setInterval(async () => {
+    if (!akis.isConnected) { clearInterval(izle); return; }
+    if (yukleniyor || document.hidden) return;
+    try {
+      const r = await api("sohbet?sinir=" + (kisa ? 6 : 120));
+      const son = r.mesajlar[r.mesajlar.length - 1];
+      const imza = son ? (son.id || "") + "|" + son.zaman : "";
+      if (sonImza && imza !== sonImza && !yukleniyor) {
+        akis.replaceChildren(...r.mesajlar.map(balon));
+        akis.scrollTop = akis.scrollHeight;
+      }
+      sonImza = imza;
+    } catch (e) { /* ARYA yeniden başlıyor olabilir; bir sonraki turda yeniden dener */ }
+  }, 8000);
+  return kutu;
+}
+async function sSohbet() {
+  const r = await api("sohbet?sinir=1");
+  const mod = r.mod;
+  const modSec = h("div", { class: "satir" }, [["sesli_yazili", "Sesli + yazılı"], ["yazili", "Yalnız yazılı"], ["sesli", "Yalnız sesli"]].map(([k, ad]) =>
+    h("button", { class: "btn kucuk" + (mod === k ? " ana" : ""), text: ad, onclick: async () => { await dene(() => api("sohbet/mod", { mod: k }), "Cevap modu: " + ad); ciz(); } })));
+  const yz = r.yz || {};
+  return h("div", {}, h("div", { class: "satir ara" }, h("h1", { text: "ARYA ile yazış" }),
+      h("button", { class: "btn kucuk hayalet", text: "Geçmişi temizle", onclick: async () => { if (!confirm("Bütün yazışma geçmişi (sesli konuşma kayıtları dahil) kalıcı olarak silinecek. Emin misin?")) return; await dene(() => api("sohbet/temizle", { onay: true }), "Geçmiş temizlendi"); ciz(); } })),
+    h("p", { class: "alt" }, "Cevap modu: ", modSec, h("span", { class: "meta", style: "margin-left:10px", text: yz.kurulu ? `Yerel yapay zekâ: ${yz.model} (internete gitmez)` : "Yerel yapay zekâ kurulu değil — açık uçlu sorular sınırlı." })),
+    h("div", { class: "kart" }, sohbetKutusu(false)));
+}
+
+// ---------------- Proje Radarı
+async function sRadar() {
+  const r = await api("radar");
+  const pk = (p) => h("li", {}, h("div", { class: "govde" }, h("div", { class: "ust-satir" }, h("a", { href: "#", text: p.ad, onclick: (e) => { e.preventDefault(); git("proje", p.id); } }), h("span", { class: "etiket " + (DURUM_RENK[p.durum] || ""), text: DURUMLAR[p.durum] || p.durum || "" })),
+      h("div", { class: "meta", text: [p.son ? `son hareket ${tarihYaz(p.son)} (${p.kaynak === "dosya" ? "dosya değişikliği" : "ARYA kaydı"})` : "kayıt yok", p.acik_gorev ? `${p.acik_gorev} açık iş` : null, p.sonraki ? "sıradaki: " + p.sonraki : null].filter(Boolean).join(" · ") })),
+    p.gun != null ? h("span", { class: "etiket " + (p.gun > 30 ? "sari" : "cam"), text: p.gun + " gün" }) : null);
+  const liste = (a, m) => a.length ? h("ul", { class: "liste" }, a.map(pk)) : bos(m);
+  return h("div", {}, h("h1", { text: "Proje Radarı" }),
+    h("p", { class: "alt", text: "Son hareket ARYA kayıtları ve ilişkili klasörlerdeki dosya değişikliklerinden hesaplanır. Bir dosyanın değişmesi projenin bittiği anlamına gelmez." }),
+    h("div", { class: "izgara i2" },
+      kart(`Aktif projeler (${r.aktif.length})`, liste(r.aktif, "Son 14 günde hareket gören proje yok.")),
+      kart(`Uzun süredir bekleyen (${r.bekleyen.length})`, liste(r.bekleyen, "30 günden uzun hareketsiz proje yok.")),
+      kart("Yaklaşan teslimler", r.teslimler.length ? h("ul", { class: "liste" }, r.teslimler.map(t => h("li", {}, teslimEtiket(t.son_tarih), h("div", { class: "govde" }, h("div", { text: t.baslik }), h("div", { class: "meta", text: t.proje || "" }))))) : bos("14 gün içinde teslim tarihi yok.")),
+      kart("Karar bekleyen işler", r.karar_bekleyen.length ? h("ul", { class: "liste" }, r.karar_bekleyen.map(pk)) : bos("Karar bekleyen iş kaydı yok.")),
+      kart("Son çalışılanlar", liste(r.son, "Henüz kayıt yok.")),
+      kart(`Hiç kaydı olmayan projeler (${r.kayitsiz.length})`, r.kayitsiz.length ? h("div", { class: "meta", text: r.kayitsiz.map(p => p.ad).join(" · ") }) : bos("Hepsinde kayıt var."))),
+    r.oneriler.length ? h("div", { class: "kart", style: "margin-top:16px" }, h("h3", { text: "ARYA'nın klasör eşleştirme önerileri (onayını bekliyor)" }),
+      h("ul", { class: "liste" }, r.oneriler.map(o => h("li", {}, h("div", { class: "govde" }, h("div", { class: "yol", text: o.yol }), h("div", { class: "meta", text: `→ ${o.proje} · benzerlik ${Math.round(o.guven * 100)}%` })),
+        h("button", { class: "btn kucuk", text: "Doğru", onclick: async () => { await dene(() => api(`proje_baglanti/${o.id}/onayla`, {}), "Bağlandı"); ciz(); } }),
+        h("button", { class: "btn kucuk hayalet", text: "Yanlış", onclick: async () => { await dene(() => api(`proje_baglanti/${o.id}/reddet`, {}), "Reddedildi"); ciz(); } }))))) : null);
+}
+
+// ---------------- Evrak Masası
+function denetimListesi(d, kisa) {
+  if (!d) return null;
+  const renk = { kritik: "kirmizi", uyari: "sari", bilgi: "cam" };
+  return h("div", { style: "margin-top:8px" }, h("div", { class: "meta", text: d.ozet }),
+    (d.bulgular || []).length ? h("ul", { class: "liste" }, d.bulgular.slice(0, kisa ? 4 : 50).map(b => h("li", {}, h("span", { class: "etiket " + (renk[b.seviye] || ""), text: b.seviye }), h("div", { class: "govde" }, h("div", {}, h("b", { text: b.tur + ": " }), b.aciklama), b.kaynak ? h("div", { class: "meta", text: "Kaynak: " + b.kaynak }) : null)))) : null);
+}
+async function dosyaOku(f) {
+  return new Promise((coz, red) => { const r = new FileReader(); r.onload = () => coz(String(r.result).split(",")[1]); r.onerror = red; r.readAsDataURL(f); });
+}
+let EVRAK_SECILI = null;
+async function sEvrak(p) {
+  if (p) EVRAK_SECILI = Number(p);
+  const [liste, projeler] = await Promise.all([api("evrak"), api("projeler")]);
+  const sonuc = h("div", { id: "evrak-sonuc" });
+  const sec = h("input", { type: "file", multiple: true, style: "display:none", onchange: (e) => yukle(e.target.files) });
+  const alan = h("div", { class: "birak" }, h("div", { style: "font-size:28px", text: "⇩" }), h("div", { text: "Belgeyi buraya sürükle-bırak ya da " }), h("button", { class: "btn kucuk", text: "Dosya seç", onclick: () => sec.click() }),
+    h("div", { class: "meta", style: "margin-top:6px", text: "PDF, Word, Excel, PowerPoint, metin. ARYA bir KOPYASINI alır; asıl dosyana dokunmaz. Taranmış PDF ve görselleri okuyamazsa açıkça söyler." }), sec);
+  alan.ondragover = (e) => { e.preventDefault(); alan.classList.add("uzerinde"); };
+  alan.ondragleave = () => alan.classList.remove("uzerinde");
+  alan.ondrop = (e) => { e.preventDefault(); alan.classList.remove("uzerinde"); yukle(e.dataTransfer.files); };
+  async function yukle(dosyalar) {
+    for (const f of dosyalar) {
+      if (f.size > 40 * 1024 * 1024) { tost(f.name + ": 40 MB'tan büyük", true); continue; }
+      const veri = await dosyaOku(f);
+      const r = await dene(() => api("evrak", { ad: f.name, veri }));
+      EVRAK_SECILI = r.id;
+      tost(r.okundu ? `${r.ad} okundu` : `${r.ad} eklendi ama içeriği okunamadı`, !r.okundu);
+    }
+    ciz();
+  }
+  const secili = EVRAK_SECILI ? liste.find(x => x.id === EVRAK_SECILI) : liste[0];
+  let panelEl = bos("Bir belge seç.");
+  if (secili) {
+    const goster = (x) => sonuc.replaceChildren(x);
+    const soru = h("input", { class: "alan", style: "flex:1", placeholder: "Bu belgeye soru sor ya da içinde ara…" });
+    const prj = h("select", { class: "alan" }, h("option", { value: "", text: "Projeye bağla…" }), projeler.map(p => h("option", { value: p.id, text: p.ad, selected: secili.proje_id === p.id })));
+    panelEl = h("div", {}, h("div", { class: "satir ara" }, h("h3", { text: secili.ad }), h("span", { class: "etiket " + (secili.okundu ? "yesil" : "kirmizi"), text: secili.okundu ? "içerik okundu" : "okunamadı" })),
+      h("div", { class: "satir", style: "flex-wrap:wrap;margin:10px 0" },
+        h("button", { class: "btn", text: "Özetle", onclick: async () => { goster(bos("Özetleniyor…")); const r = await dene(() => api(`evrak/${secili.id}/ozetle`, {})); goster(h("div", {}, h("div", { style: "white-space:pre-wrap", text: r.ozet }), h("div", { class: "meta", text: r.motor }))); } }),
+        h("button", { class: "btn", text: "Teknik denetim", onclick: async () => { goster(bos("Denetleniyor…")); goster(denetimListesi(await dene(() => api(`evrak/${secili.id}/denetle`, {})))); } }),
+        h("button", { class: "btn", text: "Önceki sürümle karşılaştır", onclick: async () => { const r = await dene(() => api(`evrak/${secili.id}/karsilastir`, {})); goster(h("div", {}, h("div", { text: r.ozet }), h("ul", { class: "liste" }, (r.satirlar || []).slice(0, 40).map(([t, s]) => h("li", {}, h("span", { class: "etiket " + (t === "+" ? "yesil" : "kirmizi"), text: t }), h("div", { class: "govde", text: s })))))); } }),
+        h("button", { class: "btn", text: "Bilgi Kütüphanesi'ne ekle", onclick: () => dene(() => api(`evrak/${secili.id}/kutuphane`, {}), "Kütüphaneye eklendi") }),
+        h("button", { class: "btn", text: "Onaylı sürüm olarak sakla", onclick: () => { if (confirm("Bu belge 'onaylı sürüm' olarak kilitlenecek (kopyası saklanır). Devam?")) dene(() => api(`evrak/${secili.id}/kilitle`, {}), "Onaylı sürüm saklandı"); } }),
+        prj, h("button", { class: "btn kucuk", text: "Bağla", onclick: () => prj.value && dene(() => api(`evrak/${secili.id}/proje`, { proje_id: prj.value }), "Projeye bağlandı") })),
+      h("div", { class: "satir" }, soru,
+        h("button", { class: "btn", text: "İçinde ara", onclick: async () => { const r = await dene(() => api(`evrak/${secili.id}/ara`, { sorgu: soru.value })); goster(r.sonuc.length ? h("ul", { class: "liste" }, r.sonuc.map(x => h("li", {}, h("span", { class: "etiket", text: "s." + x.sayfa }), h("div", { class: "govde", text: x.satir })))) : bos("Bulunamadı.")); } }),
+        h("button", { class: "btn ana", text: "Sor", onclick: async () => { goster(bos("Düşünüyorum… (yerel model birkaç dakika sürebilir)")); const r = await dene(() => api(`evrak/${secili.id}/sor`, { soru: soru.value })); goster(h("div", {}, h("div", { style: "white-space:pre-wrap", text: r.cevap }), h("div", { class: "meta", text: r.motor || "" }))); } })),
+      h("div", { style: "margin-top:12px" }, sonuc));
+  }
+  return h("div", {}, h("h1", { text: "Akıllı Evrak Masası" }), h("p", { class: "alt", text: "Belgeni bırak; özetle, içinde ara, karşılaştır, teknik denetimden geçir, projeye bağla." }),
+    h("div", { class: "izgara i3" },
+      h("div", { class: "kart" }, alan, h("h3", { style: "margin-top:16px", text: "Masadaki belgeler" }),
+        liste.length ? h("ul", { class: "liste" }, liste.map(x => h("li", { style: "cursor:pointer" + (secili && x.id === secili.id ? ";background:rgba(124,108,255,.08)" : ""), onclick: () => { EVRAK_SECILI = x.id; ciz(); } },
+          h("span", { class: "etiket", text: x.tur }), h("div", { class: "govde" }, h("div", { text: x.ad }), h("div", { class: "meta", text: tarihYaz(x.eklenme, true) + (x.okundu ? "" : " · okunamadı") })),
+          h("button", { class: "btn kucuk hayalet", text: "✕", title: "Masadan kaldır (asıl dosyaya dokunulmaz)", onclick: async (e) => { e.stopPropagation(); await dene(() => api(`evrak/${x.id}/kaldir`, {})); if (EVRAK_SECILI === x.id) EVRAK_SECILI = null; ciz(); } })))) : bos("Masa boş.")),
+      h("div", { class: "kart", style: "grid-column:span 2" }, panelEl)));
+}
+
+// ---------------- Zaman Makinesi
+async function sZaman(p) {
+  const tarih = p || new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const z = await api("zaman?tarih=" + tarih);
+  const sec = h("input", { type: "date", class: "alan", value: tarih, onchange: (e) => git("zaman", e.target.value) });
+  const olay = z.olaylar.length ? h("ul", { class: "liste" }, z.olaylar.map(o => h("li", {}, h("span", { class: "etiket cam", text: o.zaman.slice(11, 16) }), h("span", { class: "etiket", text: o.tur }), h("div", { class: "govde", text: o.aciklama })))) : bos("ARYA'da bu güne ait kayıt yok.");
+  const dosya = z.degisen_dosyalar.length ? h("ul", { class: "liste" }, z.degisen_dosyalar.map(d => h("li", {}, h("span", { class: "etiket", text: new Date(d.mtime * 1000).toTimeString().slice(0, 5) }), h("div", { class: "govde" }, h("div", { text: d.ad }), h("div", { class: "meta yol", text: d.yol }))))) : bos("Dizinlenen klasörlerde bu gün değişen dosya yok.");
+  return h("div", {}, h("div", { class: "satir ara" }, h("h1", { text: "Zaman Makinesi" }), h("div", { class: "satir" },
+      h("button", { class: "btn kucuk", text: "◀", onclick: () => git("zaman", new Date(new Date(tarih).getTime() - 864e5).toISOString().slice(0, 10)) }), sec,
+      h("button", { class: "btn kucuk", text: "▶", onclick: () => git("zaman", new Date(new Date(tarih).getTime() + 864e5).toISOString().slice(0, 10)) }))),
+    h("p", { class: "alt" }, T(z.gun_adi) + ". ", "Solda ARYA'ya kayıtlı işler; sağda yalnızca değişiklik zamanı bilinen dosyalar. Bir dosyanın o gün değişmesi, onda ne yaptığını göstermez."),
+    h("div", { class: "izgara i2" },
+      h("div", {}, kart("ARYA kayıtları", olay),
+        z.tamamlanan.length ? kart("Tamamlanan işler", h("ul", { class: "liste" }, z.tamamlanan.map(x => h("li", { text: "✓ " + x.baslik })))) : null,
+        z.notlar.length ? kart("Notlar", h("ul", { class: "liste" }, z.notlar.map(x => h("li", { text: x.icerik })))) : null,
+        z.gorusmeler.length ? kart("Ajanda", h("ul", { class: "liste" }, z.gorusmeler.map(x => h("li", { text: `${x.saat || ""} ${x.kurum || ""} ${x.kisi ? "— " + x.kisi : ""}` })))) : null),
+      kart(`Değişen dosyalar (${z.degisen_dosyalar.length})`, dosya)));
+}
+
+// ---------------- Geliştirme Defteri
+async function sGelistirme() {
+  const r = await api("gelistirme");
+  const gr = await api("gelistirme4");
+  const kopya = gr.gruplar.reduce((t, g) => t + g.kopyalar.length, 0), gecici = gr.gruplar.filter(g => g.gecici).length + gr.gruplar.reduce((t, g) => t + g.kopyalar.filter(k => k.gecici).length, 0);
+  const ozet = h("div", { class: "kart vurgu", style: "margin-bottom:16px" }, h("h3", { text: `${r.length} kayıt → ${gr.gruplar.length} proje` }),
+    h("p", { class: "meta", text: `${kopya} kayıt aynı projenin başka sürümü/kopyası, ${gecici} kayıt geçici ya da İndirilenler'deki teslim klasörü olarak ayrıldı. Hiçbir klasör silinmedi.` }),
+    h("details", {}, h("summary", { text: "Gruplu liste" }), h("ul", { class: "liste" }, gr.gruplar.map(g => h("li", {}, h("div", { class: "govde" }, h("b", { text: g.ana.ad }), g.gecici ? h("span", { class: "etiket sari", text: "geçici" }) : null, g.ana.surum ? h("span", { class: "etiket mor", text: "v" + g.ana.surum }) : null, h("div", { class: "meta yol", text: g.ana.yol }),
+      g.kopyalar.length ? h("div", { class: "meta", text: "Diğer sürümler/kopyalar: " + g.kopyalar.map(k => k.ad + (k.gecici ? " (geçici)" : "")).join(", ") }) : null))))));
+  return h("div", {}, h("h1", { text: "Geliştirme Defteri" }), h("p", { class: "alt", text: "Bilgisayardaki yazılım projelerin: teknoloji, sürüm, son değişiklik (git), son rapor ve test dosyaları. ARYA kaynak kodlarını yalnızca okur. “Arya, Claude'a bu hatayı düzelttirmek için prompt hazırla” dersen proje raporuna dayalı talimat hazırlar." }), ozet,
+    r.length ? h("div", { class: "izgara i2" }, r.map(g => kart(null, h("div", { class: "satir ara" }, h("h3", { text: g.ad }), g.surum ? h("span", { class: "etiket mor", text: "v" + g.surum }) : null),
+      h("div", { class: "meta yol", text: g.yol }), h("div", { class: "satir", style: "flex-wrap:wrap;margin:6px 0" }, (g.teknoloji || "?").split(", ").map(t => h("span", { class: "etiket cam", text: t }))),
+      g.son_degisim ? h("div", { class: "meta", text: "Son değişiklik: " + tarihYaz(new Date(g.son_degisim * 1000).toISOString(), true) }) : null,
+      g.git_son ? h("div", { style: "margin-top:6px" }, h("b", { text: "Git: " }), g.git_son) : null,
+      g.son_rapor ? h("div", { style: "margin-top:6px" }, h("b", { text: "Son rapor: " }), g.son_rapor, g.son_rapor_ozet ? h("div", { class: "meta", text: g.son_rapor_ozet }) : null) : null,
+      g.test_raporu.length ? h("div", { class: "meta", text: "Test/rapor: " + g.test_raporu.join(", ") }) : null,
+      g.son_dosyalar.length ? h("div", { class: "meta", text: "Son dosyalar: " + g.son_dosyalar.slice(0, 5).join(", ") }) : null,
+      h("div", { style: "margin-top:8px" }, h("button", { class: "btn kucuk", text: "Klasörü göster", onclick: () => dene(() => api("ac", { yol: g.yol, klasorde: true })) }))))) : bos("Henüz kayıt yok. Sistem sayfasından 'Bilgisayarı keşfet'i çalıştır."));
+}
+
+// ---------------- Kreatif Stüdyo
+async function sKreatif() {
+  const r = await api("kreatif");
+  const f = await api("filmler");
+  const istem = h("div", {});
+  const filmKart = (x) => kart(null, h("div", { class: "satir ara" }, h("h3", { text: x.ad }), h("span", { class: "etiket", text: x.son_zaman })),
+    h("div", { class: "meta", text: `${x.dosya} dosya · ${x.video} video · son sürüm: ${x.son}` }),
+    h("div", { class: "satir", style: "flex-wrap:wrap;margin:6px 0" }, Object.entries(x.formatlar).map(([o, n]) => h("span", { class: "etiket cam", text: `${o} × ${n}` })), x.diller.map(d => h("span", { class: "etiket pembe", text: d })), x.seslendirme ? h("span", { class: "etiket", text: "seslendirme var" }) : null),
+    x.sahneler.length ? h("div", { class: "meta", text: "Sahneler: " + x.sahneler.map(s => s.no + (s.onayli ? " ✓" : "")).join(", ") + (x.eksik_sahne_numaralari.length ? ` · numara boşluğu (eksik olabilir): ${x.eksik_sahne_numaralari.join(", ")}` : "") }) : h("div", { class: "meta", text: "Dosya adlarında sahne numarası yok." }),
+    h("div", { style: "margin-top:8px" }, h("button", { class: "btn kucuk", text: "Gemini istemi hazırla", onclick: async () => { const s = await dene(() => api("komut", { metin: `${x.ad} sahnesi için Gemini video promptu hazırla` })); istem.replaceChildren(h("div", { class: "kart vurgu" }, h("h3", { text: "Gemini video istemi — " + x.ad }), h("pre", { style: "white-space:pre-wrap", text: s.cevap }))); istem.scrollIntoView(); } })));
+  const sablon = h("details", { class: "kart", style: "margin-bottom:16px" }, h("summary", { text: "Hazır şablonlar (sade, abartısız)" }), Object.entries(f.sablonlar).map(([ad, m]) => h("div", { style: "margin-top:10px" }, h("b", { text: ad }), h("pre", { class: "alinti kucuk-yazi", style: "white-space:pre-wrap", text: m }))));
+  return h("div", {}, h("h1", { text: "Kreatif Stüdyo" }), h("p", { class: "alt", text: "Film projelerin, sahneleri ve formatları. Oran gerçek video boyutundan (yoksa dosya adından) okunur; onay yalnızca dosya/klasör adında 'onay/final' geçenler için gösterilir — kesin onay değildir." }),
+    f.filmler.length ? h("div", {}, h("h2", { text: "Film projeleri" }), h("div", { class: "izgara i2", style: "margin-bottom:16px" }, f.filmler.slice(0, 12).map(filmKart))) : null, istem, sablon,
+    r.gruplar.length ? h("div", { class: "izgara i3" }, r.gruplar.map(g => kart(null, h("h3", { text: g.grup }),
+      h("div", { class: "meta", text: `${g.adet} dosya · ${g.video || 0} video · ${g.tasarim || 0} tasarım · son ${tarihYaz(new Date(g.son * 1000).toISOString())}` }),
+      g.oranlar ? h("div", { class: "satir", style: "flex-wrap:wrap;margin-top:6px" }, g.oranlar.split(",").map(o => h("span", { class: "etiket cam", text: o }))) : null,
+      g.diller ? h("div", { class: "satir", style: "flex-wrap:wrap;margin-top:6px" }, [...new Set(g.diller.split(/,\s*/))].map(o => h("span", { class: "etiket pembe", text: o }))) : null,
+      h("ul", { class: "liste" }, r.dosyalar.filter(d => d.grup === g.grup).slice(0, 6).map(d => h("li", {}, h("span", { class: "etiket", text: d.tur }), h("div", { class: "govde" }, h("div", { text: d.ad }), h("div", { class: "meta", text: [d.oran, d.dil, d.sure_sn ? Math.round(d.sure_sn) + " sn" : null, d.surum].filter(Boolean).join(" · ") || "—" })),
+        h("button", { class: "btn kucuk hayalet", text: "↗", title: "Aç", onclick: () => dene(() => api("ac", { yol: d.yol })) }))))))) : bos("Henüz kreatif dosya kaydı yok."));
+}
+
+// ---------------- Toplantı hazırlığı ve Ajanda
+async function sToplanti() {
+  const [hz, aj] = await Promise.all([api("toplanti_hazirlik?gun=1"), api("yonetici_ajandasi")]);
+  const bugunHz = await api("toplanti_hazirlik?gun=0");
+  const kartlar = (x) => (x.toplantilar || []).map(t => kart(t.baslik, t.proje ? h("div", { class: "meta", text: "◈ " + t.proje }) : null, t.notlar ? h("p", { text: t.notlar }) : null,
+    t.onceki.length ? h("div", {}, h("b", { text: "Önceki görüşmeler" }), h("ul", { class: "liste" }, t.onceki.map(o => h("li", {}, h("div", { class: "govde" }, h("div", { text: (o.baslik || "") + " · " + tarihYaz(o.baslangic) }), o.kararlar ? h("div", { class: "meta", text: "Kararlar: " + o.kararlar }) : null))))) : null,
+    t.acik_isler.length ? h("div", {}, h("b", { text: "Açık işler" }), h("ul", { class: "liste" }, t.acik_isler.map(g => h("li", { text: g.baslik })))) : null,
+    t.ilgili_notlar.length ? h("div", {}, h("b", { text: "İlgili notlar" }), h("ul", { class: "liste" }, t.ilgili_notlar.map(n => h("li", { text: n.icerik })))) : null,
+    t.belgeler.length ? h("div", {}, h("b", { text: "İlgili belgeler" }), h("div", { class: "satir", style: "flex-wrap:wrap" }, t.belgeler.map(b => h("button", { class: "btn kucuk", text: "📄 " + b.ad, onclick: () => dene(() => api("ac", { yol: b.yol })) })))) : null,
+    t.sorular.length ? h("div", {}, h("b", { text: "Sorulabilecek sorular " }), h("span", { class: "etiket mor", text: t.sorular_kaynak }), h("ul", { class: "liste" }, t.sorular.map(s => h("li", { text: s })))) : null));
+  return h("div", {}, h("h1", { text: "Toplantı Hazırlığı" }), h("p", { class: "alt", text: "Ajanda ve toplantı hatırlatmalarından; önceki görüşme notları, açık işler ve ilgili belgelerle." }),
+    h("h3", { text: "Bugün" }), (bugunHz.toplantilar || []).length ? h("div", { class: "izgara i2" }, kartlar(bugunHz)) : bos(bugunHz.mesaj || "Bugün toplantı yok."),
+    h("h3", { style: "margin-top:18px", text: "Yarın" }), (hz.toplantilar || []).length ? h("div", { class: "izgara i2" }, kartlar(hz)) : bos(hz.mesaj || "Yarın toplantı yok."),
+    h("div", { class: "kart", style: "margin-top:18px" }, h("div", { class: "satir ara" }, h("h3", { text: "Harici Ajanda (salt okunur)" }),
+      h("button", { class: "btn kucuk", text: "İndirilenler'deki son yedeği al", onclick: async () => { const r = await dene(() => api("yonetici_ajandasi/iceri_al", {})); tost(r.mesaj); ciz(); } })),
+      h("p", { class: "meta", text: "ARYA, ajandanın uzak veritabanına bağlanmaz ve hiçbir kaydı değiştirmez. Ajanda'da 'JSON dışa aktar' yapıp bu düğmeye basman yeterli." + (aj.son_alinma ? " Son alınma: " + aj.son_alinma : "") }),
+      aj.gorusmeler.length ? h("ul", { class: "liste" }, aj.gorusmeler.map(z => h("li", {}, h("span", { class: "etiket cam", text: `${z.tarih} ${z.saat || ""}` }), h("div", { class: "govde" }, h("div", { text: `${z.kurum || ""}${z.kisi ? " — " + z.kisi : ""}` }), h("div", { class: "meta", text: [z.tur, z.yer, z.durum, z.notlar].filter(Boolean).join(" · ") }))))) : bos("İçeri alınmış görüşme yok.")));
+}
+
+// ---------------- Kişisel yaşam
+let YASAM_SEKME = "arac";
+async function sYasam() {
+  const r = await api("yasam");
+  const ad = { arac: "🚗 Araç", bahce: "🌿 Bahçe", ev: "🏠 Ev" };
+  const baslik = h("input", { class: "alan", style: "flex:1", placeholder: { arac: "Örn. Yağ ve filtre değişimi", bahce: "Örn. Domates fidesi dikildi", ev: "Örn. Salon boyası rengi" }[YASAM_SEKME] });
+  const km = h("input", { class: "alan", type: "number", placeholder: "km", style: "width:110px" });
+  const tutar = h("input", { class: "alan", type: "number", placeholder: "TL", style: "width:100px" });
+  return h("div", {}, h("h1", { text: "Kişisel" }), h("p", { class: "alt", text: "Bahçe, araç ve ev kayıtların. Sesle de eklenir: “Arabanın yağını değiştirdim, 210 bin km”." }),
+    h("div", { class: "satir", style: "margin-bottom:12px" }, Object.entries(ad).map(([k, a]) => h("button", { class: "btn" + (YASAM_SEKME === k ? " ana" : ""), text: a, onclick: () => { YASAM_SEKME = k; ciz(); } }))),
+    kart(null, h("form", { class: "satir", onsubmit: async (e) => { e.preventDefault(); if (!baslik.value.trim()) return; await dene(() => api("yasam", { modul: YASAM_SEKME, baslik: baslik.value.trim(), km: km.value ? Number(km.value) : null, tutar: tutar.value ? Number(tutar.value) : null }), "Eklendi"); ciz(); } },
+        baslik, YASAM_SEKME === "arac" ? km : null, YASAM_SEKME !== "bahce" ? tutar : null, h("button", { class: "btn ana", text: "Ekle" })),
+      r[YASAM_SEKME].length ? h("ul", { class: "liste" }, r[YASAM_SEKME].map(x => h("li", {}, h("span", { class: "etiket cam", text: x.tarih }), h("div", { class: "govde" }, h("div", { text: x.baslik }), h("div", { class: "meta", text: [x.km ? x.km.toLocaleString("tr-TR") + " km" : null, x.tutar ? x.tutar.toLocaleString("tr-TR") + " TL" : null].filter(Boolean).join(" · ") })),
+        h("button", { class: "btn kucuk hayalet", text: "✕", onclick: async () => { if (!confirm("Bu kaydı sileyim mi?")) return; await dene(() => api(`yasam/${x.id}/sil`, {})); ciz(); } })))) : bos("Kayıt yok.")));
+}
+
+// ---------------- Sistem ve rehber
+async function sSistem() {
+  const r = await api("sistem");
+  const s = r.sistem || {};
+  const k = r.kesif || {};
+  const satir = (a, b) => h("tr", {}, h("td", { class: "meta", text: a }), h("td", { text: b ?? "—" }));
+  const yz = r.yz || {};
+  const ses = r.ses || {};
+  return h("div", {}, h("div", { class: "satir ara" }, h("h1", { text: "Sistem ve keşif" }),
+      h("button", { class: "btn", text: "Bilgisayarı yeniden keşfet", onclick: async () => { await dene(() => api("kesif", {}), "Keşif arka planda başladı (birkaç dakika)"); } })),
+    h("div", { class: "izgara i2" },
+      kart("Bilgisayar", h("table", { class: "tablo" }, satir("Windows", s.windows || s.isletim_sistemi), satir("İşlemci", s.islemci), satir("RAM", s.ram_gb ? `${s.ram_gb} GB (boş ${s.bos_ram_gb} GB)` : null),
+        satir("Ekran kartı", (s.ekran_karti || []).map(g => g.ad).join(", ")), satir("Diskler", (s.diskler || []).map(d => `${d.surucu} ${d.bos_gb}/${d.boyut_gb} GB boş`).join(" · ")),
+        satir("Python", (s.python_surumleri || []).join(" · ") || s.python_arya), satir("Mikrofon", (s.mikrofonlar || []).join(", ")),
+        satir("Türkçe ses", ((s.sesler || {}).turkce || []).join(", ") || "yok"), satir("Öneri", (s.oneri || {}).model)), h("div", { class: "meta", text: s.zaman ? "Bilgi tarihi: " + tarihYaz(s.zaman, true) : "Keşif henüz çalışmadı." })),
+      kart("Yapay zekâ ve ses", h("table", { class: "tablo" }, satir("Yerel model", yz.kurulu ? yz.model : "kurulu değil"), satir("Model durumu", yz.calisiyor ? "açık (boşta kalınca kapanır)" : "kapalı (gerekince açılır)"),
+          satir("Son cevap süresi", yz.son_sure_sn ? yz.son_sure_sn + " sn" : null), satir("Yerel Türkçe ses", ses.secili ? `${ses.secili}${ses.ses ? " (" + ses.ses + ")" : ""}` : "yok — cevaplar yazılı gösterilir"),
+          satir("Kısayol", r.kisayol)), yz.son_hata ? h("div", { class: "uyari", text: yz.son_hata }) : null),
+      kart("Keşif özeti", k.zaman ? h("div", {}, h("div", { class: "meta", text: `${tarihYaz(k.zaman, true)} · ${k.klasor_sayisi} klasör · ${k.dosya_sayisi} dosya · ${k.sure_sn} sn` + (k.zaman_asimi ? " (bazı klasörler süre sınırı nedeniyle kısmen)" : "") }),
+        h("ul", { class: "liste" }, (k.kokler || []).map(x => h("li", { text: `${x.ad}: ${x.alt_klasor} klasör, ${x.gevsek_dosya} dosya` }))),
+        h("div", { class: "meta", text: `${(k.projeler || {}).grup_sayisi || 0} klasör grubu · ${(k.projeler || {}).eslesen_grup || 0} grup ARYA projeleriyle eşleşti (onayını bekliyor) · Geliştirme: ${k.gelistirme || 0} · Kreatif: ${k.kreatif || 0} dosya` }),
+        ((k.projeler || {}).yeni_adaylar || []).length ? h("div", { style: "margin-top:8px" }, h("b", { text: "Yeni proje adayları: " }), h("span", { class: "meta", text: k.projeler.yeni_adaylar.slice(0, 20).map(a => a.grup).join(" · ") })) : null) : bos("Keşif henüz çalışmadı.")),
+      kart("Programlar", s.programlar ? h("div", {}, Object.entries(s.programlar.siniflar || {}).map(([sinif, l]) => h("div", { style: "margin-bottom:8px" }, h("b", { text: sinif + ": " }), h("span", { class: "meta", text: l.slice(0, 10).join(", ") })))) : bos("—"))));
+}
+async function sRehber() {
+  const r = await api("rehber");
+  const el = h("div", { class: "kart rehber" });
+  for (const satir of r.metin.split("\n")) {
+    if (satir.startsWith("# ")) el.append(h("h1", { text: satir.slice(2) }));
+    else if (satir.startsWith("## ")) el.append(h("h3", { text: satir.slice(3) }));
+    else if (satir.startsWith("- ")) el.append(h("div", { style: "padding-left:14px" }, "• " + satir.slice(2).replace(/\*\*/g, "")));
+    else if (satir.trim()) el.append(h("p", { text: satir.replace(/\*\*/g, "") }));
+  }
+  return h("div", {}, el);
+}
+
+
+// ---------------------------------------------------------------- Görevler
+function gorevSatiri(g, yenile, sira) {
+  const tamam = g.durum === "tamamlandi";
+  return h("li", {},
+    h("span", { class: "onay-kutu" + (tamam ? " dolu" : ""), title: tamam ? "Yeniden aç" : "Tamamlandı olarak işaretle",
+      onclick: async () => { await dene(() => api(`gorev/${g.id}/${tamam ? "ac" : "tamamla"}`, {}), tamam ? "Görev yeniden açıldı" : "Tamamlandı ✓"); yenile(); } }, tamam ? "✓" : ""),
+    h("div", { class: "govde" },
+      h("div", { class: "ust-satir" }, sira ? h("span", { class: "meta", text: sira + "." }) : null, h("span", { text: g.baslik, style: tamam ? "text-decoration:line-through;color:var(--soluk)" : "" }), oncelikEtiket(g.oncelik), tamam ? null : teslimEtiket(g.son_tarih), g.bugun ? h("span", { class: "etiket pembe", text: "bugün" }) : null),
+      h("div", { class: "meta" }, g.proje_adi ? "◈ " + g.proje_adi + (g.proje_tahmin ? " (tahmin)" : "") + " · " : "", g.kaynak || "")),
+    yenile === sGorevlerYenile ? h("div", { class: "satir" },
+      h("input", { type: "date", class: "alan kucuk-yazi", value: (g.son_tarih || "").slice(0, 10), title: "Teslim tarihi", onchange: async (e) => { await dene(() => api(`gorev/${g.id}`, { son_tarih: e.target.value || null }), "Tarih güncellendi"); yenile(); } }),
+      h("button", { class: "btn kucuk hayalet", title: "Sil (geri alınabilir)", text: "✕", onclick: async () => { if (!confirm(`"${g.baslik}" görevini sileyim mi?`)) return; await dene(() => api(`gorev/${g.id}/sil`, {}), "Silindi"); yenile(); } })) : null);
+}
+let GOREV_SEKME = "acik";
+function sGorevlerYenile() { if (MEVCUT.sayfa === "gorevler") ciz(); else sAnaYenile(); }
+async function sGorevler() {
+  const [liste, projeler] = await Promise.all([api("gorevler?durum=" + GOREV_SEKME + (MODLAR.alan ? "&alan=" + MODLAR.alan : "")), api("projeler")]);
+  const baslik = h("input", { class: "alan", placeholder: "Yeni görev…", style: "flex:1;min-width:220px" });
+  const tarih = h("input", { type: "date", class: "alan" });
+  const onc = h("select", { class: "alan" }, h("option", { value: "2", text: "Normal öncelik" }), h("option", { value: "1", text: "Önemli" }), h("option", { value: "3", text: "Düşük" }));
+  const pr = h("select", { class: "alan" }, h("option", { value: "", text: "Proje (otomatik)" }), projeler.map(p => h("option", { value: p.id, text: p.ad })));
+  const form = h("form", { class: "satir", onsubmit: async (e) => { e.preventDefault(); if (!baslik.value.trim()) return; const r = await dene(() => api("gorev", { baslik: baslik.value.trim(), son_tarih: tarih.value || null, oncelik: onc.value, proje_id: pr.value || null })); tost(r.mesaj); ciz(); } }, baslik, tarih, onc, pr, h("button", { class: "btn ana", text: "Ekle" }));
+  const sekmeler = h("div", { class: "sekmeler" }, [["acik", "Açık (öncelik sırasıyla)"], ["tamamlandi", "Tamamlanan"]].map(([k, ad]) => h("a", { class: GOREV_SEKME === k ? "secili" : "", text: ad, onclick: () => { GOREV_SEKME = k; ciz(); } })));
+  return h("div", {}, h("h1", { text: "Görevler" }),
+    h("p", { class: "alt", text: "Sıralama teslim tarihine, önceliğe, bugüne işaretlenmesine ve bekleme süresine göre yapılır. 'Bugün hangi işleri önce yapmalıyım?' diye sorabilirsin." }),
+    h("div", { class: "kart", style: "margin-bottom:16px" }, form), sekmeler,
+    h("div", { class: "kart" }, liste.length ? h("ul", { class: "liste" }, liste.map((g, i) => gorevSatiri(g, sGorevlerYenile, GOREV_SEKME === "acik" ? i + 1 : null))) : bos(GOREV_SEKME === "acik" ? "Açık görev yok." : "Henüz tamamlanan görev yok.")));
+}
+
+// ---------------------------------------------------------------- Projeler
+let PROJE_FILTRE = { alan: "", durum: "", q: "" };
+async function sProjeler() {
+  const liste = await api("projeler" + (PROJE_FILTRE.durum === "arsiv" ? "?arsiv=1" : ""));
+  const filtreli = liste.filter(p => (!PROJE_FILTRE.alan || p.alan === PROJE_FILTRE.alan) && (!PROJE_FILTRE.durum || p.durum === PROJE_FILTRE.durum) &&
+    (!PROJE_FILTRE.q || (p.ad + " " + (p.kategori || "") + " " + (p.kurum || "")).toLocaleLowerCase("tr").includes(PROJE_FILTRE.q.toLocaleLowerCase("tr"))));
+  const ara = h("input", { class: "alan", placeholder: "Projelerde ara…", value: PROJE_FILTRE.q, oninput: (e) => { PROJE_FILTRE.q = e.target.value; clearTimeout(window._pz); window._pz = setTimeout(ciz, 250); } });
+  const alan = h("select", { class: "alan", onchange: (e) => { PROJE_FILTRE.alan = e.target.value; ciz(); } }, [["", "Tüm alanlar"], ["is", "İş"], ["kisisel", "Kişisel"]].map(([v, t]) => h("option", { value: v, text: t, selected: PROJE_FILTRE.alan === v })));
+  const durum = h("select", { class: "alan", onchange: (e) => { PROJE_FILTRE.durum = e.target.value; ciz(); } }, h("option", { value: "", text: "Tüm durumlar" }), Object.entries(DURUMLAR).map(([v, t]) => h("option", { value: v, text: t, selected: PROJE_FILTRE.durum === v })));
+  const yeniAd = h("input", { class: "alan", placeholder: "Yeni proje adı" });
+  const yeniKw = h("input", { class: "alan", placeholder: "Anahtar kelimeler (virgülle)" });
+  const yeniAlan = h("select", { class: "alan" }, h("option", { value: "is", text: "İş" }), h("option", { value: "kisisel", text: "Kişisel" }));
+  const yeni = h("details", { class: "kart", style: "margin-bottom:16px" }, h("summary", { text: "+ Yeni proje" }),
+    h("form", { class: "satir", style: "margin-top:12px", onsubmit: async (e) => { e.preventDefault(); if (!yeniAd.value.trim()) return; const r = await dene(() => api("proje", { ad: yeniAd.value.trim(), anahtar_kelimeler: yeniKw.value, alan: yeniAlan.value }), "Proje oluşturuldu"); git("proje", r.id); } }, yeniAd, yeniKw, yeniAlan, h("button", { class: "btn ana", text: "Oluştur" })));
+  return h("div", {}, h("h1", { text: "Projelerim" }),
+    h("p", { class: "alt", text: "Durumu 'belirsiz' görünen projeler: ARYA gerçek dosyaları ya da senin onayını görmeden bir projeye 'devam ediyor' ya da 'tamamlandı' demez." }),
+    yeni, h("div", { class: "satir", style: "margin-bottom:16px" }, ara, alan, durum, h("span", { class: "meta sag", text: `${filtreli.length} proje` })),
+    filtreli.length ? h("div", { class: "izgara i3" }, filtreli.map(p => h("div", { class: "kart proje-kart", onclick: () => git("proje", p.id) },
+      h("div", { class: "satir ara" }, h("b", { text: p.ad }), h("span", { class: "etiket " + (DURUM_RENK[p.durum] || ""), text: DURUMLAR[p.durum] || p.durum })),
+      h("div", { class: "meta", style: "margin:6px 0 10px", text: [p.kategori, p.alan === "kisisel" ? "Kişisel" : "İş"].filter(Boolean).join(" · ") }),
+      h("div", { class: "satir meta" }, h("span", { text: `${p.acik_gorev} açık iş` }), h("span", { class: "sag", text: p.son_calisma ? "Son: " + tarihYaz(p.son_calisma) : "Henüz çalışma kaydı yok" }))))) : bos("Eşleşen proje yok."));
+}
+async function sProje(pid) {
+  const d = await api("proje/" + pid);
+  if (!d) return bos("Proje bulunamadı.");
+  const p = d.proje;
+  const durumSec = h("select", { class: "alan", onchange: async (e) => { await dene(() => api("proje/" + pid, { durum: e.target.value }), "Durum güncellendi"); ciz(); } }, Object.entries(DURUMLAR).map(([v, t]) => h("option", { value: v, text: t, selected: p.durum === v })));
+  const sonOzet = h("textarea", { class: "alan", placeholder: "Son durum notu: nerede kaldın, sıradaki adım ne?" }); sonOzet.value = p.son_ozet || "";
+  const koru = h("textarea", { class: "alan", placeholder: "Bu projede korunması gereken onaylı unsurlar (renkler, fiyatlar, onaylı metinler…)" }); koru.value = p.korunacaklar || "";
+  let kw = {}; try { kw = JSON.parse(p.anahtar_kelimeler || "{}"); } catch (e) {}
+  const kwAlan = h("input", { class: "alan", style: "flex:1", value: (Array.isArray(kw) ? kw : (kw.ana || [])).join(", ") });
+  const gorevBaslik = h("input", { class: "alan", style: "flex:1", placeholder: "Bu projeye görev ekle…" });
+  const notMetin = h("input", { class: "alan", style: "flex:1", placeholder: "Bu projeye not ya da karar ekle…" });
+  const notTur = h("select", { class: "alan" }, h("option", { value: "not", text: "Not" }), h("option", { value: "karar", text: "Önemli karar" }));
+  const dosyalar = h("ul", { class: "liste" }, d.dosyalar.length ? d.dosyalar.map(y => h("li", {}, h("div", { class: "govde" }, h("div", { text: y.split(/[\\/]/).pop() }), h("div", { class: "yol", text: y })),
+    h("button", { class: "btn kucuk", text: "Aç", onclick: () => dene(() => api("ac", { yol: y })) }), h("button", { class: "btn kucuk hayalet", text: "Klasör", onclick: () => dene(() => api("ac", { yol: y, klasorde: true })) }),
+    h("button", { class: "btn kucuk hayalet", text: "✕", title: "Projeden çıkar (dosyaya dokunmaz)", onclick: async () => { await dene(() => api(`proje/${pid}/dosya_cikar`, { yol: y })); ciz(); } }))) : h("li", {}, bos("Bağlı dosya yok.")));
+  const oneriKutu = h("div", {});
+  return h("div", {},
+    h("div", { class: "satir" }, h("button", { class: "btn hayalet", text: "← Projeler", onclick: () => git("projeler") })),
+    h("div", { class: "satir ara", style: "margin:8px 0 4px" }, h("h1", { text: p.ad }), durumSec),
+    h("p", { class: "alt", text: [p.kategori, p.kurum, p.alan === "kisisel" ? "Kişisel" : "İş", p.son_calisma ? "son çalışma " + tarihYaz(p.son_calisma, true) : null].filter(Boolean).join(" · ") }),
+    p.aciklama ? h("div", { class: "bilgi", style: "margin-bottom:16px", text: p.aciklama }) : null,
+    h("div", { class: "izgara i2" },
+      h("div", { class: "kart vurgu" }, h("h3", { text: "Proje masası özeti" }), h("p", { text: d.ozet, style: "margin:0" })),
+      h("div", { class: "kart" }, h("h3", { text: "Son durum notu" }), sonOzet, h("div", { class: "satir", style: "margin-top:8px" }, h("button", { class: "btn", text: "Kaydet", onclick: () => dene(() => api("proje/" + pid, { son_ozet: sonOzet.value }), "Kaydedildi") }))),
+      h("div", { class: "kart" }, h("h3", { text: `Açık işler (${d.gorevler.length})` }),
+        h("form", { class: "satir", style: "margin-bottom:8px", onsubmit: async (e) => { e.preventDefault(); if (!gorevBaslik.value.trim()) return; await dene(() => api("gorev", { baslik: gorevBaslik.value.trim(), proje_id: pid }), "Görev eklendi"); ciz(); } }, gorevBaslik, h("button", { class: "btn", text: "Ekle" })),
+        d.gorevler.length ? h("ul", { class: "liste" }, d.gorevler.map(g => gorevSatiri(g, () => ciz()))) : bos("Açık iş yok."),
+        d.tamamlanan.length ? h("details", {}, h("summary", { text: `Tamamlanan (${d.tamamlanan.length})` }), h("ul", { class: "liste" }, d.tamamlanan.map(g => gorevSatiri(g, () => ciz())))) : null),
+      h("div", { class: "kart" }, h("h3", { text: "Kararlar ve notlar" }),
+        h("form", { class: "satir", style: "margin-bottom:8px", onsubmit: async (e) => { e.preventDefault(); if (!notMetin.value.trim()) return; await dene(() => api("kayit", { icerik: notMetin.value.trim(), kategori: notTur.value, proje_id: pid, oncelik: notTur.value === "karar" ? 1 : 2 }), "Kaydedildi"); ciz(); } }, notMetin, notTur, h("button", { class: "btn", text: "Ekle" })),
+        (d.kararlar.length + d.notlar.length) ? h("ul", { class: "liste" }, [...d.kararlar, ...d.notlar].map(k => h("li", {}, h("span", { class: "etiket " + (k.kategori === "karar" ? "pembe" : "mor"), text: k.kategori === "karar" ? "karar" : k.kategori }), h("div", { class: "govde" }, h("div", { text: k.icerik }), h("div", { class: "meta", text: `${tarihYaz(k.olusturma)} · ${k.kaynak || ""}${k.proje_tahmin ? " · projeye otomatik bağlandı (tahmin)" : ""}` }))))) : bos("Henüz kayıt yok.")),
+      h("div", { class: "kart" }, h("h3", { text: "Dosyalar" }), dosyalar,
+        h("div", { class: "satir", style: "margin-top:10px" },
+          h("button", { class: "btn", text: "+ Dosya bağla", onclick: async () => { const r = await dene(() => api("sec?tur=dosya")); if (r.yol) { await dene(() => api(`proje/${pid}/dosya`, { yol: r.yol }), "Bağlandı"); ciz(); } } }),
+          h("button", { class: "btn hayalet", text: "Klasör önerileri", onclick: async () => { const r = await dene(() => api(`proje/${pid}/klasor_oneri`)); oneriKutu.replaceChildren(r.length ? h("ul", { class: "liste" }, r.map(x => h("li", {}, h("div", { class: "govde" }, h("div", { text: x.ad }), h("div", { class: "yol", text: x.yol })), h("button", { class: "btn kucuk", text: "Bağla", onclick: async () => { await dene(() => api(`proje/${pid}/dosya`, { yol: x.yol }), "Bağlandı"); ciz(); } })))) : bos("Benzer adlı klasör bulamadım.")); } })),
+        oneriKutu),
+      h("div", { class: "kart" }, h("h3", { text: "Fikirler" }), d.fikirler.length ? h("ul", { class: "liste" }, d.fikirler.map(f => h("li", {}, h("div", { class: "govde" }, h("div", { text: f.baslik }), h("div", { class: "meta", text: (FIKIR_DURUM[f.durum] || f.durum) + " · " + tarihYaz(f.olusturma) }))))) : bos("Bu projeye bağlı fikir yok.")),
+      h("div", { class: "kart" }, h("h3", { text: "Korunacak unsurlar ve eşleştirme" }), koru,
+        h("div", { class: "satir", style: "margin-top:8px" }, h("span", { class: "meta", text: "Anahtar kelimeler:" }), kwAlan),
+        h("div", { class: "satir", style: "margin-top:8px" }, h("button", { class: "btn", text: "Kaydet", onclick: () => dene(() => api("proje/" + pid, { korunacaklar: koru.value, anahtar_kelimeler: kwAlan.value }), "Kaydedildi") }))),
+      h("div", { class: "kart" }, h("h3", { text: "Çalışma geçmişi" }), d.olaylar.length ? h("ul", { class: "liste" }, d.olaylar.map(o => h("li", {}, h("span", { class: "meta", style: "min-width:110px", text: tarihYaz(o.zaman, true) }), h("div", { class: "govde", text: o.aciklama })))) : bos("Henüz geçmiş yok."))));
+}
+
+// ---------------------------------------------------------------- Notlar
+let NOT_Q = "", NOT_KAT = "";
+async function sNotlar() {
+  const d = await api("kayitlar?" + new URLSearchParams({ q: NOT_Q, kategori: NOT_KAT }));
+  const liste = d.kayitlar.filter(k => NOT_KAT || ["not", "karar", "alisveris", "kisisel", "arastirma", "hatirlatma"].includes(k.kategori));
+  const ara = h("input", { class: "alan", placeholder: "Notlarda ara…", value: NOT_Q, style: "flex:1", oninput: (e) => { NOT_Q = e.target.value; clearTimeout(window._nz); window._nz = setTimeout(ciz, 300); } });
+  const kat = h("select", { class: "alan", onchange: (e) => { NOT_KAT = e.target.value; ciz(); } }, h("option", { value: "", text: "Notlar, kararlar, alışveriş" }), Object.entries(d.kategoriler).map(([k, v]) => h("option", { value: k, text: v, selected: NOT_KAT === k })));
+  const yeni = h("textarea", { class: "alan", placeholder: "Yeni not… (proje adı geçerse otomatik bağlanır)" });
+  const yeniKat = h("select", { class: "alan" }, Object.entries(d.kategoriler).map(([k, v]) => h("option", { value: k, text: v, selected: k === "not" })));
+  return h("div", {}, h("h1", { text: "Notlarım" }), h("p", { class: "alt", text: "Sesli notların, kararların ve alışveriş listen. Tüm kategoriler ve düzenleme için ARYA Hafızası'na bak." }),
+    h("div", { class: "kart", style: "margin-bottom:16px" }, yeni, h("div", { class: "satir", style: "margin-top:8px" }, yeniKat, h("button", { class: "btn ana", text: "Kaydet", onclick: async () => { if (!yeni.value.trim()) return; await dene(() => api("kayit", { icerik: yeni.value.trim(), kategori: yeniKat.value }), "Kaydedildi"); ciz(); } }))),
+    h("div", { class: "satir", style: "margin-bottom:12px" }, ara, kat),
+    h("div", { class: "kart" }, liste.length ? h("ul", { class: "liste" }, liste.map(k => kayitSatiri(k, false))) : bos("Kayıt yok.")));
+}
+function kayitSatiri(k, duzenlenir) {
+  const etiketRenk = { karar: "pembe", not: "mor", teknik: "cam", alisveris: "yesil" }[k.kategori] || "";
+  const gecmis = k.gecici_bitis && k.gecici_bitis < new Date().toISOString().replace("T", " ").slice(0, 19);
+  const li = h("li", {},
+    h("span", { class: "etiket " + etiketRenk, text: k.kategori }),
+    h("div", { class: "govde" },
+      k.baslik ? h("b", { text: k.baslik + " " }) : null, h("span", { text: k.icerik }),
+      k.gizli ? h("button", { class: "btn kucuk hayalet", title: "Şifreli kısmı göster", text: "🔒 göster", onclick: async (e) => { const r = await dene(() => api(`kayit/${k.id}/goster`)); e.target.replaceWith(h("span", { class: "etiket sari", text: r.metin })); } }) : null,
+      h("div", { class: "meta" }, [tarihYaz(k.olusturma), k.kaynak, DOGRULAMA[k.dogrulama] || k.dogrulama, k.proje_adi ? "◈ " + k.proje_adi + (k.proje_tahmin ? " (tahmin)" : "") : null, k.gecici_bitis ? (gecmis ? "geçici · süresi doldu" : "geçici · bugün sonuna kadar") : null, k.oncelik == 1 ? "yüksek öncelik" : null].filter(Boolean).join(" · "))),
+    k.silindi ? h("div", { class: "satir" },
+      h("button", { class: "btn kucuk", text: "Geri getir", onclick: async () => { await dene(() => api(`kayit/${k.id}/geri`, {}), "Geri getirildi"); ciz(); } }),
+      h("button", { class: "btn kucuk tehlike", text: "Kalıcı sil", onclick: async () => { if (!confirm("Bu kayıt KALICI olarak silinecek ve geri alınamayacak. Emin misin?")) return; await dene(() => api(`kayit/${k.id}/kalici`, { onay: true }), "Kalıcı olarak silindi"); ciz(); } }))
+    : h("div", { class: "satir" },
+      duzenlenir ? h("button", { class: "btn kucuk hayalet", text: "Düzenle", onclick: () => kayitDuzenle(k, li) }) : null,
+      h("button", { class: "btn kucuk hayalet", text: "✕", title: "Çöp kutusuna taşı (geri alınabilir)", onclick: async () => { if (!confirm("Bu kaydı hafızadan çıkarayım mı? Çöp kutusundan geri getirebilirsin.")) return; await dene(() => api(`kayit/${k.id}/sil`, {}), "Çöp kutusuna taşındı"); ciz(); } })));
+  return li;
+}
+async function kayitDuzenle(k, li) {
+  const d = await api("kayitlar?sinir=1");
+  const projeler = await api("projeler");
+  const icerik = h("textarea", { class: "alan" }); icerik.value = k.icerik;
+  const kat = h("select", { class: "alan" }, Object.entries(d.kategoriler).map(([a, b]) => h("option", { value: a, text: b, selected: k.kategori === a })));
+  const dog = h("select", { class: "alan" }, Object.entries(DOGRULAMA).map(([a, b]) => h("option", { value: a, text: b, selected: k.dogrulama === a })));
+  const pr = h("select", { class: "alan" }, h("option", { value: "", text: "Proje yok" }), projeler.map(p => h("option", { value: p.id, text: p.ad, selected: k.proje_id === p.id })));
+  const onc = h("select", { class: "alan" }, h("option", { value: "1", text: "Yüksek öncelik", selected: k.oncelik == 1 }), h("option", { value: "2", text: "Normal", selected: k.oncelik != 1 }));
+  li.replaceChildren(h("div", { class: "govde" }, icerik, h("div", { class: "satir", style: "margin-top:8px" }, kat, dog, pr, onc,
+    h("button", { class: "btn ana", text: "Kaydet", onclick: async () => { await dene(() => api(`kayit/${k.id}`, { icerik: icerik.value, kategori: kat.value, dogrulama: dog.value, proje_id: pr.value ? +pr.value : null, oncelik: +onc.value }), "Güncellendi"); ciz(); } }),
+    h("button", { class: "btn hayalet", text: "Vazgeç", onclick: ciz }))));
+}
+
+// ---------------------------------------------------------------- Fikir Kasası
+let FIKIR_Q = "", FIKIR_D = "";
+async function sFikirler() {
+  const liste = await api("fikirler?" + new URLSearchParams({ q: FIKIR_Q, durum: FIKIR_D }));
+  const yeni = h("textarea", { class: "alan", placeholder: "Aklına bir fikir mi geldi? Yaz, ARYA ilgili projeye bağlasın…" });
+  const ara = h("input", { class: "alan", placeholder: "Fikirlerde ara…", value: FIKIR_Q, style: "flex:1", oninput: (e) => { FIKIR_Q = e.target.value; clearTimeout(window._fz); window._fz = setTimeout(ciz, 300); } });
+  const durum = h("select", { class: "alan", onchange: (e) => { FIKIR_D = e.target.value; ciz(); } }, h("option", { value: "", text: "Tüm durumlar" }), Object.entries(FIKIR_DURUM).map(([k, v]) => h("option", { value: k, text: v, selected: FIKIR_D === k })));
+  return h("div", {}, h("h1", { text: "Fikir Kasası" }), h("p", { class: "alt", text: "Sesle: 'Aklıma bir fikir geldi…' ya da 'Geçen hafta söylediğim fikirleri göster'." }),
+    h("div", { class: "kart vurgu", style: "margin-bottom:16px" }, yeni, h("div", { class: "satir", style: "margin-top:8px" }, h("button", { class: "btn ana", text: "Kasaya ekle", onclick: async () => { if (!yeni.value.trim()) return; await dene(() => api("fikir", { metin: yeni.value.trim() }), "Fikir kaydedildi"); ciz(); } }))),
+    h("div", { class: "satir", style: "margin-bottom:12px" }, ara, durum),
+    liste.length ? h("div", { class: "izgara i2" }, liste.map(f => {
+      const notlar = h("textarea", { class: "alan", placeholder: "Geliştirme notları…" }); notlar.value = f.gelistirme_notlari || "";
+      return h("div", { class: "kart" },
+        h("div", { class: "satir ara" }, h("b", { text: f.baslik }), h("select", { class: "alan kucuk-yazi", onchange: async (e) => { await dene(() => api("fikir/" + f.id, { durum: e.target.value }), "Durum güncellendi"); } }, Object.entries(FIKIR_DURUM).map(([k, v]) => h("option", { value: k, text: v, selected: f.durum === k })))),
+        f.aciklama && f.aciklama !== f.baslik ? h("p", { text: f.aciklama, style: "color:var(--soluk)" }) : null,
+        h("div", { class: "meta", style: "margin:6px 0 10px", text: [tarihYaz(f.olusturma), f.kaynak, f.proje_adi ? "◈ " + f.proje_adi + (f.proje_tahmin ? " (tahmin)" : "") : null].filter(Boolean).join(" · ") }),
+        h("details", {}, h("summary", { text: "Geliştirme notları" }), notlar, h("button", { class: "btn kucuk", style: "margin-top:6px", text: "Kaydet", onclick: () => dene(() => api("fikir/" + f.id, { gelistirme_notlari: notlar.value }), "Kaydedildi") })),
+        h("div", { class: "satir", style: "margin-top:10px" },
+          f.durum !== "goreve_donustu" ? h("button", { class: "btn kucuk", text: "→ Göreve dönüştür", onclick: async () => { await dene(() => api(`fikir/${f.id}/gorev`, {}), "Görev oluşturuldu"); ciz(); } }) : null,
+          h("button", { class: "btn kucuk hayalet sag", text: "✕", onclick: async () => { if (!confirm("Bu fikri sileyim mi?")) return; await dene(() => api(`fikir/${f.id}/sil`, {}), "Silindi"); ciz(); } })));
+    })) : bos("Kasada fikir yok."));
+}
+
+// ---------------------------------------------------------------- Dosya Arama + Sürüm kilidi
+let DOSYA = { q: "", aralik: "", alan: "", sekme: "ara" };
+function dosyaSatiri(r, ekler) {
+  const t = r.mtime ? new Date(r.mtime * 1000) : null;
+  return h("li", {},
+    h("span", { class: "etiket " + (r.eslesme === "içerik" ? "cam" : "mor"), text: (r.uzanti || "klasör").replace(".", "") }),
+    h("div", { class: "govde" }, h("div", { text: r.ad }), r.alinti ? h("div", { class: "alinti kucuk-yazi", text: (r.sayfa ? `s.${r.sayfa}: ` : "") + r.alinti }) : null,
+      h("div", { class: "yol", text: r.klasor }), h("div", { class: "meta", text: [t ? tarihYaz(t.toISOString(), true) : null, r.eslesme ? "eşleşme: " + r.eslesme : null, r.alan && r.alan !== "belirsiz" ? (r.alan === "is" ? "şirket" : "kişisel") : null].filter(Boolean).join(" · ") })),
+    h("div", { class: "satir" },
+      h("button", { class: "btn kucuk", text: "Aç", onclick: () => dene(() => api("ac", { yol: r.yol })) }),
+      h("button", { class: "btn kucuk hayalet", text: "Klasörde göster", onclick: () => dene(() => api("ac", { yol: r.yol, klasorde: true })) }),
+      ekler));
+}
+async function sDosyalar(sekme) {
+  if (sekme) DOSYA.sekme = sekme;
+  const sekmeler = h("div", { class: "sekmeler" }, [["ara", "Dosya arama"], ["son", "Son değişenler"], ["kilit", "Onaylı sürümler ve karşılaştırma"]].map(([k, ad]) => h("a", { class: DOSYA.sekme === k ? "secili" : "", text: ad, onclick: () => { DOSYA.sekme = k; ciz(); } })));
+  const kok = h("div", {}, h("h1", { text: "Dosya Arama" }), h("p", { class: "alt", text: "Yalnızca senin seçtiğin klasörler dizinlenir. ARYA dosyalarını okur; hiçbirini silmez, taşımaz ya da değiştirmez." }), sekmeler);
+  if (DOSYA.sekme === "ara") {
+    const q = h("input", { class: "alan", style: "flex:1;min-width:260px", placeholder: "Ad ya da içerik: ör. 'ürün dosyalarında 110 derece' ya da 'ürün sunumu'", value: DOSYA.q });
+    const aralik = h("select", { class: "alan" }, [["", "Her zaman"], ["bugun", "Bugün"], ["dun", "Dün"], ["bu hafta", "Bu hafta"], ["gecen hafta", "Geçen hafta"], ["bu ay", "Bu ay"], ["gecen ay", "Geçen ay"], ["bu yil", "Bu yıl"]].map(([v, t]) => h("option", { value: v, text: t, selected: DOSYA.aralik === v })));
+    const alan = h("select", { class: "alan" }, [["", "Tüm klasörler"], ["is", "Şirket"], ["kisisel", "Kişisel"]].map(([v, t]) => h("option", { value: v, text: t, selected: DOSYA.alan === v })));
+    const sonuc = h("div", {});
+    const ara = async () => {
+      DOSYA = Object.assign(DOSYA, { q: q.value, aralik: aralik.value, alan: alan.value });
+      if (!q.value.trim()) { sonuc.replaceChildren(bos("Aramak istediğin şeyi yaz.")); return; }
+      sonuc.replaceChildren(bos("Aranıyor…"));
+      const r = await dene(() => api("dosya_ara?" + new URLSearchParams({ q: q.value, aralik: aralik.value, alan: alan.value })));
+      const durum = r.durum;
+      sonuc.replaceChildren(
+        durum.asama !== "hazır" ? h("div", { class: "bilgi", style: "margin-bottom:12px", text: `Dizin: ${durum.asama}. ${durum.icerik_bekleyen ? durum.icerik_bekleyen + " belgenin içeriği okunuyor; sonuçlar tamamlanmamış olabilir." : ""}` }) : null,
+        h("div", { class: "kart" }, r.sonuc.length ? h("ul", { class: "liste" }, r.sonuc.map(x => dosyaSatiri(x, [
+          h("button", { class: "btn kucuk hayalet", text: "🔒 Kilitle", title: "Onaylı sürüm olarak kilitle", onclick: async () => { const k = await dene(() => api("kilit", { yol: x.yol })); tost(k.yeni ? "Onaylı sürüm kilitlendi" : "Bu hâliyle zaten kilitli"); } }),
+          h("button", { class: "btn kucuk hayalet", text: "+ Kütüphane", onclick: () => dene(() => api("kutuphane", { yol: x.yol }), "Bilgi Kütüphanesi'ne eklendi") })]))) : bos("Bir şey bulamadım.")));
+    };
+    kok.append(h("form", { class: "satir", style: "margin-bottom:16px", onsubmit: (e) => { e.preventDefault(); ara(); } }, q, aralik, alan, h("button", { class: "btn ana", text: "Ara" })), sonuc);
+    if (DOSYA.q) ara();
+  } else if (DOSYA.sekme === "son") {
+    const r = await api("son_dosyalar?adet=30");
+    kok.append(h("div", { class: "kart" }, r.length ? h("ul", { class: "liste" }, r.map(x => dosyaSatiri(x))) : bos("Dizin henüz hazır değil ya da klasörlerde belge yok.")));
+  } else {
+    const kilitler = await api("kilitler");
+    const farkKutu = h("div", {});
+    const a = h("input", { class: "alan", style: "flex:1", placeholder: "Eski sürüm (dosya yolu)" });
+    const b = h("input", { class: "alan", style: "flex:1", placeholder: "Yeni sürüm (dosya yolu)" });
+    const secBtn = (inp) => h("button", { class: "btn kucuk", text: "Seç…", onclick: async () => { const r = await dene(() => api("sec?tur=dosya")); if (r.yol) inp.value = r.yol; } });
+    kok.append(
+      h("div", { class: "bilgi", style: "margin-bottom:16px", text: "Kilitlenen dosyanın kopyası ve özeti saklanır. Dosya değişirse ARYA haber verir ve farkı gösterir; dosyayı asla kendiliğinden eski hâline döndürmez." }),
+      h("div", { class: "kart", style: "margin-bottom:16px" }, h("h3", { text: "Kilitli dosyalar" }),
+        h("div", { class: "satir", style: "margin-bottom:8px" }, h("button", { class: "btn", text: "+ Dosya kilitle", onclick: async () => { const r = await dene(() => api("sec?tur=dosya")); if (r.yol) { await dene(() => api("kilit", { yol: r.yol }), "Kilitlendi"); ciz(); } } })),
+        kilitler.length ? h("ul", { class: "liste" }, kilitler.map(k => h("li", {},
+          h("span", { class: "etiket " + (k.son_durum === "ayni" ? "yesil" : k.son_durum === "yok" ? "kirmizi" : "sari"), text: k.son_durum === "ayni" ? "değişmedi" : k.son_durum === "yok" ? "bulunamadı" : "değişti" }),
+          h("div", { class: "govde" }, h("div", { text: k.ad }), h("div", { class: "yol", text: k.yol }), h("div", { class: "meta", text: "Onay: " + tarihYaz(k.onay_tarihi, true) + (k.kopya_yolu ? " · kopya saklı" : "") })),
+          h("div", { class: "satir" },
+            h("button", { class: "btn kucuk", text: "Farkı göster", onclick: async () => { const f = await dene(() => api(`kilit/${k.id}/fark`)); farkKutu.replaceChildren(farkGoster(f, k.ad)); farkKutu.scrollIntoView({ behavior: "smooth" }); } }),
+            h("button", { class: "btn kucuk hayalet", text: "Yeni onaylı sürüm", onclick: async () => { if (!confirm(`${k.ad} dosyasının ŞU ANKİ hâlini yeni onaylı sürüm yapayım mı? Eski sürümün kopyası saklı kalır.`)) return; await dene(() => api(`kilit/${k.id}/yenile`, { onay: true }), "Yeni onaylı sürüm kaydedildi"); ciz(); } }),
+            h("button", { class: "btn kucuk hayalet", text: "Kilidi kaldır", onclick: async () => { if (!confirm("Bu dosyanın takibini bırakayım mı? Dosyaya dokunulmaz.")) return; await dene(() => api(`kilit/${k.id}/kaldir`, { onay: true }), "Kilit kaldırıldı"); ciz(); } }))))) : bos("Henüz kilitli dosya yok. Sesle: dosyayı açtıktan sonra 'bu sürümü kilitle'.")),
+      h("div", { class: "kart", style: "margin-bottom:16px" }, h("h3", { text: "İki sürümü karşılaştır" }),
+        h("div", { class: "satir", style: "margin-bottom:8px" }, a, secBtn(a)), h("div", { class: "satir", style: "margin-bottom:8px" }, b, secBtn(b)),
+        h("button", { class: "btn ana", text: "Karşılaştır", onclick: async () => { const f = await dene(() => api("karsilastir", { a: a.value, b: b.value })); farkKutu.replaceChildren(farkGoster(f, "Karşılaştırma")); } })),
+      farkKutu);
+  }
+  return kok;
+}
+function farkGoster(f, ad) {
+  return h("div", { class: "kart" }, h("h3", { text: ad }), h("p", { text: f.ozet }),
+    f.degisme_zamani ? h("div", { class: "meta", text: "Son değişiklik: " + f.degisme_zamani }) : null,
+    f.hucreler && f.hucreler.length ? h("table", {}, h("tr", {}, h("th", { text: "Hücre" }), h("th", { text: "Onaylı sürüm" }), h("th", { text: "Şimdiki" })), f.hucreler.map(x => h("tr", {}, h("td", { text: x.hucre }), h("td", { class: "fark-cik", text: x.eski ?? "—" }), h("td", { class: "fark-ek", text: x.yeni ?? "—" })))) : null,
+    f.satirlar && f.satirlar.length ? h("div", { style: "margin-top:8px" }, f.satirlar.map(([t, s]) => h("div", { class: t === "+" ? "fark-ek" : "fark-cik", text: (t === "+" ? "+ " : "− ") + s }))) : null);
+}
+
+// ---------------------------------------------------------------- Bilgi Kütüphanesi
+async function sKutuphane() {
+  const d = await api("kutuphane");
+  const soru = h("input", { class: "alan", style: "flex:1", placeholder: "Soru sor: ör. 'ürünün çalışma sıcaklığı nedir?'" });
+  const cevap = h("div", { id: "cevap" });
+  const sor = async () => {
+    if (!soru.value.trim()) return;
+    cevap.replaceChildren(bos("Belgelerde arıyorum…"));
+    const r = await dene(() => api("kutuphane_soru?q=" + encodeURIComponent(soru.value)));
+    cevap.replaceChildren(h("div", { class: "kart vurgu" }, h("p", { text: r.cevap, style: "margin-top:0" }),
+      r.celiski && r.celiski.length ? h("div", { class: "uyari", style: "margin-bottom:10px", text: "Belgeler arasında farklı değerler var: " + r.celiski.map(c => `${c.belge}: ${c.degerler.join(", ")}`).join(" | ") }) : null,
+      r.kaynaklar.length ? h("div", {}, h("h3", { text: "Kaynaklar" }), r.kaynaklar.slice(0, 5).map(k => h("div", { style: "margin-bottom:10px" },
+        h("div", { class: "satir" }, h("b", { text: k.ad }), k.sayfa ? h("span", { class: "etiket", text: `sayfa ${k.sayfa}` }) : null, h("span", { class: "etiket cam", text: "güven " + k.guven }), h("button", { class: "btn kucuk hayalet sag", text: "Aç", onclick: () => dene(() => api("ac", { yol: k.yol })) })),
+        h("div", { class: "alinti kucuk-yazi", text: k.alinti })))) : null));
+  };
+  const belgeler = d.belgeler;
+  return h("div", {}, h("h1", { text: "Bilgi Kütüphanesi" }),
+    h("p", { class: "alt", text: "ARYA teknik değerleri yalnızca buradaki belgelerden okur ve kaynağını söyler. Bulamazsa tahmin etmez. Bir belgenin kütüphanede olması onaylı olduğu anlamına gelmez: onayı sen verirsin." }),
+    h("form", { class: "satir", style: "margin-bottom:16px", onsubmit: (e) => { e.preventDefault(); sor(); } }, soru, h("button", { class: "btn ana", text: "Sor" })), cevap,
+    kartDenetim(),
+    h("div", { class: "izgara i2", style: "margin-top:16px" },
+      h("div", { class: "kart" }, h("h3", { text: "Kütüphane klasörleri" }),
+        (d.klasorler || []).length ? h("ul", { class: "liste" }, d.klasorler.map(k => h("li", {}, h("div", { class: "govde yol", text: k }), h("button", { class: "btn kucuk hayalet", text: "✕", onclick: async () => { await dene(() => api("ayarlar", { kutuphane_klasorleri: d.klasorler.filter(x => x !== k), onay: true }), "Klasör çıkarıldı"); ciz(); } })))) : bos("Klasör eklenmedi."),
+        h("div", { class: "satir", style: "margin-top:8px" }, h("button", { class: "btn", text: "+ Klasör ekle", onclick: async () => { const r = await dene(() => api("sec?tur=klasor")); if (r.yol) { if (!confirm("Bu klasördeki belgelerin içeriği okunup Bilgi Kütüphanesi'ne alınacak (yalnızca bu bilgisayarda). Devam edilsin mi?\n\n" + r.yol)) return; await dene(() => api("ayarlar", { kutuphane_klasorleri: [...(d.klasorler || []), r.yol], onay: true }), "Klasör eklendi; belgeler arka planda okunacak"); ciz(); } } }),
+          h("button", { class: "btn", text: "+ Tek belge ekle", onclick: async () => { const r = await dene(() => api("sec?tur=dosya")); if (r.yol) { await dene(() => api("kutuphane", { yol: r.yol }), "Belge eklendi"); ciz(); } } }))),
+      h("div", { class: "kart" }, h("h3", { text: `Belgeler (${belgeler.length})` }),
+        belgeler.length ? h("ul", { class: "liste" }, belgeler.map(b => h("li", {},
+          h("span", { class: "etiket " + (b.icerik_durum === "var" ? "yesil" : b.icerik_durum === "hata" ? "kirmizi" : "sari"), text: b.icerik_durum === "var" ? "okundu" : b.icerik_durum === "hata" ? "okunamadı" : b.icerik_durum === "buyuk" ? "çok büyük" : "sırada" }),
+          h("div", { class: "govde" }, h("div", { text: b.ad }), h("div", { class: "yol", text: b.yol }), !b.var ? h("div", { class: "meta", style: "color:var(--kirmizi)", text: "Dosya yerinde değil" }) : null),
+          h("select", { class: "alan kucuk-yazi", title: "Onay durumu (yalnızca sen değiştirebilirsin)", onchange: async (e) => { const v = e.target.value; if (v === "kullanici_onayli" && !confirm(b.ad + " güncel ve onaylı teknik kaynak olarak işaretlensin mi? ARYA teknik değerlerde bu belgeyi öncelikli kullanır.")) { ciz(); return; } await dene(() => api(`kutuphane4/${b.id}/onayla`, { durum: v }), "Onay durumu kaydedildi"); } }, [["kesfedildi", "Keşfedildi · onay bekliyor"], ["kullanici_onayli", "Onayladım (güncel)"], ["taslak", "Taslak"], ["eski", "Eski sürüm"]].map(([v, t]) => h("option", { value: v, text: t, selected: (b.onay_durumu || "kesfedildi") === v }))),
+          h("button", { class: "btn kucuk hayalet", text: "✕", onclick: async () => { await dene(() => api(`kutuphane/${b.id}/sil`, {}), "Kütüphaneden çıkarıldı (dosyaya dokunulmadı)"); ciz(); } })))) : bos("Henüz belge yok."))));
+}
+
+function kartDenetim() {
+  const kutu = h("div", { class: "kart", style: "margin-top:16px" }, h("div", { class: "satir ara" }, h("h3", { text: "Katalog ve föy denetimi" }), h("button", { class: "btn kucuk", text: "Denetle", onclick: async () => {
+    kutu.lastChild.replaceChildren(bos("Belgeler karşılaştırılıyor…"));
+    const r = await dene(() => api("kutuphane4/denetim"));
+    kutu.lastChild.replaceChildren(h("ul", { class: "liste" }, r.rapor.map(u => h("li", {}, h("div", { class: "govde" }, h("b", { text: u.urun }),
+      u.belgeler.length ? u.belgeler.map(b => h("div", { class: "meta", text: `${b.ad} · ${b.onay}${b.surum ? " · sürüm " + b.surum : ""} · tarih ${b.tarih || "?"} (${b.tarih_kaynagi || "?"})${b.taslak_ibaresi ? " · TASLAK İBARESİ VAR" : ""}` })) : h("div", { class: "meta", text: u.not }),
+      (u.celiskiler || []).map(c => h("div", { class: "uyari", style: "margin-top:4px", text: `${c.ozellik}: belgeler farklı değer veriyor — ` + c.farklar.map(f => `${f.belge}: ${f.degerler.join(", ")}`).join(" | ") }))))))); } })),
+    h("div", {}, h("p", { class: "meta", text: "Ürün başına belgeleri, tarih/sürüm ipuçlarını, onay durumunu, taslak ibarelerini ve belgeler arası değer farklarını gösterir. Hiçbir belgeyi değiştirmez." })));
+  return kutu;
+}
+
+// ---------------------------------------------------------------- Ajanda
+async function sAjanda() {
+  const d = await api("ajanda");
+  const tarih = h("input", { type: "date", class: "alan" });
+  const baslik = h("input", { class: "alan", style: "flex:1", placeholder: "İçerik başlığı (ör. 29 Ekim paylaşımı)" });
+  const kanal = h("input", { class: "alan", placeholder: "Kanal (Instagram, LinkedIn…)" });
+  const adimSirasi = ["tasarim", "onay", "yayin", "yayinlandi"];
+  return h("div", {}, h("h1", { text: "Ajanda" }),
+    h("div", { class: "uyari", style: "margin-bottom:16px", text: d.yonetici_ajandasi.mesaj }),
+    h("div", { class: "izgara i2" },
+      h("div", { class: "kart" }, h("h3", { text: "Hatırlatmalar" }), d.hatirlatmalar.length ? h("ul", { class: "liste" }, d.hatirlatmalar.map(x => h("li", {}, h("span", { class: "etiket cam", text: tarihYaz(x.zaman, true) }), h("div", { class: "govde", text: x.mesaj })))) : bos("Kurulu hatırlatma yok. Sesle: 'yarın saat 10'da bayi toplantısını hatırlat'.")),
+      h("div", { class: "kart" }, h("h3", { text: "Teslim tarihi olan işler" }), d.gorevler.length ? h("ul", { class: "liste" }, d.gorevler.map(g => h("li", {}, teslimEtiket(g.son_tarih), h("div", { class: "govde", text: g.baslik })))) : bos("Tarihli görev yok.")),
+      h("div", { class: "kart", style: "grid-column:1/-1" }, h("h3", { text: "Kurumsal içerik takvimi" }),
+        h("p", { class: "meta", text: "Akış: tasarımı hazırla → onaya gönder → yayınla." }),
+        h("form", { class: "satir", style: "margin-bottom:10px", onsubmit: async (e) => { e.preventDefault(); if (!tarih.value || !baslik.value.trim()) return tost("Tarih ve başlık gerekli", true); await dene(() => api("icerik", { tarih: tarih.value, baslik: baslik.value.trim(), kanal: kanal.value }), "Eklendi"); ciz(); } }, tarih, baslik, kanal, h("button", { class: "btn ana", text: "Ekle" })),
+        d.icerik.length ? h("table", {}, h("tr", {}, h("th", { text: "Tarih" }), h("th", { text: "İçerik" }), h("th", { text: "Kanal" }), h("th", { text: "Aşama" }), h("th", {})),
+          d.icerik.map(c => { const i = adimSirasi.indexOf(c.adim); return h("tr", {}, h("td", { text: tarihYaz(c.tarih) }), h("td", { text: c.baslik }), h("td", { text: c.kanal || "" }),
+            h("td", {}, h("div", { class: "adimlar", style: "margin-bottom:4px" }, adimSirasi.slice(0, 3).map((_, j) => h("span", { class: j < i || c.adim === "yayinlandi" ? "tamam" : j === i ? "simdi" : "" }))),
+              h("select", { class: "alan kucuk-yazi", onchange: async (e) => { await dene(() => api("icerik/" + c.id, { adim: e.target.value }), "Aşama güncellendi"); ciz(); } }, Object.entries(ICERIK_ADIM).map(([k, v]) => h("option", { value: k, text: v, selected: c.adim === k })))),
+            h("td", {}, h("button", { class: "btn kucuk hayalet", text: "✕", onclick: async () => { if (!confirm("Silinsin mi?")) return; await dene(() => api(`icerik/${c.id}/sil`, {}), "Silindi"); ciz(); } }))); })) : bos("Plan yok.")),
+      h("div", { class: "kart" }, h("h3", { text: "Önümüzdeki 90 günün özel günleri" }), h("ul", { class: "liste" }, d.ozel_gunler.map(o => h("li", {}, h("span", { class: "etiket " + (kalanGun(o.tarih) <= 7 ? "pembe" : ""), text: tarihYaz(o.tarih) }), h("div", { class: "govde", text: o.ad }),
+        h("button", { class: "btn kucuk hayalet", text: "+ İçerik planla", onclick: async () => { await dene(() => api("icerik", { tarih: o.tarih, baslik: o.ad + " paylaşımı", ozel_gun: o.ad }), "İçerik takvimine eklendi"); ciz(); } }))))),
+      h("div", { class: "kart" }, h("h3", { text: "Toplantı özetleri" }), d.toplantilar.length ? h("ul", { class: "liste" }, d.toplantilar.map(t => { let k = [], y = [], n = []; try { k = JSON.parse(t.kararlar || "[]"); y = JSON.parse(t.yapilacaklar || "[]"); n = JSON.parse(t.notlar || "[]"); } catch (e) {} return h("li", {}, h("div", { class: "govde" }, h("b", { text: tarihYaz(t.baslangic, true) + (t.bitis ? " – " + String(t.bitis).slice(11, 16) : " (devam ediyor)") }), k.length ? h("div", { text: "Kararlar: " + k.join("; ") }) : null, y.length ? h("div", { text: "Yapılacaklar: " + y.join("; ") }) : null, n.length ? h("div", { class: "meta", text: "Notlar: " + n.join("; ") }) : null, !(k.length || y.length || n.length) ? h("div", { class: "meta", text: "Not alınmadı." }) : null)); })) : bos("Toplantı modu henüz kullanılmadı. Ses kaydı alınmaz; yalnızca söylediğin notlar kaydedilir."))));
+}
+
+// ---------------------------------------------------------------- Raporlar
+async function sRaporlar(rid) {
+  const liste = await api("raporlar");
+  const detay = h("div", {});
+  const goster = async (id) => {
+    const r = await dene(() => api("rapor/" + id));
+    detay.replaceChildren(h("div", { class: "kart" }, h("div", { class: "satir ara" }, h("h2", { text: r.baslik }),
+      h("div", { class: "satir" }, ["md", "html", "docx"].map(b => h("button", { class: "btn kucuk", text: b.toUpperCase() + " olarak kaydet", onclick: async () => { const s = await dene(() => api(`rapor/${id}/disa`, { bicim: b })); tost("Kaydedildi: " + s.dosyalar.join(", ")); } })))),
+      r.bolumler.map(([b, m]) => h("div", { style: "margin-top:14px" }, h("h3", { text: b }), h("ul", {}, m.filter(Boolean).map(x => h("li", { text: x })))))));
+  };
+  const el = h("div", {}, h("h1", { text: "Günlük Raporlar" }),
+    h("p", { class: "alt", text: "'Sistem gözlemi' ARYA'nın gördüğü, 'senin kayıtların' senin söylediğin bilgilerdir. ARYA görmediği bir işi tamamlanmış göstermez." }),
+    h("div", { class: "satir", style: "margin-bottom:16px" },
+      h("button", { class: "btn ana", text: "Gün sonu raporu oluştur", onclick: async () => { const r = await dene(() => api("rapor/olustur", { tur: "gun" }), "Rapor hazır"); ciz(); goster(r.id); } }),
+      h("button", { class: "btn", text: "Haftalık özet oluştur", onclick: async () => { const r = await dene(() => api("rapor/olustur", { tur: "hafta" }), "Özet hazır"); ciz(); goster(r.id); } })),
+    h("div", { class: "izgara", style: "grid-template-columns:300px 1fr" },
+      h("div", { class: "kart" }, liste.length ? h("ul", { class: "liste" }, liste.map(r => h("li", { style: "cursor:pointer", onclick: () => goster(r.id) }, h("span", { class: "etiket " + (r.tur === "gun" ? "mor" : "pembe"), text: r.tur === "gun" ? "gün" : "hafta" }), h("div", { class: "govde" }, h("div", { text: tarihYaz(r.tarih) }), h("div", { class: "meta", text: (r.ozet || "").slice(0, 80) + "…" }))))) : bos("Henüz rapor yok. Sesle: 'Bugünlük bu kadar'.")),
+      detay));
+  if (liste.length) goster(rid || liste[0].id);
+  return el;
+}
+
+// ---------------------------------------------------------------- Hafıza
+let HAFIZA = { q: "", kategori: "", silinen: false };
+function parolaSor(soru) {
+  // prompt() parolayı açık gösterir; bu küçük pencere yazılanı gizler
+  return new Promise((coz) => {
+    const girdi = h("input", { type: "password", class: "alan", style: "width:100%;margin:12px 0", autocomplete: "new-password" });
+    const bitir = (deger) => { perde.remove(); coz(deger); };
+    const perde = h("div", { style: "position:fixed;inset:0;background:rgba(5,6,15,.72);display:flex;align-items:center;justify-content:center;z-index:99" },
+      h("div", { class: "kart", style: "width:420px;max-width:92vw" }, h("h3", { text: "Parola" }), h("p", { class: "meta", text: soru }), girdi,
+        h("div", { class: "satir", style: "justify-content:flex-end" },
+          h("button", { class: "btn hayalet", text: "Vazgeç", onclick: () => bitir(null) }),
+          h("button", { class: "btn ana", text: "Tamam", onclick: () => bitir(girdi.value) }))));
+    girdi.addEventListener("keydown", (e) => { if (e.key === "Enter") bitir(girdi.value); if (e.key === "Escape") bitir(null); });
+    document.body.append(perde); girdi.focus();
+  });
+}
+
+async function sHafiza() {
+  const d = await api("kayitlar?" + new URLSearchParams({ q: HAFIZA.q, kategori: HAFIZA.kategori, silinen: HAFIZA.silinen ? "1" : "" }));
+  const ara = h("input", { class: "alan", style: "flex:1", placeholder: "Hafızada ara…", value: HAFIZA.q, oninput: (e) => { HAFIZA.q = e.target.value; clearTimeout(window._hz); window._hz = setTimeout(ciz, 300); } });
+  const kat = h("select", { class: "alan", onchange: (e) => { HAFIZA.kategori = e.target.value; ciz(); } }, h("option", { value: "", text: "Tüm kategoriler" }), Object.entries(d.kategoriler).map(([k, v]) => h("option", { value: k, text: v, selected: HAFIZA.kategori === k })));
+  const sayac = {}; d.kayitlar.forEach(k => sayac[k.kategori] = (sayac[k.kategori] || 0) + 1);
+  return h("div", {}, h("h1", { text: "ARYA Hafızası" }),
+    h("p", { class: "alt", text: "ARYA'nın bildiği her şey burada: kaynağı, tarihi ve doğrulama durumuyla. Düzenleyebilir, çöp kutusuna taşıyabilir, geri getirebilirsin." }),
+    h("div", { class: "satir", style: "margin-bottom:12px" }, ara, kat,
+      h("button", { class: "btn" + (HAFIZA.silinen ? " ana" : ""), text: HAFIZA.silinen ? "← Kayıtlara dön" : "🗑 Çöp kutusu", onclick: () => { HAFIZA.silinen = !HAFIZA.silinen; ciz(); } })),
+    h("div", { class: "satir", style: "margin-bottom:12px;flex-wrap:wrap" },
+      h("button", { class: "btn", text: "Şifreli yedek al", onclick: async () => { const r = await dene(() => api("yedekle", {})); tost(r.dogru ? "Şifreli yedek alındı ve doğrulandı: " + r.yol : "Yedek alındı ama doğrulanamadı", !r.dogru); } }),
+      h("select", { class: "alan", id: "disa-alan", title: "Dışa aktarılacak alan" }, [["", "Tüm alanlar"], ["is", "Yalnızca iş"], ["kisisel", "Yalnızca kişisel"]].map(([v, t]) => h("option", { value: v, text: t }))),
+      h("button", { class: "btn", text: "Dışa aktar (JSON)", onclick: async () => { const alan = document.getElementById("disa-alan").value; if (!confirm("Seçilen alandaki hafıza (notlar, görevler, projeler, fikirler) ŞİFRESİZ bir JSON dosyası olarak indirilecek. Şifreli notların içeriği bu dosyada çözülmez. Devam edilsin mi?")) return; const b = await dene(() => api("disa_aktar?onay=1&alan=" + alan)); const a = h("a", { href: URL.createObjectURL(b), download: "arya_hafiza" + (alan ? "_" + alan : "") + ".json" }); document.body.append(a); a.click(); a.remove(); } }),
+      h("button", { class: "btn", text: "Parolalı taşı (başka bilgisayar)", onclick: async () => { const alan = document.getElementById("disa-alan").value; const p1 = await parolaSor("Taşıma paketi için en az 8 karakterlik bir parola belirle. Unutursan paket açılamaz."); if (!p1) return; if (p1.length < 8) return tost("Parola en az 8 karakter olmalı", true); const p2 = await parolaSor("Parolayı tekrar yaz:"); if (p1 !== p2) return tost("Parolalar aynı değil", true); const r = await dene(() => api("tasi", { parola: p1, alan, onay: true }), "Parolayla şifreli paket hazır"); tost("Dosya: " + r.yol); } }),
+      h("button", { class: "btn hayalet", text: "Yedekten geri yükle", onclick: async () => { const r = await dene(() => api("sec?tur=dosya")); if (!r.yol) return; if (!confirm("Seçilen yedek geri yüklenecek. Önce şu anki hâlin şifreli yedeği alınır. Devam edilsin mi?\n\n" + r.yol)) return; let parola = null; if (r.yol.toLowerCase().endsWith(".aryatasi")) { parola = await parolaSor("Bu paket parolayla korunuyor. Parola:"); if (!parola) return; } const s = await dene(() => api("ice_aktar", { yol: r.yol, onay: true, parola }), "Geri yüklendi"); tost("Önceki hâlin yedeği: " + s.onceki_yedek); ciz(); } })),
+    !HAFIZA.silinen ? h("div", { class: "satir", style: "margin-bottom:12px" }, Object.entries(sayac).map(([k, n]) => h("span", { class: "cip", onclick: () => { HAFIZA.kategori = k; ciz(); } }, (d.kategoriler[k] || k) + " · " + n))) : null,
+    h("div", { class: "kart" }, d.kayitlar.length ? h("ul", { class: "liste" }, d.kayitlar.map(k => kayitSatiri(k, true))) : bos(HAFIZA.silinen ? "Çöp kutusu boş." : "Kayıt yok.")));
+}
+
+// ---------------------------------------------------------------- ARYA 4: sesli iletişim durumu, çalışma masası, karar defteri
+function sesDurumu() {
+  const kutu = h("div", { class: "meta", style: "margin-top:14px;border-top:1px solid var(--cizgi);padding-top:10px", text: "Sesli iletişim: denetleniyor…" });
+  api("mikrofon").then(d => {
+    const st = d.istatistik || {};
+    kutu.replaceChildren(h("b", { text: "Sesli iletişim: " }), h("span", { class: "etiket " + (d.calisiyor ? "yesil" : "kirmizi"), text: d.calisiyor ? "mikrofon hazır" : "mikrofondan ses yok" }),
+      ` · konuşma tanıma ${d.whisper} · bu oturum ${st.dogrulanan || 0} komut` + (st.son_olay_zaman ? ` · son olay ${st.son_olay_zaman}` : ""),
+      " ", h("a", { href: "#", text: "ayarlar", onclick: (e) => { e.preventDefault(); git("ayarlar"); } }));
+  }).catch(() => { kutu.textContent = "Sesli iletişim: dinleme henüz başlamadı."; });
+  return kutu;
+}
+
+// ---------------------------------------------------------------- ARYA 5: Komut Tanılama
+async function sTanilama() {
+  const d = await api("tanilama");
+  const RENK = { duyulmadi: "kirmizi", yazi_supheli: "sari", anlasilmadi: "sari", eksik_bilgi: "mor", tamam: "yesil", hata: "kirmizi" };
+  const eylem = async (e, ek) => { await dene(() => api("tanilama", Object.assign({ eylem: e }, ek || {}))); ciz(); };
+  const durum = d.durum || {};
+  const ozet = Object.entries(d.ozet || {}).map(([k, n]) => h("span", { class: "etiket " + (RENK[k] || ""), text: `${(d.teshis_adi || {})[k] || k}: ${n}` }));
+  const satir = (k) => h("tr", {},
+    h("td", { class: "meta", text: k.zaman }), h("td", { text: k.kanal + (k.uyandirma ? ` · ${k.uyandirma}` : "") }),
+    h("td", { text: k.metin ? `“${k.metin}”` : (k.sozcuk != null ? `${k.sozcuk} sözcük` : "—"), class: k.metin ? "" : "meta" }),
+    h("td", { text: [k.katman, k.niyet].filter(Boolean).join(" → ") || "—" }),
+    h("td", { text: k.eksik ? "evet" : "—" }),
+    h("td", {}, h("span", { class: "etiket " + (RENK[k.teshis] || ""), text: ((d.teshis_adi || {})[k.teshis] || k.teshis || "?").split(" — ")[0] }), k.duzeltildi ? h("span", { class: "etiket sari", text: "kullanıcı düzeltti" }) : null),
+    h("td", { class: "meta", text: [k.tanima_sn != null ? `tanıma ${k.tanima_sn} sn` : "", k.guven != null ? `güven ${k.guven}` : "", k.sure_sn != null ? `toplam ${k.sure_sn} sn` : ""].filter(Boolean).join(" · ") }));
+  return h("div", {}, h("h1", { text: "Komut Tanılama" }),
+    h("p", { class: "alt", text: "ARYA seni duymadı mı, yanlış yazıya mı çevirdi, yoksa doğru duyup anlamadı mı? Her komutun yolu burada. Kayıtlar yalnızca bellekte tutulur, ARYA kapanınca silinir; ham ses hiç tutulmaz. Söylediklerinin metni yalnızca tanılamayı başlattığında (en çok 15 dakika, maskelenmiş) görünür." }),
+    h("div", { class: "kart vurgu", style: "margin-bottom:16px" },
+      h("div", { class: "satir ara" }, h("h3", { text: durum.aktif ? `Tanılama açık · ${Math.ceil(durum.kalan_sn / 60)} dk kaldı` : "Tanılama kapalı (yalnız teknik bilgiler)" }),
+        h("div", { class: "satir" }, durum.aktif ? h("button", { class: "btn", text: "Durdur ve metinleri sil", onclick: () => eylem("durdur") }) : h("button", { class: "btn ana", text: "15 dakika tanılama başlat", onclick: () => eylem("baslat", { dakika: 15 }) }),
+          h("button", { class: "btn kucuk", text: "Listeyi temizle", onclick: () => eylem("temizle") }), h("button", { class: "btn kucuk", text: "Yenile", onclick: () => ciz() }))),
+      h("div", { class: "satir", style: "flex-wrap:wrap;margin-top:8px" }, ozet.length ? ozet : h("span", { class: "meta", text: "Henüz komut yok." })),
+      d.bekleyen ? h("p", { class: "meta", style: "margin-top:8px", text: `Şu an bilgi bekleniyor: ${d.bekleyen.tur} · ${d.bekleyen.bekledigi} (konu ${d.bekleyen.konu_var ? "var" : "yok"}, tarih ${d.bekleyen.tarih_var ? "var" : "yok"}, saat ${d.bekleyen.saat_var ? "var" : "yok"})` }) : null,
+      h("p", { class: "meta", style: "margin-top:6px", text: `Ses: ${(d.ses || {}).kimlik || "—"}${(d.ses || {}).son_motor ? " · son kullanılan: " + d.ses.son_motor : ""}${(d.ses || {}).son_ilk_ses_sn != null ? " · ilk ses " + d.ses.son_ilk_ses_sn + " sn" : ""}` })),
+    kararlilikKarti(d.kararlilik),
+    kart("Son komutlar", (d.kayitlar || []).length ? h("table", {}, h("tr", {}, ["Zaman", "Kanal", "Duyulan", "Katman → niyet", "Eksik bilgi", "Teşhis", "Süre"].map(t => h("th", { text: t }))), d.kayitlar.map(satir)) : h("p", { class: "meta", text: "Kayıt yok. ARYA'ya bir komut ver, sonra 'Yenile'ye bas." })),
+    kart("Öğrenilen komut kalıpları", h("p", { class: "meta", text: "Yalnızca senin 'evet' diyerek onayladığın açıklamalardan öğrenilir; kişi adı, saat ve sayı içermez. İstemediğini sil." }),
+      (d.ogrenilen || []).length ? h("ul", { class: "liste" }, d.ogrenilen.map(o => h("li", {}, h("div", { class: "govde" }, h("b", { text: o.kalip }), h("div", { class: "meta", text: `${o.niyet} · ${o.sayi} kez · ${o.son_kullanim || ""}` })), h("button", { class: "btn kucuk", text: "Sil", onclick: () => eylem("ogrenilen_sil", { id: o.id }) })))) : h("p", { class: "meta", text: "Henüz öğrenilen kalıp yok." })));
+}
+
+// ARYA 6.2: kararlılık · son 24 saat (konuşma metni yok; yalnız yol, motor, süre)
+function kararlilikKarti(k) {
+  if (!k) return null;
+  if (k.hata) return kart("Kararlılık · son 24 saat", h("p", { class: "meta", text: "Özet okunamadı: " + k.hata }));
+  const kutu = (ad, n, renk, ipucu) => h("div", { class: "kart", style: "padding:10px;min-width:120px", title: ipucu || "" },
+    h("div", { class: "meta", text: ad }), h("div", { style: "font-size:22px;font-weight:600", class: renk || "", text: n == null ? "—" : String(n) }));
+  const nesne = (o) => Object.entries(o || {}).map(([a, n]) => `${a}: ${n}`).join(" · ") || "—";
+  return kart("Kararlılık · son 24 saat",
+    h("div", { class: "satir", style: "flex-wrap:wrap;gap:8px" },
+      kutu("Komut", k.komut, "", "ARYA'ya söylenen ve işlenen cümleler (ortam konuşması sayılmaz)"),
+      kutu("Yapıldı, düzeltilmedi", k.dogru, "yesil", "İş yapıldı ve sen ardından düzeltmedin. Bu, doğrulanmış doğru sayılmaz."),
+      kutu("Düzeltme gereken", k.duzeltilen, "sari", "'Yok, 11 olsun', 'yanlış' gibi düzeltmeler"),
+      kutu("Soru sordu", k.soru_soruldu, "", "Eksik bilgi için soru (ör. 'Sabah kaçta?')"),
+      kutu("Anlaşılmadı", k.anlasilmadi, "sari"),
+      kutu("Hata", k.hata, "kirmizi"),
+      kutu("Ortam konuşması", k.ortam, "", "ARYA'ya söylenmediği anlaşılan konuşmalar; komut sayılmaz"),
+      kutu("Sessiz red", k.red, "", "Uyandırma kapısında yoksayılan sesler"),
+      kutu("Yanlış uyanma", k.yanlis_uyanma, "sari"),
+      kutu("Ort. toplam süre", k.ort_toplam_sn != null ? k.ort_toplam_sn + " sn" : null, "", "Konuşman bitince → ARYA'nın ilk sesi"),
+      kutu("Ort. anlama", k.ort_anlama_sn != null ? k.ort_anlama_sn + " sn" : null)),
+    h("p", { class: "meta", style: "margin-top:8px", text: "Anlama motorları (sıra): " + ((k.sira || []).join(" → ") || "—") }),
+    h("p", { class: "meta", text: "Cevap veren motorlar: " + nesne(k.modeller) + ` · yedeğe geçiş: ${k.model_gecisi || 0}` }),
+    h("p", { class: "meta", text: "Kota / hız / erişim sorunları: " + nesne(k.kota_sorunu) }),
+    (k.kilitli || []).length ? h("p", { class: "meta", text: "Şu an beklemede: " + k.kilitli.map(x => `${x.motor} (${x.kalan_sn} sn)`).join(" · ") }) : null);
+}
+
+// ---------------------------------------------------------------- ARYA 6: Yapay Zekâ (yerel + ücretsiz bulut)
+// ---------------------------------------------------------------- ARYA 6: Görev Yönetmeni, Proje Beyni, Kontrol Kulesi, Ekran Arkadaşım
+const GDURUM_RENK = { sirada: "", calisiyor: "cam", durduruldu: "sari", tamamlandi: "yesil", hata: "kirmizi", iptal: "", bilgi_bekliyor: "sari" };
+const KULE_RENK = { "Uygun": "yesil", "Kontrol gerekiyor": "sari", "Kritik sorun": "kirmizi", "Kaynak eksik": "sari", "Onay bekliyor": "cam" };
+function ciktiDugmeleri(ciktilar) {
+  return h("div", { class: "satir", style: "flex-wrap:wrap;margin-top:6px" }, (ciktilar || []).map(c => c.yol && c.dogrulandi
+    ? h("button", { class: "btn kucuk", title: c.yol, text: "📄 " + c.tur.toUpperCase(), onclick: () => dene(() => api("ac", { yol: c.yol, klasorde: c.tur === "html" }), c.tur === "html" ? "Klasörde gösteriliyor" : "Açılıyor") })
+    : h("span", { class: "etiket", title: c.not || "", text: (c.tur || "?").toUpperCase() + " üretilemedi" })),
+    (ciktilar || []).some(c => c.yol) ? h("button", { class: "btn kucuk hayalet", text: "Klasörü göster", onclick: () => dene(() => api("ac", { yol: (ciktilar.find(c => c.yol) || {}).yol, klasorde: true })) }) : null,
+    (ciktilar || []).some(c => c.yol) ? h("span", { class: "meta", text: (ciktilar.find(c => c.yol) || {}).yol.replace(/[\\/][^\\/]+$/, "") }) : null);
+}
+async function sGorevYon(p) {
+  const d = await api("gorevyon");
+  const talimat = h("input", { class: "alan", style: "flex:1", placeholder: "Örn: Bu iki Excel'i karşılaştır, farkları Word raporu ve grafikle hazırla" });
+  const tur = h("select", { class: "alan" }, h("option", { value: "", text: "Türü ARYA seçsin" }), Object.entries(d.sablonlar).map(([k, ad]) => h("option", { value: k, text: ad })));
+  const baslat = async () => { const r = await dene(() => api("gorevyon", { talimat: talimat.value, sablon: tur.value || null }), "Görev kartı açıldı"); git("gorevyon", r.id); };
+  const kartCiz = (k) => {
+    const n = k.adimlar.length, bitti = k.adimlar.filter(a => a.durum === "tamam").length;
+    const aktif = ["calisiyor", "sirada"].includes(k.durum);
+    const projeAl = h("input", { class: "alan", style: "flex:1", placeholder: k.sablon === "ajan" ? "Dosyanın tam yolu (birden çok ise ; ile ayır)" : "Proje adı ya da klasör adı" });
+    return h("div", { class: "kart", style: "margin-bottom:14px" },
+      h("div", { class: "satir ara" }, h("h3", { text: `#${k.id} · ${k.ad}` }), h("span", { class: "etiket " + (GDURUM_RENK[k.durum] || ""), text: d.durum_adi[k.durum] || k.durum })),
+      h("p", { class: "meta", text: (k.talimat || "") + (k.proje_adi ? ` · Proje: ${k.proje_adi}` : "") + ` · ${tarihYaz(k.olusturma, true)}` }),
+      h("div", { style: "background:rgba(255,255,255,.06);border-radius:6px;height:8px;margin:8px 0" }, h("div", { style: `background:#8b7cf6;border-radius:6px;height:8px;width:${Math.round((k.ilerleme || 0) * 100)}%` })),
+      k.ajan ? h("div", { class: "kart", style: "margin:6px 0;padding:10px" },
+        h("p", { text: "Planlayan: " + ({ groq: "Groq", nvidia: "NVIDIA", gemini: "Gemini", openrouter: "OpenRouter", yerel: "yerel model", kural: "ARYA kural tabanlı planlayıcı (yapay zekâ yok)" }[k.ajan.planlayici] || "henüz plan yok") + (k.ajan.model && k.ajan.planlayici !== "kural" ? ` · ${k.ajan.model}` : "") + (k.ajan.sure ? ` · ${k.ajan.sure} sn` : "") + (k.ajan.duzeltme ? " · plan bir kez düzelttirildi" : "") }),
+        k.ajan.gonderilen ? h("p", { class: "meta", text: "Dışarı giden: " + k.ajan.gonderilen }) : null,
+        k.ajan.dosyalar.length ? h("p", { class: "meta", text: "Dosyalar: " + k.ajan.dosyalar.map(d => `${d.kimlik}: ${d.ad} (${d.nereden})`).join(" · ") }) : null,
+        k.ajan.denemeler.length ? h("p", { class: "meta", text: "Planlayıcı denemeleri: " + k.ajan.denemeler.map(d => `${d.saglayici}: ${d.sonuc}`).join(" → ") }) : null,
+        k.ajan.yeniden_plan.length ? h("p", { class: "meta", text: "Yeniden planlama: " + k.ajan.yeniden_plan.map(r => `${r.adim}. adımdan sonra (${r.kaynak})`).join(", ") }) : null) : null,
+      h("ol", { style: "margin:4px 0 8px 18px" }, k.adimlar.map((a, i) => h("li", { class: a.durum === "tamam" ? "" : "meta", text: `${a.durum === "tamam" ? "✓" : a.durum === "calisiyor" ? "…" : a.durum === "hata" ? "✗" : a.durum === "atlandi" ? "⤼" : "○"} ${a.ad}${a.arac ? " [Python aracı: " + a.arac + "]" : a.yz ? " [yapay zekâ]" : ""}${a.ozet ? " — " + a.ozet : ""}` }))),
+      k.hata ? h("p", { class: "uyari", text: "Hata: " + k.hata }) : null,
+      k.sonuc ? h("p", { text: k.sonuc }) : null,
+      k.sonraki ? h("p", { class: "meta", text: "Sonraki adım: " + k.sonraki }) : null,
+      k.durum === "bilgi_bekliyor" && k.sablon !== "ajan" ? h("div", { class: "satir" }, projeAl, h("button", { class: "btn ana", text: "Bu projeyle devam et", onclick: async () => { await dene(() => api(`gorevyon/${k.id}/bilgi`, { proje_secimi: projeAl.value })); ciz(); } })) : null,
+      k.durum === "bilgi_bekliyor" && k.sablon === "ajan" ? h("div", { class: "satir" }, projeAl, h("button", { class: "btn ana", text: "Bu dosyayla devam et", onclick: async () => { await dene(() => api(`gorevyon/${k.id}/bilgi`, { dosya_secimi: projeAl.value })); ciz(); } })) : null,
+      k.bulgular.length ? h("details", {}, h("summary", { text: `Kontrol gerektiren bulgular (${k.bulgular.length})` }),
+        h("table", {}, k.bulgular.map(b => h("tr", {}, h("td", {}, h("span", { class: "etiket " + ({ kritik: "kirmizi", kontrol: "sari", eksik: "sari", onay: "cam" }[b.seviye] || ""), text: b.seviye })), h("td", { text: b.metin }), h("td", { class: "meta", text: b.kaynak || "" }))))) : null,
+      k.kaynaklar.length ? h("details", {}, h("summary", { text: `Kullanılan kaynaklar (${k.kaynaklar.length})` }),
+        h("ul", {}, k.kaynaklar.slice(0, 80).map(c => h("li", { class: "meta", text: `${c.ad} — ${c.tur}${c.guven && c.guven !== "kesin" ? " · " + c.guven : ""}${c.aciklama ? " · " + c.aciklama : ""}` })))) : null,
+      k.kopyala ? h("button", { class: "btn kucuk", text: "Talimatı kopyala", onclick: () => { navigator.clipboard.writeText(k.kopyala); tost("Kopyalandı"); } }) : null,
+      ciktiDugmeleri(k.ciktilar),
+      h("div", { class: "satir", style: "margin-top:8px" },
+        aktif ? h("button", { class: "btn", text: "Durdur", onclick: async () => { await dene(() => api(`gorevyon/${k.id}/durdur`, {}), "Durduruluyor"); setTimeout(ciz, 800); } }) : null,
+        ["durduruldu", "hata"].includes(k.durum) ? h("button", { class: "btn ana", text: "Kaldığı yerden devam", onclick: async () => { await dene(() => api(`gorevyon/${k.id}/devam`, {}), "Devam ediyor"); setTimeout(ciz, 800); } }) : null,
+        !["tamamlandi", "iptal"].includes(k.durum) ? h("button", { class: "btn kucuk hayalet", text: "İptal", onclick: async () => { if (!confirm("Bu görev iptal edilsin mi? Üretilmiş dosyalar silinmez.")) return; await dene(() => api(`gorevyon/${k.id}/iptal`, { onay: true })); ciz(); } }) : null));
+  };
+  const secili = p ? d.kartlar.find(k => String(k.id) === String(p)) : null;
+  const liste = secili ? [secili, ...d.kartlar.filter(k => k !== secili)] : d.kartlar;
+  if (d.kartlar.some(k => ["calisiyor", "sirada"].includes(k.durum))) setTimeout(() => { if (MEVCUT.sayfa === "gorevyon") ciz(); }, 4000);
+  return h("div", {}, h("h1", { text: "Görev Yönetmeni" }),
+    h("p", { class: "alt", text: "Kapsamlı bir işi adımlara böler, kaynakları bulur, gerçek Word/Excel/HTML (Windows'ta PDF) dosyaları üretir ve açarak doğrular. Hazır iş akışına uymayan işlerde planı yapay zekâ çıkarır (Groq önce; yalnız anonim istek ve dosya yapısı gönderilir), adımları ARYA'nın kendi araçları yürütür. Kaynak dosyalarına dokunmaz; hiçbir şey yayınlamaz ya da göndermez. Program kapanırsa iş kendiliğinden sürmez, kaldığı adımdan devam ettirebilirsin." }),
+    h("div", { class: "kart vurgu", style: "margin-bottom:16px" }, h("h3", { text: "Yeni iş" }), h("div", { class: "satir" }, talimat, tur, h("button", { class: "btn ana", text: "Başlat", onclick: baslat }))),
+    liste.length ? liste.slice(0, 30).map(kartCiz) : bos("Henüz görev kartı yok."));
+}
+async function sBeyin(p) {
+  const ara = h("input", { class: "alan", style: "flex:1", value: p || "", placeholder: "Proje adı (örn. Fuar 2027, ARYA, Katalog)" });
+  const [d, o] = await Promise.all([p ? api("beyin6?q=" + encodeURIComponent(p)) : Promise.resolve({}), api("beyin6/oneriler")]);
+  const hz = d.harita;
+  const liste = (baslik, ogeler, f) => ogeler && ogeler.length ? h("div", { class: "kart", style: "margin-bottom:12px" }, h("h3", { text: `${baslik} (${ogeler.length})` }), h("ul", {}, ogeler.slice(0, 25).map(f))) : null;
+  const sonuc = !p ? null : !d.hedef ? bos("Bu adla bir proje bulamadım.") : h("div", {},
+    h("div", { class: "kart vurgu", style: "margin-bottom:12px" }, h("h3", { text: `${d.hedef.ad} · ${d.hedef.tur}` }),
+      h("p", { class: "meta", text: `Eşleşme: ${d.hedef.guven}. ${hz.dosya_sayisi} dosya · ${hz.acik_gorevler.length} açık görev · ${hz.kararlar.length} karar · ${hz.onayli.length} onaylı dosya` + (hz.gelistirme_eslesme ? ` · Yazılım klasörü: ${hz.gelistirme_eslesme}` : "") }),
+      d.hedef.adaylar && d.hedef.adaylar.length > 1 ? h("p", { class: "meta", text: "Diğer adaylar: " + d.hedef.adaylar.slice(1).map(a => a.ad).join(", ") }) : null),
+    hz.gelistirme && hz.gelistirme.rapor ? h("div", { class: "kart", style: "margin-bottom:12px" }, h("h3", { text: "Son geliştirme raporu: " + hz.gelistirme.rapor.ad + " (" + hz.gelistirme.rapor.tarih + ")" }),
+      [["Değişenler", "degisen"], ["Kapananlar", "kapanan"], ["Kontrol bekleyenler", "bekleyen"]].map(([b, k]) => hz.gelistirme[k].length ? h("div", {}, h("b", { text: b }), h("ul", {}, hz.gelistirme[k].map(x => h("li", { text: x })))) : null),
+      h("p", { class: "meta", text: "Maddeler raporun kendi satırlarıdır; ARYA 'tamamlandı' kararı vermez." })) : null,
+    liste("Klasörler", hz.klasorler, k => h("li", {}, h("span", { text: k.yol }), " ", h("span", { class: "etiket" + (k.guven === "kesin" ? " yesil" : " sari"), text: k.guven }))),
+    liste("Son değişen dosyalar", hz.son_degisen, f => h("li", { class: "meta", text: `${f.ad} · ${tarihYaz(new Date(f.mtime * 1000).toISOString())}${f.guven !== "kesin" ? " · " + f.guven : ""}` })),
+    liste("Sürüm aileleri (ad benzerliği)", hz.surumler, s => h("li", { class: "meta", text: `${s.son.ad} ← ${s.eskiler.map(e => e.ad).join(", ")}` })),
+    liste("Açık görevler", hz.acik_gorevler, g => h("li", { text: g.baslik + (g.son_tarih ? ` (${String(g.son_tarih).slice(0, 10)})` : "") })),
+    liste("Kararlar", hz.kararlar, k => h("li", { text: `${k.metin} (${k.tarih})` })),
+    liste("Projeye kayıtlı kurallar", hz.kurallar, k => h("li", { text: `${k.aciklama || k.anahtar}: ${k.deger} — kaynak: ${k.kaynak}` })),
+    liste("Teslim/final adlı dosyalar (ad yalnız ipucu)", hz.teslim_ipucu, f => h("li", { class: "meta", text: f.ad })),
+    h("div", { class: "satir" }, h("button", { class: "btn ana", text: "Bu proje için durum raporu hazırla", onclick: async () => { const r = await dene(() => api("gorevyon", { talimat: `${d.hedef.ad} için ayrıntılı ilerleme raporu hazırla`, sablon: "proje_raporu" }), "Görev kartı açıldı"); git("gorevyon", r.id); } })));
+  const secim = new Set();
+  const oneriler = o.oneriler || [];
+  const onerKart = oneriler.length ? h("div", { class: "kart", style: "margin-top:16px" }, h("h3", { text: `Klasör–proje eşleşme önerileri (${oneriler.length})` }),
+    h("p", { class: "meta", text: "Keşif bu klasörlerin projelere ait olabileceğini düşünüyor. Doğru olanları seç ve toplu onayla; onaylananlar kesin bağ olur." }),
+    h("table", {}, oneriler.map(x => h("tr", {}, h("td", {}, h("input", { type: "checkbox", onchange: e => e.target.checked ? secim.add(x.id) : secim.delete(x.id) })), h("td", { text: x.proje }), h("td", { class: "meta", text: x.yol }), h("td", { class: "meta", text: `güven ${Math.round((x.guven || 0) * 100) / 100}` })))),
+    h("div", { class: "satir", style: "margin-top:8px" },
+      h("button", { class: "btn ana", text: "Seçilenleri onayla", onclick: async () => { if (!secim.size) return tost("Önce seç.", true); await dene(() => api("beyin6/iliski", { kimlikler: [...secim], onay: true }), "Onaylandı"); ciz(); } }),
+      h("button", { class: "btn", text: "Seçilenler yanlış", onclick: async () => { if (!secim.size) return tost("Önce seç.", true); await dene(() => api("beyin6/iliski", { kimlikler: [...secim], onay: false }), "Reddedildi"); ciz(); } }))) : null;
+  return h("div", {}, h("h1", { text: "Proje Beyni" }),
+    h("p", { class: "alt", text: "Proje Radarı, Geliştirme Defteri, Kreatif Stüdyo, Kütüphane, Karar Defteri ve görevleri tek projede birleştirir. Kesin bağlar ile öneriler ayrı gösterilir." }),
+    h("div", { class: "satir", style: "margin-bottom:14px" }, ara, h("button", { class: "btn ana", text: "Projeyi aç", onclick: () => git("beyin", ara.value.trim()) })),
+    sonuc, onerKart);
+}
+async function sKule() {
+  const d = await api("kule6");
+  const yol = h("input", { class: "alan", style: "flex:1", placeholder: "Dosya yolu (ARYA'nın bildiği ya da açık bir dosya)" });
+  const proje = h("input", { class: "alan", style: "flex:1", placeholder: "Proje adı (örn. Fuar 2027)" });
+  const fuar = h("input", { type: "checkbox" });
+  const sonuc = h("div", { style: "margin-top:10px" });
+  const denetle = async () => {
+    const r = await dene(() => api("kule6/denetle", { yol: yol.value.trim() }));
+    const s = r.sonuc;
+    sonuc.replaceChildren(h("div", { class: "satir" }, h("b", { text: s.ad }), h("span", { class: "etiket " + (KULE_RENK[s.durum] || ""), text: s.durum })),
+      h("table", {}, s.bulgular.map(b => h("tr", {}, h("td", { class: "meta", text: b.seviye }), h("td", { text: b.baslik }), h("td", { text: b.aciklama })))),
+      h("div", { class: "satir", style: "margin-top:8px" }, h("button", { class: "btn", text: "Bu sürümü onayla (kilitle)", onclick: async () => {
+        if (!confirm("Bu dosyanın şu anki hâli onaylı sürüm olarak kaydedilsin mi? Sonradan değişirse ARYA uyarır.")) return;
+        await dene(() => api("kule6/onayla", { yol: s.yol, onay: true }), "Onay kaydedildi"); } })));
+  };
+  const kural = { proje_adi: h("input", { class: "alan", placeholder: "Proje adı" }), anahtar: h("select", { class: "alan" }, ["panel_olcu_cm", "hedef_ppi", "piksel_hedefi", "alt_sakin_alan_cm", "zemin", "yerlesim", "guvenli_kenar_mm"].map(k => h("option", { value: k, text: k }))),
+    deger: h("input", { class: "alan", placeholder: "Değer (örn. 95x240)" }), aciklama: h("input", { class: "alan", placeholder: "Açıklama" }) };
+  return h("div", {}, h("h1", { text: "Yayın Kontrol Kulesi" }),
+    h("p", { class: "alt", text: "Teslimden önce son kontrol: Uygun · Kontrol gerekiyor · Kritik sorun · Kaynak eksik · Onay bekliyor. Dosya adında 'final' geçmesi onay sayılmaz; gerçek onay senin sürüm kilidindir. ARYA dosyaları düzeltmez, büyütmez, taşımaz." }),
+    h("div", { class: "kart vurgu", style: "margin-bottom:14px" }, h("h3", { text: "Bir projenin bütün teslim dosyalarını kontrol et" }),
+      h("div", { class: "satir" }, proje, h("label", { class: "satir" }, fuar, h("span", { text: "Fuar/baskı" })), h("button", { class: "btn ana", text: "Görev kartı aç", onclick: async () => { const r = await dene(() => api("kule6/proje", { proje: proje.value, fuar: fuar.checked }), "Görev kartı açıldı"); git("gorevyon", r.id); } }))),
+    h("div", { class: "kart", style: "margin-bottom:14px" }, h("h3", { text: "Tek dosya" }), h("div", { class: "satir" }, yol, h("button", { class: "btn", text: "Denetle", onclick: denetle })), sonuc),
+    h("div", { class: "kart" }, h("h3", { text: "Proje kuralları (yalnız ilgili projeye uygulanır)" }),
+      d.kurallar.length ? h("table", {}, h("tr", {}, ["Proje", "Kural", "Değer", "Kaynak", ""].map(x => h("th", { text: x }))), d.kurallar.map(k => h("tr", {}, h("td", { text: k.proje_adi }), h("td", { text: k.aciklama || k.anahtar }), h("td", { text: k.deger }), h("td", { class: "meta", text: k.kaynak }),
+        h("td", {}, h("button", { class: "btn kucuk hayalet", text: "Kaldır", onclick: async () => { if (!confirm("Bu kural kaldırılsın mı?")) return; await dene(() => api("kule6/kural_sil", { id: k.id, onay: true })); ciz(); } }))))) : bos("Kural yok."),
+      h("div", { class: "satir", style: "margin-top:8px;flex-wrap:wrap" }, kural.proje_adi, kural.anahtar, kural.deger, kural.aciklama,
+        h("button", { class: "btn", text: "Kural ekle", onclick: async () => { await dene(() => api("kule6/kural", { proje_adi: kural.proje_adi.value, anahtar: kural.anahtar.value, deger: kural.deger.value, aciklama: kural.aciklama.value }), "Kural eklendi"); ciz(); } }))));
+}
+async function sEkran() {
+  const d = await api("ekran6");
+  const sonuc = h("div", { style: "margin-top:12px" });
+  const calis = async (b, eylem) => {
+    sonuc.replaceChildren(h("p", { class: "meta", text: "İnceleniyor… (kaynak dosya değiştirilmez)" }));
+    const r = await dene(() => api("ekran6/" + eylem, { yol: b.yol }));
+    sonuc.replaceChildren(h("div", { class: "kart" }, h("h3", { text: b.ad }), h("p", { text: r.ozet || "" }),
+      r.bulgular && r.bulgular.length ? h("table", {}, r.bulgular.slice(0, 40).map(x => h("tr", {}, h("td", { class: "meta", text: x.seviye }), h("td", { text: x.baslik }), h("td", { text: x.aciklama })))) : null,
+      r.kararlar && r.kararlar.length ? h("ul", {}, r.kararlar.map(x => h("li", { text: x }))) : null,
+      ciktiDugmeleri(r.ciktilar)));
+  };
+  const EYLEM = { ".xlsx": [["excel", "Eksik/hata kontrolü"]], ".xlsm": [["excel", "Eksik/hata kontrolü"]], ".csv": [["excel", "Eksik/hata kontrolü"]],
+    ".docx": [["ozet", "Yönetici özeti"], ["kararlar", "Kararları çıkar"], ["karsilastir", "Önceki sürümle karşılaştır"]],
+    ".pdf": [["ozet", "Yönetici özeti"], ["kararlar", "Kararları çıkar"], ["karsilastir", "Önceki sürümle karşılaştır"]],
+    ".pptx": [["sunum_tutarlilik", "Veri tutarlılığı"], ["sunum_notlari", "Anlatım notları"], ["ozet", "Özet"]] };
+  const satirlar = (d.acik || []).map(b => {
+    const uz = (b.yol || b.ad || "").toLowerCase().match(/\.[a-z0-9]+$/);
+    const eylemler = EYLEM[uz ? uz[0] : ""] || [];
+    return h("tr", {}, h("td", { text: b.ad }), h("td", { class: "meta", text: b.uygulama + (b.kaydedilmemis ? " · kaydedilmemiş" : "") }),
+      h("td", {}, b.yol ? eylemler.map(([e, ad]) => h("button", { class: "btn kucuk", text: ad, onclick: () => calis(b, e) })) : h("span", { class: "meta", text: "Diskteki yeri bulunamadı" })));
+  });
+  return h("div", {}, h("div", { class: "satir ara" }, h("h1", { text: "Ekran Arkadaşım" }), h("button", { class: "btn", text: "Yenile", onclick: () => ciz() })),
+    h("p", { class: "alt", text: "Yalnız sen isteyince açık pencerelerin ADINA bakar; ekran görüntüsü almaz, sürekli izlemez, klavye kaydı yapmaz. Belgenin diskteki son kaydedilmiş hâlini okur ve raporu ayrı dosyaya yazar. Şifre/anahtar adlı dosyalar listelenmez. Görsellerde yalnız teknik bilgi verilir (bu bilgisayarda görsel anlama modeli yok)." }),
+    satirlar.length ? h("table", {}, h("tr", {}, ["Belge", "Program", "İşlem"].map(x => h("th", { text: x }))), satirlar) : bos("Açık bir Office/PDF penceresi görmüyorum."),
+    sonuc);
+}
+async function sYz() {
+  const d = await api("bulut");
+  const yenile = () => ciz();
+  const mod = async (m) => {
+    let onay = false;
+    if (m === "otomatik_genel") {
+      onay = confirm("Genel (kişisel/şirket bilgisi içermeyen) sorular sorulmadan ücretsiz bulut modeline gönderilecek. Belge, hafıza, proje ve müşteri bilgisi yine gönderilmez. Onaylıyor musun?");
+      if (!onay) return;
+    }
+    await dene(() => api("bulut/mod", { mod: m, onay }), "Kaydedildi"); yenile();
+  };
+  const MOD_AD = { kapali: "Kapalı — yalnız yerel model", sor: "Her seferinde sor", otomatik_genel: "Genel sorularda otomatik" };
+  const modKart = h("div", { class: "kart vurgu", style: "margin-bottom:16px" },
+    h("h3", { text: "Bulut kullanımı" }),
+    h("p", { class: "meta", text: "Yerel model (Qwen) her zaman önceliklidir. Bulut yalnız GENEL sorularda (fikir, plan, yorum) ve yalnız ücretsiz kota içinde kullanılır. Belgelerin, hafızan, proje ve müşteri bilgileri, şifreler buluta gönderilmez. Kota dolarsa ya da sağlayıcı ödeme isterse işlem durur ve yerel modele dönülür; ücretli çağrı denenmez." }),
+    h("div", { class: "satir", style: "flex-wrap:wrap;margin-top:8px" }, Object.entries(MOD_AD).map(([k, ad]) =>
+      h("button", { class: "btn" + (d.mod === k ? " ana" : ""), text: ad, onclick: () => mod(k) }))),
+    d.ag_yerel_mod ? h("p", { class: "uyari", style: "margin-top:8px", text: "Çevrimdışı moddasın: bulut kullanılmaz." }) : null,
+    h("p", { class: "meta", style: "margin-top:8px", text: "Yerel model: " + ((d.yerel || {}).model || (d.yerel || {}).durum || JSON.stringify(d.yerel || {})).toString().slice(0, 160) }));
+  const kartlar = d.saglayicilar.map(s => {
+    const anahtar = h("input", { class: "alan", type: "password", style: "flex:1", placeholder: s.anahtar_var ? "Anahtar kayıtlı (değiştirmek için yenisini yapıştır)" : "API anahtarını buraya yapıştır", autocomplete: "off" });
+    const hesap = s.ad === "cloudflare" ? h("input", { class: "alan", style: "width:260px", placeholder: "Cloudflare hesap kimliği (Account ID)" }) : null;
+    const model = h("input", { class: "alan", style: "flex:1", value: s.model || "", list: "ml-" + s.ad });
+    const sonuc = h("div", { class: "meta", style: "margin-top:6px" });
+    const durumEt = s.kullanilabilir ? h("span", { class: "etiket yesil", text: "kullanılabilir" }) : h("span", { class: "etiket " + (s.odeme_engeli ? "kirmizi" : "sari"), text: s.neden || "kapalı" });
+    const kaydet = async () => {
+      const v = anahtar.value.trim(); if (!v) { tost("Önce anahtarı yapıştır.", true); return; }
+      await dene(() => api("bulut/anahtar", { saglayici: s.ad, anahtar: v, hesap: hesap ? hesap.value.trim() : null }), "Anahtar şifreli kaydedildi");
+      anahtar.value = ""; yenile();
+    };
+    const dene_ = async () => {
+      sonuc.textContent = "Deneniyor…";
+      const r = await dene(() => api("bulut/dene", { saglayici: s.ad }));
+      sonuc.textContent = r.tamam ? `Bağlantı tamam · ${r.model} · ${r.sure} sn · ${r.token[1]} token — “${r.cevap}”` + (r.tani ? ` (${r.tani})` : "") : `Bağlanamadı: ${r.hata}`;
+    };
+    const faturasiz = s.fatura_onayi_gerekli ? h("label", { class: "satir", style: "margin-top:6px" },
+      h("input", { type: "checkbox", checked: s.faturasiz_onay || null, onchange: async (e) => {
+        const ac = e.target.checked;
+        if (ac && !confirm("Bu hesapta/projede faturalandırma (ödeme yöntemi, ücretli plan) OLMADIĞINI onaylıyor musun? ARYA bunu kendisi doğrulayamaz.")) { e.target.checked = false; return; }
+        await dene(() => api("bulut/saglayici", { saglayici: s.ad, faturasiz_onay: ac, onay: true }), "Kaydedildi"); yenile(); } }),
+      h("span", { text: "Bu hesapta faturalandırma yok / ücretsiz plandayım (zorunlu)" })) : null;
+    return h("div", { class: "kart", style: "margin-bottom:12px" },
+      h("div", { class: "satir ara" }, h("h3", { text: s.baslik }), h("div", { class: "satir" }, durumEt,
+        h("label", { class: "satir" }, h("input", { type: "checkbox", checked: s.acik || null, onchange: async (e) => { await dene(() => api("bulut/saglayici", { saglayici: s.ad, acik: e.target.checked })); yenile(); } }), h("span", { text: "açık" })))),
+      h("p", { class: "meta", text: s.kosul }),
+      h("p", { class: "meta", text: "Verilerle eğitim: " + s.egitim }),
+      h("div", { class: "satir", style: "margin-top:8px" }, anahtar, hesap, h("button", { class: "btn ana", text: "Kaydet", onclick: kaydet }),
+        h("a", { class: "btn kucuk hayalet", href: s.anahtar_adresi, target: "_blank", text: "Anahtar al ↗" })),
+      h("div", { class: "satir", style: "margin-top:8px" }, h("span", { class: "meta", text: "Model:" }), model,
+        h("datalist", { id: "ml-" + s.ad }, s.onerilen.map(m => h("option", { value: m }))),
+        s.anahtar_var ? h("button", { class: "btn kucuk hayalet", text: "Hesaptaki modelleri getir", title: "Yalnız model adları alınır; metin gönderilmez", onclick: async () => {
+          const r = await dene(() => api("bulut/modeller", { saglayici: s.ad }));
+          const dl = document.getElementById("ml-" + s.ad); dl.replaceChildren(...r.onerilen.map(m => h("option", { value: m })));
+          tost(r.hata ? "Liste alınamadı: " + r.hata : `${r.onerilen.length} sohbet modeli listelendi (hesapta toplam ${r.toplam}). Model kutusuna tıklayıp seç.`, !!r.hata); } }) : null,
+        h("button", { class: "btn kucuk", text: "Modeli kaydet", onclick: async () => { await dene(() => api("bulut/saglayici", { saglayici: s.ad, model: model.value.trim() }), "Kaydedildi"); yenile(); } })),
+      faturasiz,
+      h("div", { class: "satir", style: "margin-top:8px;flex-wrap:wrap" },
+        h("span", { class: "etiket", text: `Bugün: ${s.bugun.istek || 0}/${s.gunluk_sinir} istek · ${(s.bugun.giris_token || 0) + (s.bugun.cikis_token || 0)} token` }),
+        s.bugun.kota_doldu ? h("span", { class: "etiket kirmizi", text: "bugünkü kota doldu" }) : null,
+        s.saglayici_sinir ? h("span", { class: "etiket cam", text: "Sağlayıcının bildirdiği: " + Object.entries(s.saglayici_sinir).filter(([k]) => k.includes("remaining")).map(([k, v]) => `${k.replace("x-ratelimit-remaining-", "kalan ")}: ${v}`).join(" · ") }) : null,
+        s.son_basari ? h("span", { class: "meta", text: "son başarı: " + s.son_basari.replace("T", " ") }) : null),
+      s.son_hata ? h("p", { class: "uyari", style: "margin-top:6px", text: `Son hata (${(s.son_hata_zamani || "").replace("T", " ")}): ${s.son_hata}` }) : null,
+      h("div", { class: "satir", style: "margin-top:8px" },
+        h("button", { class: "btn", text: "Bağlantıyı dene", onclick: dene_, disabled: !s.kullanilabilir || null }),
+        s.anahtar_var ? h("button", { class: "btn kucuk hayalet", text: "Anahtarı sil", onclick: async () => { if (confirm("Bu sağlayıcının anahtarı silinsin mi?")) { await dene(() => api("bulut/anahtar_sil", { saglayici: s.ad, onay: true }), "Silindi"); yenile(); } } }) : null),
+      sonuc);
+  });
+  const testler = (d.testler || []).slice().reverse();
+  const testKart = kart("Karşılaştırmalı test (anonim Türkçe örnekler)",
+    h("p", { class: "meta", text: "Açık sağlayıcılarda ve yerel modelde aynı 5 genel soru + 1 araç çağırma denemesi çalışır. Örnekler kişisel ya da şirket bilgisi içermez. Her örnek ücretsiz kotadan 1 istek harcar." }),
+    h("div", { class: "satir", style: "margin:8px 0" }, h("button", { class: "btn ana", text: d.test_suruyor ? "Test sürüyor…" : "Karşılaştırmalı testi başlat", disabled: d.test_suruyor || null,
+      onclick: async () => { await dene(() => api("bulut/test", { yerel: true }), "Test başladı; birkaç dakika sürebilir"); setTimeout(yenile, 1500); } }),
+      h("button", { class: "btn kucuk", text: "Yenile", onclick: yenile })),
+    testler.length ? testler.map(t => h("div", { style: "margin-top:10px" }, h("b", { text: "Test: " + t.zaman.replace("T", " ") }),
+      h("table", {}, h("tr", {}, ["Motor", "Başarılı", "Ölçüt tuttu", "Ort. süre (sn)"].map(x => h("th", { text: x }))),
+        Object.entries(t.ozet).map(([m, o]) => h("tr", {}, h("td", { text: m }), h("td", { text: `${o.basarili}/${o.toplam}` }), h("td", { text: `${o.olcut}/${o.toplam}` }), h("td", { text: o.ort_sure ?? "—" })))),
+      h("details", {}, h("summary", { text: "Ayrıntı" }), h("table", {}, h("tr", {}, ["Motor", "Örnek", "Sonuç", "Süre", "Türkçe harf oranı", "Hata"].map(x => h("th", { text: x }))),
+        t.sonuclar.map(k => h("tr", {}, h("td", { text: k.motor }), h("td", { text: k.ornek }), h("td", { text: k.basarili ? (k.olcut ? "✓ ölçüt tuttu" : "cevap var, ölçüt tutmadı") : "✗" }), h("td", { text: k.sure ?? "—" }), h("td", { text: k.turkce ?? "—" }), h("td", { class: "meta", text: k.hata || "" }))))))) : bos("Henüz test yapılmadı."));
+  return h("div", {}, h("h1", { text: "Yapay Zekâ" }),
+    h("p", { class: "alt", text: "Yerel model ve isteğe bağlı ücretsiz bulut modelleri. Anahtarlar Windows DPAPI ile şifreli saklanır; panelde, günlükte ve hiçbir dış serviste gösterilmez." }),
+    modKart, ...kartlar, testKart);
+}
+
+async function sMasa(q) {
+  const giris = h("input", { class: "alan", style: "flex:1", value: q || "", placeholder: "Proje ya da konu (ör. Ürün TDS)" });
+  const alan = h("div", {});
+  const yukle = async () => {
+    if (!giris.value.trim()) { alan.replaceChildren(bos("Bir proje adı yaz; ARYA özeti, son Excel'i, son teknik föyü, açık görevleri ve son kararları burada toplar.")); return; }
+    const m = await dene(() => api("masa?q=" + encodeURIComponent(giris.value.trim())));
+    const dosya = (d) => d ? h("div", { class: "satir" }, h("span", { class: "yol", style: "flex:1", text: d.yol }), h("button", { class: "btn kucuk", text: "Aç", onclick: () => dene(() => api("ac", { yol: d.yol }), "Açılıyor") })) : bos("bulunamadı");
+    alan.replaceChildren(h("h2", { text: m.baslik }), m.ozet ? h("p", { class: "alt", text: m.ozet }) : null,
+      h("div", { class: "izgara i2" },
+        h("div", { class: "kart" }, h("h3", { text: "Son Excel" }), dosya(m.excel)),
+        h("div", { class: "kart" }, h("h3", { text: "Son teknik föy" }), dosya(m.foy)),
+        h("div", { class: "kart" }, h("h3", { text: `Açık görevler (${m.gorevler.length})` }), m.gorevler.length ? h("ul", { class: "liste" }, m.gorevler.map(g => h("li", {}, h("div", { class: "govde", text: g.baslik }), g.son_tarih ? h("span", { class: "etiket", text: g.son_tarih }) : null))) : bos("Açık görev yok.")),
+        h("div", { class: "kart" }, h("h3", { text: "Son kararlar" }), m.kararlar.length ? h("ul", { class: "liste" }, m.kararlar.map(k => h("li", { text: k }))) : bos("Kayıtlı karar yok.")),
+        h("div", { class: "kart", style: "grid-column:1/-1" }, h("h3", { text: "İlgili dosyalar" }), m.dosyalar.length ? h("ul", { class: "liste" }, m.dosyalar.map(d => h("li", {}, h("div", { class: "govde" }, h("div", { text: d.ad }), h("div", { class: "meta yol", text: d.yol })), h("span", { class: "etiket", text: d.zaman })))) : bos("İlişkili dosya bulunamadı."))));
+  };
+  const el = h("div", {}, h("h1", { text: "Çalışma Masası" }), h("p", { class: "alt", text: "“Arya, ürün TDS çalışma masamı aç” dediğinde burası açılır." }),
+    h("form", { class: "satir", style: "margin-bottom:14px", onsubmit: (e) => { e.preventDefault(); yukle(); } }, giris, h("button", { class: "btn ana", text: "Masayı hazırla" })), alan);
+  yukle();
+  return el;
+}
+
+async function sKararlar() {
+  const d = await api("kararlar4");
+  const giris = h("input", { class: "alan", style: "flex:1", placeholder: "Yeni karar (ör. katalogda kapak lacivert olacak)" });
+  return h("div", {}, h("h1", { text: "Karar Defteri" }), h("p", { class: "alt", text: "“Arya, kesinleştirdik: …” dediğin kararlar. Aynı konuda çelişen yeni bir karar gelirse ARYA uyarır; hangisinin geçerli olduğuna sen karar verirsin." }),
+    h("form", { class: "satir", style: "margin-bottom:14px", onsubmit: async (e) => { e.preventDefault(); if (!giris.value.trim()) return; const r = await dene(() => api("komut", { metin: "Kesinleştirdik: " + giris.value.trim() })); tost(r.cevap); ciz(); } }, giris, h("button", { class: "btn ana", text: "Kaydet" })),
+    d.kararlar.length ? h("ul", { class: "liste" }, d.kararlar.map(k => h("li", {}, h("div", { class: "govde" }, h("div", { text: k.icerik }), h("div", { class: "meta", text: [k.tarih, k.proje, k.kaynak].filter(Boolean).join(" · ") }))))) : bos("Henüz karar kaydedilmedi."));
+}
+
+// ---------------------------------------------------------------- ARYA 4: Konum, Mikrofon ve Ses
+function kartKonum() {
+  const kutu = h("div", { class: "kart" }, h("h3", { text: "Konum" }), h("p", { class: "meta", text: "Yükleniyor…" }));
+  const ciz4 = async () => {
+    const d = await dene(() => api("konum"));
+    const k = d.konum || {};
+    const sonuc = h("div", {});
+    const ara = h("input", { class: "alan", style: "flex:1", placeholder: "İlçe ya da şehir adı (ör. Kadıköy)" });
+    kutu.replaceChildren(h("h3", { text: "Konum" }),
+      h("table", {}, [["İlçe", k.ilce || k.ad], ["İl", k.il], ["Ülke", k.ulke], ["Koordinat", `${(+k.enlem).toFixed(4)}, ${(+k.boylam).toFixed(4)}`], ["Saat dilimi", k.saat_dilimi], ["Kaynak", k.kaynak]].map(([a, b]) => h("tr", {}, h("td", { class: "meta", text: a }), h("td", { text: b || "?" })))),
+      h("p", { class: "meta", style: "margin-top:8px", text: d.son_hava ? `Son hava (${d.son_hava.zaman}): ${d.son_hava.metin}` : "Bu konum için henüz kayıtlı hava bilgisi yok." }),
+      h("p", { class: "meta", text: "Hava durumu, yağmur/don uyarıları ve brifingler bu konuma göre hesaplanır. IP adresinden konum tahmini yapılmaz. 'Yarın İstanbul'da hava nasıl?' gibi sorular varsayılanı değiştirmez." }),
+      h("div", { class: "satir", style: "margin-top:8px;flex-wrap:nowrap" }, ara, h("button", { class: "btn kucuk", text: "Konum ara", onclick: async () => {
+        const r = await dene(() => api("konum/ara", { ad: ara.value }));
+        sonuc.replaceChildren((r.adaylar || []).length ? h("ul", { class: "liste" }, r.adaylar.map(x => h("li", {}, h("div", { class: "govde", text: [x.ilce, x.il, x.ulke].filter(Boolean).join(", ") }), h("button", { class: "btn kucuk", text: "Bunu seç", onclick: async () => { if (!confirm(`Varsayılan konum ${[x.ilce, x.il, x.ulke].filter(Boolean).join(", ")} olsun mu?`)) return; await dene(() => api("konum/sec", { konum: Object.assign({}, x, { ad: x.ilce || x.ad }) }), "Konum değişti"); ciz4(); } })))) : bos("Bulunamadı."));
+      } })), sonuc);
+  };
+  ciz4();
+  return kutu;
+}
+
+function kartMikrofon() {
+  const kutu = h("div", { class: "kart" }, h("h3", { text: "Mikrofon ve Ses" }), h("p", { class: "meta", text: "Yükleniyor…" }));
+  const HAS = [["dusuk", "Düşük (TV açıkken)"], ["normal", "Normal"], ["yuksek", "Yüksek (sessiz oda)"]];
+  let zamanlayici = null;
+  const ciz4 = async () => {
+    let d;
+    try { d = await api("mikrofon"); } catch (e) { kutu.replaceChildren(h("h3", { text: "Mikrofon ve Ses" }), h("div", { class: "uyari", text: "Dinleme henüz başlamadı ya da mikrofon açılamadı: " + e.message })); return; }
+    const st = d.istatistik || {};
+    const cubuk = h("div", { style: "height:10px;border-radius:5px;background:var(--cizgi);overflow:hidden;flex:1" }, h("div", { id: "mik-seviye", style: `height:100%;width:0;background:var(--mor);transition:width .3s` }));
+    const secim = h("select", { class: "alan kucuk-yazi", style: "flex:1;min-width:0" }, h("option", { value: "", text: "Windows varsayılan mikrofonu" }), (d.cihazlar || []).map(c => h("option", { value: JSON.stringify({ ad: c.ad, api: c.api }), text: `${c.ad} · ${c.api}${c.bluetooth ? " · Bluetooth" : ""}${c.varsayilan ? " (varsayılan)" : ""}`, selected: d.cihaz && d.cihaz.ad === c.ad && d.cihaz.api === c.api })));
+    const bt = (d.cihazlar || []).find(c => c.varsayilan && c.bluetooth) && !d.cihaz?.api;
+    const sonuc = h("div", { class: "meta", style: "margin-top:6px" });
+    kutu.replaceChildren(h("h3", { text: "Mikrofon ve Ses" }),
+      d.uyari ? h("div", { class: "uyari", style: "margin-bottom:8px", text: d.uyari }) : null,
+      bt ? h("div", { class: "uyari", style: "margin-bottom:8px", text: "Windows'ta varsayılan mikrofon bir Bluetooth kulaklık. Kulaklık mikrofonları genelde düşük kalitededir; 'Hey Arya' daha zor anlaşılabilir." }) : null,
+      h("div", { class: "satir", style: "margin-bottom:8px" }, h("span", { class: "etiket " + (d.calisiyor ? "yesil" : "kirmizi"), text: d.calisiyor ? "Mikrofon çalışıyor" : "Mikrofondan ses gelmiyor" }), h("span", { class: "meta", text: "Konuşma tanıma: " + d.whisper })),
+      h("div", { class: "satir", style: "margin-bottom:8px;flex-wrap:nowrap" }, h("span", { style: "min-width:90px", class: "meta", text: "Ses seviyesi" }), cubuk, h("span", { id: "mik-sayi", class: "meta", style: "min-width:70px;text-align:right", text: "" })),
+      h("table", {}, [["Ortam gürültüsü", d.gurultu], ["Konuşma eşiği", d.esik + (d.olculen_esik ? ` (ölçülen ${d.olculen_esik})` : "")], ["Uyanma (bu oturum)", `${st.uyanma || 0} · doğrulanan ${st.dogrulanan || 0} · şüpheli ${st.supheli || 0}`], ["Kaçırılmış olabilir", st.yakin_kacirma || 0], ["Sahte uyanma yoğunluğu", d.fren_sn > 0 ? `yüksek (5 dk'da 3+ şüpheli; algılama değişmez)` : "normal"], ["Son olay", st.son_olay ? `${({ uyanma: "uyandı", dogrulanan: "komut anlaşıldı", supheli: "yanlış uyanma yoksayıldı", yakin_kacirma: "uyandırmaya benzer ses", komut_bos: "komut anlaşılamadı" })[st.son_olay] || st.son_olay} · ${st.son_olay_zaman}` : "—"]].map(([a, b]) => h("tr", {}, h("td", { class: "meta", text: a }), h("td", { text: String(b) })))),
+      h("div", { class: "satir", style: "margin:10px 0 6px" }, h("span", { style: "min-width:90px", class: "meta", text: "Hassasiyet" }), HAS.map(([v, t]) => h("button", { class: "btn kucuk" + (d.hassasiyet === v ? " ana" : ""), text: t, onclick: async () => { await dene(() => api("mikrofon/hassasiyet", { hassasiyet: v }), "Hassasiyet: " + t); ciz4(); } }))),
+      h("div", { class: "satir", style: "margin-bottom:6px;flex-wrap:nowrap" }, secim, h("button", { class: "btn kucuk", text: "Kaydet", onclick: async () => { const v = secim.value ? JSON.parse(secim.value) : {}; const r = await dene(() => api("mikrofon/cihaz", v)); tost(r.mesaj); } })),
+      h("div", { class: "satir" },
+        h("button", { class: "btn kucuk", text: "Ortamı ölç (3 sn sessiz kal)", onclick: async () => { sonuc.textContent = "Ölçülüyor… sessiz kal."; const r = await dene(() => api("mikrofon/kalibre", { konusarak: false })); sonuc.textContent = r.tamam ? `${r.yorum} Gürültü ${r.gurultu}, eşik ${r.esik}.` : r.hata; } }),
+        h("button", { class: "btn kucuk", text: "Sesimi ölç (3 sn konuş)", onclick: async () => { sonuc.textContent = "Şimdi normal sesle konuş: “Hey Arya, ürün föyünü bul.”"; const r = await dene(() => api("mikrofon/kalibre", { konusarak: true })); sonuc.textContent = r.tamam ? `${r.yorum} Konuşma ${r.konusma}, gürültü ${r.gurultu}; yeni eşik ${r.onerilen_esik} kaydedildi.` : r.hata; ciz4(); } })),
+        h("div", { class: "satir", style: "margin-top:6px" }, h("button", { class: "btn kucuk", text: "ARYA'yı yeniden başlat", onclick: async () => { if (!confirm("ARYA kapanıp yeniden açılacak (mikrofon seçimi ve ayarlar devreye girer). Devam edilsin mi?")) return; const r = await dene(() => api("yeniden_baslat", {})); tost(r.mesaj || r.hata); } }), h("span", { class: "meta", text: "Mikrofon değişikliği yeniden başlatınca devreye girer." })),
+      sonuc,
+      h("p", { class: "meta", style: "margin-top:8px", text: `Cevap: ${({ sesli_yazili: "sesli ve yazılı", yazili: "yalnız yazılı (seslendirme yok)", sesli: "yalnız sesli" })[d.ses.cevap_modu] || d.ses.cevap_modu} · ses kimliği: ${d.ses.kimlik || "kadın sesi"}${d.ses.motor ? " · son kullanılan: " + d.ses.motor : ""}${d.ses.ilk_ses_sn != null ? " · ilk ses " + d.ses.ilk_ses_sn + " sn" : ""}. Ham ses kaydedilmez; burada yalnızca seviye sayıları görünür.` }),
+      h("div", { class: "satir", style: "margin-top:6px;flex-wrap:wrap" }, h("span", { class: "meta", text: "Kadın sesi:" }),
+        ["female-01", "female-02", "female-03", "female-04"].map(v => h("button", { class: "btn kucuk" + (d.ses.ses_adi === v ? " ana" : ""), text: v.replace("female-0", "Ses "), onclick: async () => { await dene(() => api("ayarlar", { yerel_ses_adi: v, yerel_ses_motoru: "otomatik" })); tost("Kadın sesi seçildi: " + v); ciz4(); } })),
+        h("span", { class: "meta", text: "Örnekleri dinle: kayitlar\\ses_ornekleri. Erkek sesine kendiliğinden geçilmez." })));
+    clearInterval(zamanlayici);
+    zamanlayici = setInterval(async () => {
+      if (!document.body.contains(kutu)) { clearInterval(zamanlayici); return; }
+      try { const x = await api("mikrofon"); const el = document.getElementById("mik-seviye"); if (el) el.style.width = Math.min(100, Math.round(100 * x.seviye / Math.max(600, x.esik * 3))) + "%"; const sy = document.getElementById("mik-sayi"); if (sy) sy.textContent = x.seviye + (x.seviye > x.esik ? " · konuşma" : ""); } catch (e) {}
+    }, 800);
+  };
+  ciz4();
+  return kutu;
+}
+
+// ---------------------------------------------------------------- Ayarlar
+async function sAyarlar() {
+  const d = await api("ayarlar");
+  const a = d.ayarlar;
+  const ONAYLI = ["bulut_ses_kategorileri", "tanilama_modu", "dizin_klasorleri", "hassas_metni_yerel_seslendir", "icerik_dizini", "kutuphane_klasorleri"];
+  const kaydet = (degisim, m, uyari) => {
+    if (Object.keys(degisim).some(k => ONAYLI.includes(k))) {
+      if (uyari && !confirm(uyari)) { ciz(); return Promise.resolve(); }
+      degisim = Object.assign({}, degisim, { onay: true });
+    }
+    return dene(() => api("ayarlar", degisim), m || "Kaydedildi");
+  };
+  const metinAlan = (k, et, ip) => { const i = h("input", { class: "alan", style: "flex:1;min-width:90px", value: a[k] ?? "", placeholder: ip || "" }); return h("div", { class: "satir", style: "margin-bottom:10px;flex-wrap:nowrap" }, h("span", { style: "min-width:190px", text: et }), i, h("button", { class: "btn kucuk", text: "Kaydet", onclick: () => kaydet({ [k]: i.value }) })); };
+  const anahtar = (k, et, uyari) => h("label", { class: "satir", style: "margin-bottom:8px;cursor:pointer" }, h("input", { type: "checkbox", checked: !!a[k], onchange: (e) => kaydet({ [k]: e.target.checked }, null, uyari && uyari(e.target.checked)) }), h("span", { text: et, style: "flex:1;min-width:0" }));
+  const dizin = (a.dizin_klasorleri || []).map(k => typeof k === "string" ? { yol: k, alan: "belirsiz", mod: "ad" } : Object.assign({ mod: "ad", alan: "belirsiz" }, k));
+  const dizinKaydet = (yeni, uyari) => kaydet({ dizin_klasorleri: yeni }, "Klasörler kaydedildi; bir sonraki taramada uygulanır", uyari || "Dizinlenecek klasör ayarı değişecek. Devam edilsin mi?");
+  const bulut = new Set(a.bulut_ses_kategorileri || ["genel"]);
+  const hw = d.donanim || {};
+  const m = d.modlar;
+  const spvDurum = await api("spv").catch(() => ({ bagli: false, ayar: "" }));
+  const spvGirdi = h("input", { class: "alan", style: "flex:1;min-width:90px", value: spvDurum.ayar || "", placeholder: L("Folder of SPV Community Edition", "SPV Community Edition klasörü") });
+  const kartDil = h("div", { class: "kart", translate: "no" }, h("h3", { text: L("Language and setup", "Dil ve kurulum") }),
+    h("div", { class: "satir", style: "margin-bottom:10px" },
+      h("button", { class: "btn" + (DIL === "en" ? " ana" : ""), text: "English", onclick: () => dilDegistir("en") }),
+      h("button", { class: "btn" + (DIL === "tr" ? " ana" : ""), text: "Türkçe", onclick: () => dilDegistir("tr") }),
+      h("button", { class: "btn kucuk", text: L("Run setup wizard", "Kurulum sihirbazını aç"), onclick: sihirbaz })),
+    h("p", { class: "meta", text: L("English: interface, core commands (type “help”), English voice recognition and the Jenny female voice. Some less common replies may still appear in Turkish. Turkish has the full command set.",
+                                    "Türkçe: tüm komut seti. İngilizce: arayüz, temel komutlar (“help” yaz), İngilizce konuşma tanıma ve Jenny kadın sesi; bazı seyrek cevaplar Türkçe kalabilir.") }),
+    h("hr", { style: "border:0;border-top:1px solid var(--cizgi);margin:12px 0" }),
+    h("h3", { text: "Smart Project Vault Community Edition" }),
+    h("p", { class: "meta", text: spvDurum.bagli ? "✓ " + L("Connected: ", "Bağlı: ") + spvDurum.klasor : L("Not connected (optional).", "Bağlı değil (isteğe bağlı).") }),
+    h("div", { class: "satir", style: "flex-wrap:nowrap" }, spvGirdi, h("button", { class: "btn kucuk", text: L("Save", "Kaydet"), onclick: async () => { await dene(() => api("spv", { spv_klasoru: spvGirdi.value }), L("Saved", "Kaydedildi")); ciz(); } })));
+  return h("div", {}, h("h1", { text: "Ayarlar" }), h("p", { class: "alt", text: "Tüm veriler bu bilgisayarda: " + d.kok }),
+    h("div", { class: "izgara i2" },
+      kartDil, kartKonum(), kartMikrofon(),
+      h("div", { class: "kart" }, h("h3", { text: "Genel" }), metinAlan("hitap", "Sana nasıl hitap edeyim?"), metinAlan("sessiz_saatler", "Sessiz saatler", "00:00-08:00"),
+        metinAlan("otomatik_yedek_gun", "Otomatik yedek (gün)"), metinAlan("toplanti_hatirlatma_dk", "Toplantıdan önce uyar (dk)"),
+        anahtar("acilista_brifing", "Sabah açılışta günün özeti"), anahtar("brifing_doviz", "Brifingde döviz kuru"), anahtar("brifing_haber", "Ayrıntılı brifingde haber başlıkları"),
+        anahtar("aliskanliklar_acik", "Günlük kendiliğinden hatırlatmalar (su, yemek, mola…)"), anahtar("proaktif_uyarilar", "Teslim tarihi ve kilitli dosya uyarıları"),
+        anahtar("hassas_metni_yerel_seslendir", "Şifre, IBAN gibi hassas içeriği buluta göndermeden yerel sesle oku", (acik) => acik ? null : "Kapatırsan hassas içerik de Microsoft'un bulut seslendirmesine gönderilebilir. Emin misin?")),
+      h("div", { class: "kart" }, h("h3", { text: "Gizlilik ve seslendirme" }),
+        h("p", { class: "meta", text: "Emel sesi (Edge) metni Microsoft'un sunucusunda seslendirir. İşaretli olmayan içerikler bilgisayarın yerel sesiyle okunur ve hiçbir yere gönderilmez." }),
+        Object.entries(d.ses_kategorileri || {}).map(([k, ad]) => h("label", { class: "satir", style: "margin-bottom:6px;cursor:pointer" }, h("input", { type: "checkbox", checked: bulut.has(k), onchange: (e) => { const yeni = new Set(bulut); e.target.checked ? yeni.add(k) : yeni.delete(k); kaydet({ bulut_ses_kategorileri: [...yeni] }, "Seslendirme izni güncellendi", e.target.checked ? `"${ad}" içerikleri bundan sonra Microsoft'un bulut seslendirmesine (Emel) gönderilecek. Onaylıyor musun?` : null); } }), h("span", { text: "Emel ile oku: " + ad }))),
+        h("hr", { style: "border:0;border-top:1px solid var(--cizgi);margin:12px 0" }),
+        h("div", { class: "meta", text: "Şifreleme: " + ((d.sifreleme || {}).yontem || "?") }),
+        anahtar("tanilama_modu", "Tanılama modu (niyet türü ve güvenli parametreler günlüğe yazılır; ham konuşma asla)", (acik) => acik ? "Tanılama modu günlüğe daha fazla teknik ayrıntı yazar (ham konuşma yazılmaz). Açılsın mı?" : null),
+        h("div", { id: "log-tarama", style: "margin-top:8px" }, h("button", { class: "btn kucuk", text: "Eski günlüklerde hassas içerik ara", onclick: async (e) => { const r = await dene(() => api("log_tara")); const kutu = document.getElementById("log-tarama"); kutu.replaceChildren(h("ul", { class: "liste" }, r.sonuc.map(x => h("li", {}, h("div", { class: "govde" }, h("b", { text: x.dosya }), h("div", { class: "meta", text: Object.keys(x.riskler || {}).length ? Object.entries(x.riskler).map(([k, n]) => `${k}: ${n} satır`).join(" · ") : "Risk bulunmadı" }))))), h("div", { class: "satir", style: "margin-top:8px" }, h("button", { class: "btn kucuk", text: "Riskli satırları kaldır (maskele)", onclick: async () => { if (!confirm("Günlük dosyalarındaki konuşma ve komut satırları kaldırılacak, kalan satırlardaki hassas kalıplar maskelenecek. Bu işlem geri alınamaz. Onaylıyor musun?")) return; const s = await dene(() => api("log_temizle", { yontem: "maskele", onay: true }), "Günlükler temizlendi"); tost("İşlenen: " + s.islenen.join(", ")); } }), h("button", { class: "btn kucuk tehlike", text: "Günlükleri tamamen sil", onclick: async () => { if (!confirm("Tüm ARYA günlük dosyaları KALICI olarak silinecek. Onaylıyor musun?")) return; const s = await dene(() => api("log_temizle", { yontem: "sil", onay: true }), "Günlükler silindi"); tost("Silinen: " + s.islenen.join(", ")); } }))); } }))),
+      h("div", { class: "kart" }, h("h3", { text: "Modlar" }),
+        h("div", { class: "satir", style: "margin-bottom:10px" }, h("span", { style: "min-width:150px", text: "Ağ" }), [["hibrit", "Hibrit"], ["yerel", "Yerel (çevrimdışı)"]].map(([v, t]) => h("button", { class: "btn" + (m.ag === v ? " ana" : ""), text: t, onclick: async () => { modCiz(await dene(() => api("mod", { ag: v }))); ciz(); } }))),
+        h("div", { class: "satir", style: "margin-bottom:10px" }, h("span", { style: "min-width:150px", text: "Alan" }), [["", "Tümü"], ["is", "İş"], ["kisisel", "Kişisel"]].map(([v, t]) => h("button", { class: "btn" + ((m.alan || "") === v ? " ana" : ""), text: t, onclick: async () => { modCiz(await dene(() => api("mod", { alan: v }))); ciz(); } }))),
+        h("div", { class: "satir", style: "margin-bottom:10px" }, h("span", { style: "min-width:150px", text: "Konuşma" }), [["kisa", "Kısa"], ["normal", "Normal"], ["ayrintili", "Ayrıntılı"]].map(([v, t]) => h("button", { class: "btn" + (m.konusma === v ? " ana" : ""), text: t, onclick: async () => { modCiz(await dene(() => api("mod", { konusma: v }))); ciz(); } }))),
+        h("div", { class: "satir", style: "margin-bottom:10px" }, h("span", { style: "min-width:150px", text: "Bugün bildirimler" }), [["bilgi", "Hepsi"], ["onemli", "Yalnız önemli"], ["kritik", "Yalnız kritik"]].map(([v, t]) => h("button", { class: "btn" + ((m.esik_gun || "bilgi") === v ? " ana" : ""), text: t, onclick: async () => { modCiz(await dene(() => api("mod", { esik: v, sure: v === "bilgi" ? "kalici" : "gun" }))); ciz(); } }))),
+        h("div", { class: "satir" }, h("span", { style: "min-width:150px", text: "Odak" }), m.odak ? h("button", { class: "btn", text: "Odağı bitir", onclick: async () => { modCiz(await dene(() => api("mod", { odak: 0 }))); ciz(); } }) : [25, 50, 90].map(dk => h("button", { class: "btn", text: dk + " dk", onclick: async () => { modCiz(await dene(() => api("mod", { odak: dk }))); ciz(); } })))),
+      h("div", { class: "kart", style: "grid-column:1/-1" }, h("h3", { text: "Dizinlenecek klasörler (yalnızca senin eklediklerin)" }),
+        h("p", { class: "meta", text: `Dizin: ${d.dizin.toplam || 0} dosya · içeriği okunan ${d.dizin.icerikli || 0} · durum: ${d.dizin.asama}${d.dizin.son_tarama ? " · son tarama " + d.dizin.son_tarama : ""}${d.dizin.fts ? "" : " · FTS5 yok, basit arama"}` }),
+        d.dizin.pasif ? h("div", { class: "uyari", style: "margin-bottom:10px" }, `Önceki taramalardan kalan ${d.dizin.pasif} kayıt artık aranmıyor (klasörleri listede değil). Silinmeleri için onay gerekir. `, h("button", { class: "btn kucuk tehlike", text: "Bu kayıtları dizinden sil", onclick: async () => { if (!confirm(`${d.dizin.pasif} dizin kaydı (ve içerik özetleri) silinecek. Dosyalarına dokunulmaz. Onaylıyor musun?`)) return; const r = await dene(() => api("dizin/pasif_sil", { onay: true }), "Dizin kayıtları silindi"); tost(r.silinen + " kayıt silindi"); ciz(); } })) : null,
+        dizin.length ? h("ul", { class: "liste" }, dizin.map((k, i) => h("li", {}, h("div", { class: "govde yol", text: k.yol }),
+          h("select", { class: "alan kucuk-yazi", title: "Alan", onchange: (e) => { const y = dizin.map(x => Object.assign({}, x)); y[i].alan = e.target.value; dizinKaydet(y); } }, [["belirsiz", "Etiketsiz"], ["is", "Şirket"], ["kisisel", "Kişisel"]].map(([v, t]) => h("option", { value: v, text: t, selected: k.alan === v }))),
+          h("select", { class: "alan kucuk-yazi", title: "Arama türü", onchange: (e) => { const y = dizin.map(x => Object.assign({}, x)); y[i].mod = e.target.value; dizinKaydet(y, e.target.value === "icerik" ? "Bu klasördeki belgelerin İÇERİĞİ okunup bu bilgisayardaki dizine yazılacak. Onaylıyor musun?" : null); } }, [["ad", "Yalnızca dosya adı"], ["icerik", "Ad + içerik"]].map(([v, t]) => h("option", { value: v, text: t, selected: k.mod === v }))),
+          h("button", { class: "btn kucuk hayalet", text: "✕", title: "Listeden çıkar (eski kayıtlar silinmez)", onclick: async () => { await dizinKaydet(dizin.filter((_, j) => j !== i), "Klasör listeden çıkarılacak; eski dizin kayıtları silinmez, yalnızca aranmaz. Devam edilsin mi?"); ciz(); } })))) : bos("Henüz klasör eklenmedi. ARYA hiçbir klasörü kendiliğinden dizinlemez."),
+        h("div", { class: "satir", style: "margin-top:8px" },
+          h("button", { class: "btn", text: "+ Klasör ekle", onclick: async () => { const r = await dene(() => api("sec?tur=klasor")); if (r.yol) { const alan = confirm("Bu klasör ŞİRKET klasörü mü? (İptal = kişisel)\n\n" + r.yol) ? "is" : "kisisel"; await dizinKaydet([...dizin, { yol: r.yol, alan, mod: "ad" }], "Klasör yalnızca dosya adı aramasıyla eklenecek (içerik okunmaz; istersen sonra değiştirirsin). Devam edilsin mi?"); ciz(); } } }),
+          h("button", { class: "btn", text: "Şimdi yeniden tara", onclick: () => dene(() => api("dizin/tara", {}), "Tarama başladı (arka planda)") }),
+          anahtar("icerik_dizini", "İçerik aramasını genel olarak etkinleştir", (acik) => acik ? "İçerik araması seçili klasörlerde yeniden açılacak. Onaylıyor musun?" : null)),
+        h("p", { class: "meta", style: "margin-top:8px", text: "Şifre kasaları (.kdbx vb.), anahtar/sertifika dosyaları ve adında şifre/parola/kasa/vault geçen klasörler her zaman dışarıda bırakılır. OneDrive'da yalnızca bulutta duran dosyalar indirilmez." })),
+      h("div", { class: "kart" }, h("h3", { text: "Donanım ve yerel yapay zekâ" }),
+        h("table", {}, [["İşletim sistemi", hw.isletim], ["İşlemci", (hw.islemci || "") + (hw.cekirdek ? ` (${hw.cekirdek} çekirdek)` : "")], ["Bellek", hw.ram_gb ? hw.ram_gb + " GB" : "?"], ["Ekran kartı", hw.ekran_karti || "?"], ["Boş disk", hw.disk_bos_gb ? hw.disk_bos_gb + " GB" : "?"],
+          ["Ollama", hw.ollama ? (hw.ollama.calisiyor ? "çalışıyor · " + (hw.ollama.modeller.join(", ") || "model yok") : hw.ollama.kurulu ? "kurulu, çalışmıyor" : "kurulu değil") : "?"]].map(([k, v]) => h("tr", {}, h("td", { class: "meta", text: k }), h("td", { text: v || "?" })))),
+        h("p", { class: "bilgi", style: "margin-top:12px", text: hw.yerel_model_onerisi || "" }),
+        h("button", { class: "btn kucuk", text: "Yeniden ölç", onclick: async () => { await dene(() => api("ayarlar?yenile=1")); ciz(); } })),
+      h("div", { class: "kart" }, h("h3", { text: "Veri konumları ve yedekler" }),
+        h("table", {}, [["Veritabanı", d.veri_klasoru + "\\arya.db"], ["Yedekler", d.yedek_klasoru], ["Raporlar", d.rapor_klasoru]].map(([k, v]) => h("tr", {}, h("td", { class: "meta", text: k }), h("td", { class: "yol", text: v })))),
+        h("p", { class: "meta", text: "Son yedek: " + (d.son_yedek ? tarihYaz(d.son_yedek, true) : "yok") }),
+        d.yedekler.length ? h("details", {}, h("summary", { text: `Yedekler (${d.yedekler.length})` }), h("ul", { class: "liste" }, d.yedekler.map(y => h("li", {}, h("span", { class: "etiket " + (y.sifreli ? "yesil" : "sari"), text: y.tur || "" }), h("div", { class: "govde" }, h("div", { text: y.ad }), h("div", { class: "meta", text: y.zaman + " · " + Math.round(y.boyut / 1024) + " KB" })))))) : null)));
+}
+
+// ---------------------------------------------------------------- Başlat
+(async () => {
+  if (!ANAHTAR) { document.getElementById("icerik").replaceChildren(h("div", { class: "uyari", text: "Paneli ARYA'nın küresine sağ tıklayıp 'Paneli aç' ile ya da 'Arya, paneli aç' diyerek aç." })); return; }
+  const s = hashParam.get("sayfa") || "ana"; const p = hashParam.get("p");
+  try { const o = await api("ozet"); modCiz(Object.assign({}, o.modlar, { cevrimici: o.cevrimici })); document.getElementById("yedek-bilgi").textContent = o.son_yedek ? "Son yedek: " + tarihYaz(o.son_yedek, true) : "Henüz yedek alınmadı"; } catch (e) {}
+  git(s, s === "proje" && p ? +p : p);
+  setInterval(async () => { try { const o = await api("ozet"); modCiz(Object.assign({}, o.modlar, { cevrimici: o.cevrimici })); } catch (e) {} }, 30000);
+})();
+</script>
+</body>
+</html>

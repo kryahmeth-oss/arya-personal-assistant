@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Created by ARYA at runtime — personal data, never commit
+veri/
+kayitlar/
+yedekler/
+raporlar/
+onbellek/
+modeller/
+yz/
+ayarlar.json
+durum.json
+asistan/spv_arac.json
+*.aryasifre
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+*.log
+*.jsonl
+
+# Packaging
+dist/
+*.zip
+
+# OS / editors
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

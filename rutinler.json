@@ -1,0 +1,77 @@
+{
+  "_aciklama": "Arya'nın rutinleri. 'tetikleyiciler' bu cümlelerden biri söylendiğinde rutin çalışır. Adım türleri: soyle (metin), program (program adı), klasor (yol), dosya (yol), site (adres), muzik (YouTube araması), medya (duraklat/devam), ses (sessiz/sesli/0-100), brifing (true), zamanlayici (dakika) + mesaj, bekle (saniye), toplanti (basla/bitir), gun_sonu (true), alan (is/kisisel). Değiştirdikten sonra Arya'yı yeniden başlat.",
+  "rutinler": [
+    {
+      "ad": "İşe başlıyorum",
+      "tetikleyiciler": [
+        "işe başlıyorum",
+        "işe başlayalım",
+        "mesai başlıyor",
+        "güne başlayalım",
+        "iş modu"
+      ],
+      "adimlar": [
+        {"soyle": "İş modunu açıyorum."},
+        {"alan": "is"},
+        {"program": "Outlook"},
+        {"brifing": true}
+      ]
+    },
+    {
+      "ad": "Toplantı",
+      "tetikleyiciler": [
+        "toplantıya giriyorum",
+        "toplantıya giriyoruz",
+        "toplantı modu",
+        "toplantıdayım"
+      ],
+      "adimlar": [
+        {"medya": "duraklat"},
+        {"toplanti": "basla"},
+        {"ses": "sessiz"}
+      ]
+    },
+    {
+      "ad": "Toplantı bitti",
+      "tetikleyiciler": [
+        "toplantı bitti",
+        "toplantıdan çıktım",
+        "toplantı modunu kapat"
+      ],
+      "adimlar": [
+        {"ses": "sesli"},
+        {"toplanti": "bitir"}
+      ]
+    },
+    {
+      "ad": "Mola",
+      "tetikleyiciler": [
+        "mola veriyorum",
+        "mola zamanı",
+        "kahve molası",
+        "çay molası",
+        "mola verelim"
+      ],
+      "adimlar": [
+        {"soyle": "İyi molalar. On beş dakika sonra haber veririm."},
+        {"zamanlayici": 15, "mesaj": "mola bitti, işe dönme vakti"},
+        {"muzik": "kahve molası rahatlatıcı caz müzik"}
+      ]
+    },
+    {
+      "ad": "Mesai bitti",
+      "tetikleyiciler": [
+        "mesai bitti",
+        "iş bitti",
+        "eve gidiyorum",
+        "günü bitirelim",
+        "çıkıyorum"
+      ],
+      "adimlar": [
+        {"medya": "duraklat"},
+        {"gun_sonu": true},
+        {"soyle": "Eline sağlık, iyi akşamlar!"}
+      ]
+    }
+  ]
+}

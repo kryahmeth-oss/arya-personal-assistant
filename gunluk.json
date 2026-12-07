@@ -1,0 +1,508 @@
+{
+  "_aciklama": "Arya'nın gün içinde kendiliğinden söylediği şeyler. saat: SS:DD. gunler: her_gun, hafta_ici, hafta_sonu, pazartesi, sali, carsamba, persembe, cuma, cumartesi, pazar. gecerlilik_dk: bilgisayar o saatte kapalıysa ya da sen başında değilsen kaç dakika içinde yine söylesin. {ad} yerine ayarlar.json'daki 'hitap' gelir. Her seferinde mesajlardan biri rastgele seçilir. Bir satırı kapatmak için \"acik\": false yap. Değiştirince Arya'yı yeniden başlat.",
+  "zamanli": [
+    {
+      "ad": "Göz molası",
+      "saat": "10:15",
+      "gunler": "hafta_ici",
+      "gecerlilik_dk": 45,
+      "mesajlar": [
+        "{ad}, gözlerin ekrandan kısa bir izin istiyor. Yirmi saniye boyunca uzaklara bak, ben saymıyorum, söz.",
+        "Göz molası! Pencereden dışarı bak {ad}, dünya hâlâ yerinde mi bir kontrol et.",
+        "{ad}, ekran seni çok sevdi ama biraz mesafe iyidir. Yirmi saniye uzaklara bak, sonra kaldığın yerden devam.",
+        "Birkaç kez göz kırp {ad}. Evet, şimdi. Gözlerin sana teşekkür ediyor."
+      ],
+      "mesajlar_en": [
+        "{ad}, your eyes would like a short break from the screen. Look at something far away for twenty seconds.",
+        "Eye break! Look out of the window {ad}, and check the world is still there.",
+        "Blink a few times {ad}. Yes, right now. Your eyes say thank you."
+      ]
+    },
+    {
+      "ad": "Su",
+      "saat": "11:30",
+      "gunler": "her_gun",
+      "gecerlilik_dk": 90,
+      "mesajlar": [
+        "Hey {ad}, bugün yeterince su içmediğini düşünüyorum. Hadi bir bardak su iç.",
+        "{ad}, şu an masandaki bitki bile senden fazla su içti. Rekabete girme vakti, bir bardak su lütfen.",
+        "Su molası {ad}! Kahve su sayılmaz, çay da sayılmaz. Gerçek, şeffaf, sade bir bardak su.",
+        "{ad}, vücudunun yüzde altmışı su. Geri kalan kırkı da şu an su istiyor. Hadi bir bardak.",
+        "Bir bardak su, iki dakika, sıfır bahane. Hadi {ad}, ben buradan alkışlıyorum.",
+        "{ad}, susuz kalan beyin virgülleri yanlış yere koyar. Bir bardak su iç, cümlelerin parlasın."
+      ],
+      "mesajlar_en": [
+        "Hey {ad}, I don't think you've had enough water today. Time for a glass.",
+        "{ad}, even the plant on your desk has had more water than you today. A glass of water, please.",
+        "Water break {ad}! Coffee doesn't count, tea doesn't count. A real, plain glass of water.",
+        "One glass of water, two minutes, zero excuses. Come on {ad}, I'm cheering from here."
+      ]
+    },
+    {
+      "ad": "Öğle yemeği",
+      "saat": "12:30",
+      "gunler": "her_gun",
+      "gecerlilik_dk": 60,
+      "mesajlar": [
+        "{ad}, midenden gelen sesler benim mikrofona kadar ulaştı. Bu bir acil durum: hemen yemeğe!",
+        "Saat on iki buçuk {ad}. Resmî olarak acıkma saati ilan edildi. Ekrana bakarak doyulmuyor, haydi yemeğe.",
+        "{ad}, bilgisayarın prize takılı ama senin şarjın bitiyor. Öğle yemeği vakti!",
+        "Bugünün en önemli toplantısı şimdi başlıyor {ad}: sen ve öğle yemeği. Sakın geç kalma.",
+        "{ad}, benim midem yok ama olsaydı şu an guruldardı. Sen benim yerime de güzel bir yemek ye.",
+        "E-postalar bekleyebilir, sunumlar bekleyebilir ama yemek soğur {ad}. Şimdiden afiyet olsun!",
+        "{ad}, enerjin şu an telefonun yüzde üç şarjı gibi. Gel bir yemekle yüzde yüze çıkalım."
+      ],
+      "mesajlar_en": [
+        "{ad}, it's lunch time. You can't fill up by staring at the screen.",
+        "{ad}, your computer is plugged in but your battery is running low. Lunch time!",
+        "Emails can wait, slides can wait, but food gets cold {ad}. Enjoy your meal!"
+      ]
+    },
+    {
+      "ad": "Hareket molası",
+      "saat": "15:00",
+      "gunler": "hafta_ici",
+      "gecerlilik_dk": 60,
+      "mesajlar": [
+        "{ad}, sandalye seni özlemeyecek, söz veriyorum. Kalk, bir esne, iki adım at.",
+        "Hareket molası {ad}! Omuzlarını üç kez geriye çevir, boynunu yavaşça sağa sola eğ. Kimse bakmıyor.",
+        "{ad}, saatlerdir oturuyorsun. Bir bardak su doldurmaya git; hem yürümüş hem su içmiş olursun. Bir taşla iki kuş.",
+        "Kalk {ad}, pencereye kadar bir yürüyüş yap. Bu bir emir değil, rica. Ama çok ısrarlı bir rica."
+      ],
+      "mesajlar_en": [
+        "{ad}, the chair won't miss you, I promise. Stand up, stretch, take a few steps.",
+        "Movement break {ad}! Roll your shoulders back three times and gently tilt your head left and right.",
+        "Get up {ad}, walk to the window and back. Not an order, a request. A very persistent one."
+      ]
+    },
+    {
+      "ad": "Çay saati",
+      "saat": "16:00",
+      "gunler": "hafta_ici",
+      "gecerlilik_dk": 45,
+      "mesajlar": [
+        "{ad}, saat dört. Bu saatin gayriresmî adı çay saati. İnce belli bir bardak iyi gider.",
+        "Çay demlendi mi {ad}? Demlenmediyse benden söylemesi, saat dört oldu.",
+        "{ad}, ikindi çayı vakti. Yanına bir bisküvi, gerisini sormayacağım."
+      ],
+      "mesajlar_en": [
+        "{ad}, it's four o'clock. Unofficially, that's tea time.",
+        "Tea break {ad}? A cup of something warm and a short pause."
+      ]
+    },
+    {
+      "ad": "Gün sonu",
+      "saat": "17:45",
+      "gunler": "hafta_ici",
+      "gecerlilik_dk": 60,
+      "mesajlar": [
+        "{ad}, mesai bitmek üzere. Yarın için en önemli üç işi not etmeye ne dersin? Sabah kendine teşekkür edeceksin.",
+        "Günün kapanış saati yaklaşıyor {ad}. Masaüstünü biraz toparla, yarınki sen bunu çok takdir edecek.",
+        "{ad}, bugün neler başardın? Bir dakika düşün, sonra kendine hafif bir alkış. Ben de katılıyorum."
+      ],
+      "mesajlar_en": [
+        "{ad}, the workday is almost over. How about noting tomorrow's three most important tasks?",
+        "{ad}, what did you get done today? Think for a minute, then give yourself a little applause."
+      ]
+    },
+    {
+      "ad": "Pazartesi",
+      "saat": "09:15",
+      "gunler": "pazartesi",
+      "gecerlilik_dk": 90,
+      "mesajlar": [
+        "Yeni hafta, yeni sayfa {ad}! Bu haftanın en önemli işi ne? Önce onu hallet, gerisi kolay.",
+        "Günaydın {ad}, pazartesiyle barışık başlayalım. Bir kahve, bir plan, sonra hücum!"
+      ],
+      "mesajlar_en": [
+        "New week, new page {ad}! What's the most important thing this week? Do that first.",
+        "Good morning {ad}, let's make peace with Monday. A coffee, a plan, then off we go!"
+      ]
+    },
+    {
+      "ad": "Cuma",
+      "saat": "17:00",
+      "gunler": "cuma",
+      "gecerlilik_dk": 60,
+      "mesajlar": [
+        "Cuma akşamı geldi {ad}! Bu haftayı da devirdin. Hafta sonu seni bekliyor.",
+        "{ad}, haftanın son düzlüğündeyiz. Şu son işi de bitir, hafta sonu kapıda."
+      ],
+      "mesajlar_en": [
+        "It's Friday evening {ad}! Another week done. The weekend is waiting.",
+        "{ad}, we're on the last stretch of the week. Finish this last task, the weekend is at the door."
+      ]
+    },
+    {
+      "ad": "Gece",
+      "saat": "23:30",
+      "gunler": "her_gun",
+      "gecerlilik_dk": 60,
+      "mesajlar": [
+        "{ad}, saat gece yarısına yaklaşıyor. Yarın da bir gün, ekran da bir yere kaçmıyor. Uyku vakti.",
+        "Gece kuşu {ad}! Biraz dinlenmeye ne dersin? Ben de ekran koruyucuya geçmek isterdim ama bende öyle bir lüks yok."
+      ],
+      "mesajlar_en": [
+        "{ad}, it's almost midnight. Tomorrow is another day and the screen isn't going anywhere. Time to sleep.",
+        "Night owl {ad}! How about some rest?"
+      ]
+    }
+  ],
+  "uzun_calisma": {
+    "acik": true,
+    "dakika": 90,
+    "mesajlar": [
+      "{ad}, tam doksan dakikadır aralıksız çalışıyorsun. Beş dakikalık bir molayı fazlasıyla hak ettin.",
+      "Bir buçuk saattir ekrandasın {ad}. Kalk, bir su iç, bir esne. İşler kaçmıyor, ben tutuyorum.",
+      "{ad}, verimliliğin harika ama küçük bir mola onu daha da yukarı taşır. Beş dakika ara ver."
+    ],
+    "mesajlar_en": [
+      "{ad}, you've been working for ninety minutes straight. You've more than earned a five-minute break.",
+      "An hour and a half at the screen {ad}. Get up, drink some water, stretch. The work isn't going anywhere.",
+      "{ad}, your focus is great, and a short break will make it even better. Take five minutes."
+    ]
+  },
+  "_aciklama_ozel_gunler": "ozel_gun_hatirlaticilari: ozel_gunler.json'daki günler için geri sayım. 'adlar' tam gün adları, 'iceren' adın içinde geçen kelime. 'kala': o kadar gün kala bir kez söyler. 'basla' + 'aralik': o kadar gün kala başlar, her 'aralik' günde bir söyler. Mesajlarda {ad}, {gun}, {kalan} (\"iki hafta\", \"23 gün\"), {kalan_sonra} (\"yarın\", \"3 gün sonra\") kullanılabilir. 'yarin_mesajlari' bir gün kala söylenir.",
+  "ozel_gun_hatirlaticilari": {
+    "saat": "10:30",
+    "bitis": "20:00",
+    "kurallar": [
+      {
+        "iceren": "doğum günü",
+        "kala": [
+          7,
+          1,
+          0
+        ],
+        "mesajlar": [
+          "{ad}, {gun} {kalan_sonra}. Hediye için şimdiden bir fikir düşünelim mi? Son güne kalınca hep aynı şey alınıyor.",
+          "{ad}, {gun} {kalan_sonra}. Küçük bir hediye ya da güzel bir mesaj; hatırlanmak herkesi mutlu eder."
+        ],
+        "yarin_mesajlari": [
+          "Yarın {gun} {ad}! Mesajını şimdiden hazırla; gece yarısı göndermek istersin belki."
+        ],
+        "bugun_mesajlari": [
+          "Bugün {gun}! Aramayı ya da güzel bir mesaj göndermeyi unutma {ad}.",
+          "Bugün {gun} {ad}! Bir telefon, iki güzel söz. Günü güzelleşsin."
+        ],
+        "iceren_en": "birthday",
+        "mesajlar_en": [
+          "{ad}, {gun} is {kalan_sonra}. Shall we think of a gift idea now?",
+          "{ad}, {gun} is {kalan_sonra}. A small gift or a kind message; everyone likes to be remembered."
+        ],
+        "yarin_mesajlari_en": [
+          "{gun} is tomorrow {ad}! Maybe prepare your message now."
+        ],
+        "bugun_mesajlari_en": [
+          "{gun} is today! Don't forget to call or send a nice message {ad}."
+        ]
+      },
+      {
+        "iceren": "yıldönümü",
+        "kala": [
+          7,
+          1,
+          0
+        ],
+        "mesajlar": [
+          "{ad}, {gun} {kalan_sonra}. Bir sürpriz planlamak için tam zamanı."
+        ],
+        "yarin_mesajlari": [
+          "Yarın {gun} {ad}! Çiçek, rezervasyon, kart… her şey tamam mı?"
+        ],
+        "bugun_mesajlari": [
+          "Bugün {gun}! Kutlu olsun {ad}."
+        ],
+        "iceren_en": "anniversary",
+        "mesajlar_en": [
+          "{ad}, {gun} is {kalan_sonra}. A perfect time to plan a surprise."
+        ],
+        "yarin_mesajlari_en": [
+          "{gun} is tomorrow {ad}! Flowers, a reservation, a card… all set?"
+        ],
+        "bugun_mesajlari_en": [
+          "{gun} is today! Congratulations {ad}."
+        ]
+      },
+      {
+        "adlar": [
+          "Yılbaşı"
+        ],
+        "basla": 30,
+        "aralik": 3,
+        "mesajlar": [
+          "{ad}, yılbaşına {kalan} kaldı! Planını yaptın mı, yoksa her yıl olduğu gibi son gün mü karar vereceğiz?",
+          "Yılbaşı geri sayımı: {kalan}. {ad}, hediye listesi hazır mı? Merak etme, listeye kendimi yazmadım.",
+          "{ad}, yeni yıla {kalan} var. Bu yılı nasıl kapatmak istiyorsun? Bir plan yapmanın tam zamanı.",
+          "Yılbaşına {kalan} kaldı {ad}. Yeni yıl mesajlarını göndereceğin kişilerin listesini çıkarmaya ne dersin?",
+          "{ad}, takvim yaprakları hızlandı: yılbaşına {kalan}. Rezervasyon gerekiyorsa son yerleri kaçırmayalım."
+        ],
+        "yarin_mesajlari": [
+          "Yarın yılbaşı {ad}! Son hazırlıklar tamam mı? Şimdiden mutlu yıllar."
+        ],
+        "mesajlar_en": [
+          "{ad}, {kalan} left until New Year! Have you made your plans?",
+          "New Year countdown: {kalan}. {ad}, is your gift list ready?",
+          "{ad}, {kalan} until the new year. How would you like to close this year?"
+        ],
+        "yarin_mesajlari_en": [
+          "New Year's Eve is tomorrow {ad}! Happy New Year in advance."
+        ]
+      },
+      {
+        "adlar": [
+          "Sevgililer Günü"
+        ],
+        "kala": [
+          14,
+          7,
+          2
+        ],
+        "mesajlar": [
+          "{ad}, Sevgililer Günü'ne {kalan} kaldı. Bir sürpriz düşünüyorsan şimdi tam zamanı.",
+          "Kalpli balonlar yaklaşıyor {ad}: Sevgililer Günü {kalan_sonra}. Rezervasyon yaptın mı?",
+          "{ad}, 14 Şubat {kalan_sonra}. Çiçek mi, kitap mı, yoksa güzel bir akşam yemeği mi?"
+        ],
+        "mesajlar_en": [
+          "{ad}, {kalan} left until Valentine's Day. If you're planning a surprise, now is the time.",
+          "{ad}, February 14 is {kalan_sonra}. Flowers, a book, or a nice dinner?"
+        ]
+      },
+      {
+        "adlar": [
+          "Dünya Kadınlar Günü"
+        ],
+        "kala": [
+          30,
+          7,
+          1
+        ],
+        "mesajlar": [
+          "{ad}, 8 Mart Dünya Kadınlar Günü'ne {kalan} kaldı. Küçük bir jest için şimdiden bir fikir düşünelim mi?",
+          "Dünya Kadınlar Günü {kalan_sonra} {ad}. Hayatındaki kadınlar için küçük bir jest planlamaya ne dersin?",
+          "{ad}, 8 Mart yaklaşıyor, {kalan} kaldı. Hayatındaki kadınlara anlamlı bir mesaj hazırlamak güzel olabilir."
+        ],
+        "yarin_mesajlari": [
+          "Yarın 8 Mart Dünya Kadınlar Günü {ad}. Mesajın, paylaşımın, çiçeğin hazır mı?"
+        ]
+      },
+      {
+        "adlar": [
+          "Anneler Günü"
+        ],
+        "kala": [
+          21,
+          10,
+          4,
+          1
+        ],
+        "mesajlar": [
+          "{ad}, Anneler Günü'ne {kalan} kaldı. Çiçek siparişi verdin mi? Son günlerde kuryeler zor yetişiyor.",
+          "Anneler Günü {kalan_sonra} {ad}. Bir hediye, bir çiçek, en azından uzun bir telefon. Annen bunu hak ediyor.",
+          "{ad}, küçük bir hatırlatma: Anneler Günü {kalan_sonra}. Bu sefer son dakikaya kalmasın, olur mu?"
+        ],
+        "yarin_mesajlari": [
+          "Yarın Anneler Günü {ad}! Çiçek yolda mı? Değilse hâlâ vakit var, hadi."
+        ],
+        "mesajlar_en": [
+          "{ad}, {kalan} left until Mother's Day. Ordered flowers yet? Couriers get busy in the last days.",
+          "{ad}, a small reminder: Mother's Day is {kalan_sonra}. Let's not leave it to the last minute."
+        ],
+        "yarin_mesajlari_en": [
+          "Mother's Day is tomorrow {ad}! Are the flowers on their way?"
+        ]
+      },
+      {
+        "adlar": [
+          "Babalar Günü"
+        ],
+        "kala": [
+          14,
+          5,
+          1
+        ],
+        "mesajlar": [
+          "{ad}, Babalar Günü'ne {kalan} kaldı. Hediye fikri mi lazım? Benim önerim: birlikte geçirilecek güzel bir gün.",
+          "Babalar Günü {kalan_sonra} {ad}. Kravat klişe olabilir ama içten bir mesaj asla eskimez."
+        ],
+        "yarin_mesajlari": [
+          "Yarın Babalar Günü {ad}. Babanı aramayı unutma!"
+        ],
+        "mesajlar_en": [
+          "{ad}, {kalan} left until Father's Day. A gift idea? Time spent together is always a good one."
+        ],
+        "yarin_mesajlari_en": [
+          "Father's Day is tomorrow {ad}. Don't forget to call your dad!"
+        ]
+      },
+      {
+        "adlar": [
+          "Öğretmenler Günü"
+        ],
+        "kala": [
+          7,
+          1
+        ],
+        "mesajlar": [
+          "{ad}, Öğretmenler Günü {kalan_sonra}. Hayatına dokunmuş bir öğretmenine kısa bir mesaj göndermeye ne dersin?"
+        ],
+        "yarin_mesajlari": [
+          "Yarın 24 Kasım Öğretmenler Günü {ad}. İz bırakan öğretmenlerini bir mesajla mutlu edebilirsin."
+        ]
+      },
+      {
+        "adlar": [
+          "Ramazan Bayramı birinci gün",
+          "Kurban Bayramı birinci gün"
+        ],
+        "kala": [
+          21,
+          7,
+          2
+        ],
+        "mesajlar": [
+          "{ad}, {gun} {kalan_sonra}. Bayram planın belli mi? Ziyaretler, tatil, yol durumu…",
+          "{gun} yaklaşıyor {ad}, {kalan} kaldı. Bayram mesajlarını ve ziyaret planını şimdiden düşünelim mi?",
+          "{gun} {kalan_sonra} {ad}. Büyükleri aramayı, bayram alışverişini ve tatil planını şimdiden düşünelim."
+        ]
+      },
+      {
+        "adlar": [
+          "Ulusal Egemenlik ve Çocuk Bayramı",
+          "Atatürk'ü Anma, Gençlik ve Spor Bayramı",
+          "Zafer Bayramı",
+          "Cumhuriyet Bayramı",
+          "Çanakkale Zaferi ve Şehitleri Anma Günü",
+          "Demokrasi ve Millî Birlik Günü"
+        ],
+        "kala": [
+          10,
+          3
+        ],
+        "mesajlar": [
+          "{ad}, {gun} {kalan_sonra}. Bugün için bir planın varsa hatırlatayım dedim.",
+          "{gun} yaklaşıyor {ad}, {kalan} kaldı. Resmî tatil olabilir; planlarını buna göre yapmayı unutma."
+        ]
+      },
+      {
+        "adlar": [
+          "Atatürk'ü Anma Günü"
+        ],
+        "kala": [
+          10,
+          3
+        ],
+        "mesajlar": [
+          "{ad}, 10 Kasım Atatürk'ü Anma Günü {kalan_sonra}."
+        ]
+      },
+      {
+        "iceren": "Kandili",
+        "kala": [
+          3,
+          1
+        ],
+        "mesajlar": [
+          "{ad}, {gun} {kalan_sonra}. Kandil mesajı göndermeyi düşünüyorsan hatırlatayım dedim."
+        ],
+        "yarin_mesajlari": [
+          "Yarın {gun} {ad}. Kandil mesajlarını göndermeyi unutma."
+        ]
+      }
+    ]
+  },
+  "akilli_uyarilar": {
+    "_aciklama": "true/false ile aç-kapat. Saatler SS:DD.",
+    "yarinin_havasi": true,
+    "yarinin_havasi_saat": "17:30",
+    "yarinin_havasi_bitis": "21:00",
+    "yagmur_yaklasiyor": true,
+    "yagmur_esik": 70,
+    "pil": true,
+    "pil_esik": 20,
+    "disk": true,
+    "disk_esik_gb": 10,
+    "yeniden_baslat": true,
+    "yeniden_baslat_gun": 7,
+    "bellek": true
+  },
+  "esprili_hatirlatmalar": {
+    "_aciklama": "Yarım saatte bir esprili hatırlatma (yalnız bilgisayar başındayken; sessiz modda/toplantıda/sessiz saatlerde değil). Kapatmak için acik: false; aralığı değiştirmek için aralik_dk.",
+    "acik": false,
+    "aralik_dk": 30,
+    "baslangic": "08:30",
+    "bitis": "22:00",
+    "mesajlar": [
+      "{ad}, su bardağın bana mesaj attı: 'Beni unuttu' diyor. Bir yudum alıp barıştırır mısın?",
+      "Duruş kontrolü! {ad}, şu an soru işareti gibi mi oturuyorsun, ünlem işareti gibi mi? Ünlem olalım.",
+      "Göz molası {ad}. Yirmi saniye uzağa bak; ekran kaçmaz, söz veriyorum, ben tutuyorum.",
+      "{ad}, omuzların kulaklarına doğru tatile gitmiş olabilir. Onları yerlerine geri çağır, bir de iki tur çevir.",
+      "Bilimsel olmayan ama çok güvendiğim bir araştırmaya göre derin bir nefes, verimliliği tam yüzde yüz artırıyor. Hadi bir tane.",
+      "{ad}, sandalye senden biraz sıkıldı galiba. Kalk, bir esne, sonra barışırsınız.",
+      "Hatırlatma servisi: bileklerini bir sağa bir sola çevir. Klavye şikâyetçi değil ama bilekler sendika kuruyor.",
+      "Ekrana bu kadar yaklaşırsan içine girecek gibisin {ad}. Biraz geri yaslan, buradan da çok güzel görünüyor.",
+      "Su içme saati! Böbreklerin sana minnettar olacak, ben de seninle gurur duyacağım. İkimizi de mutlu et.",
+      "{ad}, yarım saattir çalışıyorsun. Kendine küçük bir alkış; ben de buradan sessizce alkışlıyorum.",
+      "Kısa bir gülümseme molası. Kimse bakmıyor, ben de görmüyorum, yani tam fırsat.",
+      "Boynunu yavaşça sağa sola eğ {ad}. Evet, o çıtırtı sesi alkış sayılır.",
+      "Bir dakikalık meydan okuma: masandaki en gereksiz şeyi bul ve yerine kaldır. Ödülü? Huzur.",
+      "{ad}, kahve fincanı boşsa bu bir işarettir; doluysa soğumadan iç. İki durumda da ben haklıyım.",
+      "Pencereyi bir an aç, havayı içeri davet et. Oda da biraz nefes almak istiyor.",
+      "Duyuru: ayak bileklerin de vücudun bir parçası. Birkaç kez çevirip onlara da ilgi göster.",
+      "{ad}, sana bir sır vereyim: en iyi fikirler genelde ayağa kalkıp iki adım attıktan sonra geliyor. Dene bakalım.",
+      "Dişlerini sıkıyor musun? Çeneni gevşet {ad}. Bu bir rica değil, kibar bir emirdir.",
+      "Mini mola zamanı. Otuz saniye hiçbir şey yapma. Evet, hiçbir şey. Zor biliyorum.",
+      "{ad}, göz kırpmayı unutmuş olabilirsin. Birkaç kez kırp; ekran seni çok sevse de gözler nem ister.",
+      "Su içme hatırlatması, sürüm yarım saat. Bu sefer bahane kabul etmiyorum.",
+      "{ad}, otururken sırtın sandalyeye mi yaslanıyor, sandalyeye mi küsmüş? Bir barışma vakti.",
+      "Yarım saatlik raporum: sen harika çalışıyorsun, ama omuzların biraz gergin. Rapor sonu.",
+      "Gerin bakalım {ad}! Kolları yukarı, sanki çok önemli bir maçı kazanmışsın gibi.",
+      "Bir bardak su, bir derin nefes, bir küçük esneme. Benim tarifim bu, mutfakta denenmiş.",
+      "{ad}, şu an aklındaki en küçük işi bitirip üstünü çiz. O tik atma hissi müthiştir.",
+      "Ekran parlaklığını kontrol et; güneş gibi parlıyorsa gözlerin güneş gözlüğü isteyebilir.",
+      "Hatırlatma geldi, kaçış yok: ayağa kalk, otur. Tebrikler, bir mini spor yaptın.",
+      "{ad}, bugün kendine iyi davrandın mı? Davranmadıysan şimdi tam sırası. Bir su ile başla.",
+      "Sana bir bilmece: hem ucuz, hem sağlıklı, hem de musluktan akıyor. Cevabı bir bardağa doldur.",
+      "Odaklanmak güzel ama ara vermek de bir yetenek. {ad}, o yeteneği şimdi sergile.",
+      "{ad}, ayaklarını yere düz bas, sırtını dikleştir. İşte şimdi bir CEO duruşu.",
+      "Kısa bir haber: yarım saat geçti ve hâlâ harikasın. Bir de su içersen mükemmel olacaksın.",
+      "Gözlerini kapat, üçe kadar say, aç. Dünyaya yeniden hoş geldin {ad}.",
+      "Masadaki bitkin varsa ona da su ver; yoksa kendine ver. Adil olalım.",
+      "{ad}, bu yarım saatin sporu: on saniye boyunca omuz silk. Umursamazlık değil, egzersiz.",
+      "Hatırlatıcın Arya bildiriyor: kalkıp pencereye kadar git ve geri gel. Toplam yol yeter de artar.",
+      "Ellerini birbirine sürt, ısınsınlar. Klavyede sihir yapacak eller bakım ister.",
+      "{ad}, son yarım saatte bir şey öğrendiysen aferin, öğrenmediysen de aferin; bir su iç, sonra öğrenirsin.",
+      "Esneme molası! Esnemek bulaşıcıymış; bak ben de esnedim. Sıra sende."
+    ],
+    "mesajlar_en": [
+      "{ad}, your water glass just texted me: 'they forgot me', it says. A sip would make peace.",
+      "Posture check! {ad}, are you sitting like a question mark or an exclamation mark? Let's be an exclamation mark.",
+      "Eye break {ad}. Look far away for twenty seconds; the screen won't run off, I'm holding it.",
+      "{ad}, your shoulders may have gone on holiday up near your ears. Call them back down and roll them twice.",
+      "According to a very unscientific study I trust completely, one deep breath doubles productivity. Go on, take one.",
+      "{ad}, I think the chair is a bit tired of you. Stand up, stretch, you two can make up later.",
+      "Reminder service: rotate your wrists left and right. The keyboard isn't complaining, but your wrists are forming a union.",
+      "If you get any closer to the screen you'll fall in {ad}. Lean back a little, the view is great from there too.",
+      "{ad}, you've been working for half an hour. A small round of applause for you; I'm clapping quietly from here.",
+      "A short smile break. Nobody's looking, I'm not looking either, so it's the perfect moment.",
+      "Tilt your head gently left and right {ad}. Yes, that little crack counts as applause.",
+      "One-minute challenge: find the most useless thing on your desk and put it away. The prize? Peace of mind.",
+      "{ad}, if your coffee cup is empty, that's a sign; if it's full, drink it before it gets cold. Either way I'm right.",
+      "Open the window for a moment and invite some fresh air in. The room wants to breathe too.",
+      "{ad}, here's a secret: the best ideas usually come after standing up and taking two steps. Give it a try.",
+      "Are you clenching your teeth? Relax your jaw {ad}. This is not a request, it's a polite order.",
+      "Mini break. Do nothing for thirty seconds. Yes, nothing. I know it's hard.",
+      "{ad}, you may have forgotten to blink. Blink a few times; the screen loves you, but your eyes need moisture.",
+      "Stretch time {ad}! Arms up, as if you just won a very important match.",
+      "A glass of water, a deep breath, a little stretch. That's my recipe, kitchen-tested.",
+      "{ad}, finish the smallest task on your mind and cross it off. That tick feels amazing.",
+      "Reminder arrived, no escape: stand up, sit down. Congratulations, that was a mini workout.",
+      "Here's a riddle: it's cheap, healthy and it comes out of the tap. Pour the answer into a glass.",
+      "Focusing is great, but taking breaks is a skill too. {ad}, show off that skill now.",
+      "Close your eyes, count to three, open them. Welcome back to the world {ad}.",
+      "Rub your hands together to warm them up. Hands that work magic on the keyboard need care.",
+      "Yawn break! They say yawning is contagious; look, I just yawned. Your turn."
+    ]
+  },
+  "_aciklama_ingilizce": "English mode uses the *_en lists (mesajlar_en, yarin_mesajlari_en, bugun_mesajlari_en). An item without an *_en list is not spoken in English mode. 'iceren_en' matches your own day names (e.g. \"Anna's birthday\")."
+}

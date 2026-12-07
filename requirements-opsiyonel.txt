@@ -1,0 +1,4 @@
+# İsteğe bağlı paketler (kurulu değilse ilgili özellik sessizce devre dışı kalır)
+python-docx   # kalite_denetcisi.py: Word çıktısını bağımsız okuyup denetleme
+openpyxl      # kalite_denetcisi.py: Excel çıktısını bağımsız okuyup denetleme
+av            # belge_oku.py: video süre/boyut bilgisi (faster-whisper ile zaten gelir)

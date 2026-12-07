@@ -1,0 +1,17 @@
+# ARYA Community Edition — Python packages (installed from PyPI by KURULUM.bat; nothing here is bundled)
+# Licenses are listed in THIRD_PARTY_NOTICES.md
+faster-whisper==1.2.1
+vosk==0.3.45
+sounddevice>=0.5
+numpy
+miniaudio>=1.61
+edge-tts>=7.0
+yt-dlp
+psutil
+pypdf
+# Windows-only (volume, media keys, offline Windows voice)
+pycaw; sys_platform == "win32"
+comtypes; sys_platform == "win32"
+winrt-runtime; sys_platform == "win32"
+winrt-Windows.Foundation; sys_platform == "win32"
+winrt-Windows.Media.Control; sys_platform == "win32"
